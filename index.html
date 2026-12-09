@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신연랩</title>
+<meta name="description" content="신연랩(신나는 연구소)은 중학교 과학 수업용 웹앱, 교사 연수 자료, 수업 도구, 학교 행사 페이지를 한 곳에 모은 시작 화면입니다. 힘의 작용, 기체의 성질, 태양계, 별과 우주, 생물다양성 등으로 나뉜 주기율표 칸 모양 카드에서 앱을 찾아 바로 엽니다. 검색, 분류 고르기, 즐겨찾기를 지원하는 앱 모음, 런처, 포털 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 주기율표의 족처럼 분류마다 색이 다른 원소 칸 카드 격자. 위에는 검색과 분류 고르기. */
+:root{--bg:#f1f4f6;--surface:#ffffff;--ink:#17222b;--muted:#5a6873;--line:#d5dde3;--accent:#0f5f8c;
+--gas:#0c7c76;--space:#4a3fb0;--force:#b9491b;--train:#97306f;--bio:#3f7a1f;--mix:#8a6a00;--star:#1f5fb8;--tool:#3d6470;--event:#a63a4a;--lock:#6b7680;
+--display:"Hahmlet","Noto Serif KR",serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10171d;--surface:#19232b;--ink:#e8eef2;--muted:#9aa8b3;--line:#2c3a45;--accent:#6fbde8;--gas:#45c2b9;--space:#a59cf5;--force:#f08a5c;--train:#e07fbb;--bio:#8fce6a;--mix:#e0bd4a;--star:#7fb2f5;--tool:#9cc3cf;--event:#f08a98;--lock:#9aa8b3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10171d;--surface:#19232b;--ink:#e8eef2;--muted:#9aa8b3;--line:#2c3a45;--accent:#6fbde8;--gas:#45c2b9;--space:#a59cf5;--force:#f08a5c;--train:#e07fbb;--bio:#8fce6a;--mix:#e0bd4a;--star:#7fb2f5;--tool:#9cc3cf;--event:#f08a98;--lock:#9aa8b3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:36px 0 20px;border-bottom:1px solid var(--line)}
+.top .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 .sub{font-family:var(--body);font-weight:500;font-size:.45em;color:var(--accent);letter-spacing:0;white-space:nowrap;margin-left:.3em}
+.lead{margin:8px 0 0;color:var(--muted);max-width:38em}
+.count{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.count b{color:var(--ink);font-size:22px;font-weight:600}
+</style>
+<header class="top">
+  <div class="wrap row">
+    <div>
+      <h1>신연랩 <span class="sub">신나는 연구소</span></h1>
+      <p class="lead">신나는 과학 수업을 연구하는 곳입니다. 2026년 8월부터 수업, 연수, 학교 행사에 쓰려고 만든 웹앱을 모았습니다. 칸을 누르면 앱이 새 창에서 열립니다.</p>
+    </div>
+    <div class="count"><b id="shown">26</b> / 26개 앱</div>
+  </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.search{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:2px;background:var(--c,var(--muted))}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+</style>
+<div class="tools">
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="앱 이름이나 내용으로 찾기" aria-label="앱 찾기">
+    <div class="chips" role="group" aria-label="분류 고르기">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-f="g1" aria-pressed="false">중1 과학</button>
+      <button class="chip" type="button" data-f="g2" aria-pressed="false">중2 과학</button>
+      <button class="chip" type="button" data-f="train" aria-pressed="false">연수 · 연구회</button>
+      <button class="chip" type="button" data-f="tool" aria-pressed="false">수업 도구</button>
+      <button class="chip" type="button" data-f="event" aria-pressed="false">학교 행사</button>
+      <button class="chip" type="button" data-f="fav" aria-pressed="false">★ 즐겨찾기</button>
+    </div>
+  </div>
+</div>
+
+<style>
+main{padding:8px 0 40px}
+.group{padding-top:28px}
+.group h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.group h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);align-self:center}
+.group h2 small{font-family:var(--body);font-size:14px;font-weight:400;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.app{position:relative;display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:14px 40px 14px 14px;transition:transform .12s,border-color .12s}
+.app:hover{transform:translateY(-2px);border-color:var(--c)}
+.el{flex:0 0 64px;height:64px;border:2px solid var(--c);border-radius:6px;color:var(--c);display:flex;flex-direction:column;justify-content:space-between;padding:4px 6px;font-family:var(--mono);line-height:1}
+.el span{font-size:11px;font-variant-numeric:tabular-nums}
+.el b{font-size:26px;font-weight:600;align-self:center;padding-bottom:6px}
+.info{min-width:0}
+.app h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.35}
+.app h3 a{text-decoration:none}
+.app h3 a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.app p{margin:4px 0 8px;font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}
+.tags span{border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.star{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border:0;background:none;color:var(--line);font-size:19px;line-height:1;cursor:pointer;border-radius:6px}
+.star:hover{color:var(--muted)}
+.star[aria-pressed="true"]{color:#d99a00}
+.empty{margin:36px 0;color:var(--muted);text-align:center}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+
+  <section class="group" data-cat="g1" style="--c:var(--force)">
+    <h2>힘의 작용 <small>중1 과학</small></h2>
+    <div class="grid">
+      <article class="app" data-id="force-detective">
+        <div class="el" aria-hidden="true"><span>1</span><b>Fd</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/question/" target="_blank" rel="noopener">힘 탐정 사무소</a></h3>
+        <p>우리 학교 곳곳에서 힘을 찾아 수사하고 보고서를 쓰는 프로젝트</p>
+        <div class="tags"><span>프로젝트</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="힘 탐정 사무소 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="g1" style="--c:var(--gas)">
+    <h2>기체의 성질 <small>중1 과학 Ⅵ단원 · 압력, 보일 법칙, 샤를 법칙</small></h2>
+    <div class="grid">
+      <article class="app" data-id="tongtong">
+        <div class="el" aria-hidden="true"><span>2</span><b>Tt</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/gas-trip/" target="_blank" rel="noopener">통통 입자 여행 · 기체 안전 여행사</a></h3>
+        <p>여행사 가이드가 되어 9차시 동안 여행지를 돌며 기체의 성질을 배우는 웹앱</p>
+        <div class="tags"><span>단원 전체</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="통통 입자 여행 · 기체 안전 여행사 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="gas-booth">
+        <div class="el" aria-hidden="true"><span>3</span><b>Bt</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/gas-booth/" target="_blank" rel="noopener">기체 실험 부스</a></h3>
+        <p>정성 실험 31가지 중에서 골라 부스로 운영하는 슬라이드와 활동지</p>
+        <div class="tags"><span>실험 부스</span><span>수업 화면</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="기체 실험 부스 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="g1" style="--c:var(--space)">
+    <h2>태양계 · 지구와 달 <small>중1 과학 Ⅶ단원</small></h2>
+    <div class="grid">
+      <article class="app" data-id="araho">
+        <div class="el" aria-hidden="true"><span>4</span><b>Ar</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/araho-solar/" target="_blank" rel="noopener">아라호 관제센터 · 시즌 1</a></h3>
+        <p>Ⅶ-1 태양계 구성과 태양 활동. 미션 학습과 논술형 평가 연습</p>
+        <div class="tags"><span>단원 전체</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="아라호 관제센터 · 시즌 1 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="araho2">
+        <div class="el" aria-hidden="true"><span>5</span><b>Em</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/araho-earthmoon/" target="_blank" rel="noopener">아라호 관제센터 · 시즌 2</a></h3>
+        <p>Ⅶ-2 지구와 달의 운동. 시즌 1의 세계관을 잇는 수업용 웹앱</p>
+        <div class="tags"><span>단원 전체</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="아라호 관제센터 · 시즌 2 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="araho2-share">
+        <div class="el" aria-hidden="true"><span>6</span><b>E2</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/space-mission2/" target="_blank" rel="noopener">아라호 시즌 2 · 나눔용</a></h3>
+        <p>다른 선생님이 가져다 쓸 수 있게 설치 안내를 붙인 시즌 2</p>
+        <div class="tags"><span>나눔용</span><span>교사용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="아라호 시즌 2 · 나눔용 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="odyssey">
+        <div class="el" aria-hidden="true"><span>7</span><b>Od</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/ex/" target="_blank" rel="noopener">우주 탐사 오디세이</a></h3>
+        <p>태양계 개념으로 5단계 암호를 풀어 탐사선을 구하는 탈출 게임</p>
+        <div class="tags"><span>게임</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="우주 탐사 오디세이 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="g1" style="--c:var(--bio)">
+    <h2>생물다양성 <small>중1 과학</small></h2>
+    <div class="grid">
+      <article class="app" data-id="bio">
+        <div class="el" aria-hidden="true"><span>8</span><b>Bd</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/bio/" target="_blank" rel="noopener">생물다양성 탐험</a></h3>
+        <p>생물다양성 개념과 5계 분류를 익히고 퀴즈로 확인하기</p>
+        <div class="tags"><span>학습 + 퀴즈</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="생물다양성 탐험 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="bio-class">
+        <div class="el" aria-hidden="true"><span>9</span><b>Bc</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/bio-classification/" target="_blank" rel="noopener">생물 분류 노선도</a></h3>
+        <p>생물 카드 27장의 관찰 기록을 보고 갈림길을 따라 5계로 분류하기</p>
+        <div class="tags"><span>분류 게임</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="생물 분류 노선도 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="g1" style="--c:var(--mix)">
+    <h2>평가 · 융합 <small>시험 대비, AI 윤리</small></h2>
+    <div class="grid">
+      <article class="app" data-id="exam">
+        <div class="el" aria-hidden="true"><span>10</span><b>Te</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/test/" target="_blank" rel="noopener">2학기 2차 정기시험 연습실</a></h3>
+        <p>힘의 작용, 기체의 성질, 지구와 달. 선택형 22문항과 논술형 2문항 연습</p>
+        <div class="tags"><span>시험 연습</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="2학기 2차 정기시험 연습실 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="ai-theater">
+        <div class="el" aria-hidden="true"><span>11</span><b>Ai</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/ai-theater/" target="_blank" rel="noopener">AI 윤리 극장</a></h3>
+        <p>여섯 상영관에서 미래 기술의 두 얼굴을 살펴보는 전시형 웹앱</p>
+        <div class="tags"><span>AI 윤리</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="AI 윤리 극장 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="g2" style="--c:var(--star)">
+    <h2>별과 우주 <small>중2 과학</small></h2>
+    <div class="grid">
+      <article class="app" data-id="space-mission">
+        <div class="el" aria-hidden="true"><span>12</span><b>Sm</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/space-mission/" target="_blank" rel="noopener">우주 탐사 기획단</a></h3>
+        <p>실제 우주 탐사의 성과를 살펴보고 모둠별로 다음 탐사 임무를 계획하기</p>
+        <div class="tags"><span>프로젝트</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="우주 탐사 기획단 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="galaxy">
+        <div class="el" aria-hidden="true"><span>13</span><b>Ga</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/space-mission/star-hunt/" target="_blank" rel="noopener">우리은하 천체 탐험대</a></h3>
+        <p>스텔라리움으로 성단·성운 14개를 찾아 관찰하고 분류하는 모둠 탐사 게임</p>
+        <div class="tags"><span>모둠 게임</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="우리은하 천체 탐험대 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="expanding">
+        <div class="el" aria-hidden="true"><span>14</span><b>Ex</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/space-mission/expanding-universe/" target="_blank" rel="noopener">팽창하는 우주 탐구실</a></h3>
+        <p>우주가 팽창한다는 것을 탐구하는 활동</p>
+        <div class="tags"><span>탐구</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="팽창하는 우주 탐구실 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="stellar">
+        <div class="el" aria-hidden="true"><span>15</span><b>Sb</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/Stellar-Brightness/" target="_blank" rel="noopener">별의 밝기 탐구실</a></h3>
+        <p>별의 밝기를 탐구하는 활동</p>
+        <div class="tags"><span>탐구</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="별의 밝기 탐구실 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="train" style="--c:var(--train)">
+    <h2>연수 · 연구회 <small>AI로 웹앱 만들기, 연구회 활동</small></h2>
+    <div class="grid">
+      <article class="app" data-id="yeonsu-live">
+        <div class="el" aria-hidden="true"><span>16</span><b>Yl</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/yeonsu-live/" target="_blank" rel="noopener">웹앱 갤러리 연수</a></h3>
+        <p>말로 주문해 웹앱을 만들고 깃허브에 전시하는 120분 연수. 강사를 따라 한 장씩 넘기는 화면</p>
+        <div class="tags"><span>연수 화면</span><span>참가자용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="웹앱 갤러리 연수 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="yeonsu-review">
+        <div class="el" aria-hidden="true"><span>17</span><b>Rv</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/yeonsu-live/review.html" target="_blank" rel="noopener">혼자 다시 하기</a></h3>
+        <p>웹앱 연수를 혼자 다시 따라 할 수 있는 정리본</p>
+        <div class="tags"><span>정리본</span><span>참가자용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="혼자 다시 하기 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="digisci">
+        <div class="el" aria-hidden="true"><span>18</span><b>Ds</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/digisci-2026/" target="_blank" rel="noopener">디지털기반과학교육연구회 한 해의 기록</a></h3>
+        <p>군포의왕 디지털기반과학교육연구회의 2026년 활동과 자료 모음</p>
+        <div class="tags"><span>활동 기록</span><span>교사용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="디지털기반과학교육연구회 한 해의 기록 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="tool" style="--c:var(--tool)">
+    <h2>수업 도구 <small>교실 TV에 띄워 쓰는 도구</small></h2>
+    <div class="grid">
+      <article class="app" data-id="seat">
+        <div class="el" aria-hidden="true"><span>19</span><b>Se</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/digisci-2026/seat/" target="_blank" rel="noopener">자리 바꾸기</a></h3>
+        <p>교실 자리를 바꿀 때 쓰는 도우미</p>
+        <div class="tags"><span>교실 도구</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="자리 바꾸기 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="group">
+        <div class="el" aria-hidden="true"><span>20</span><b>Gr</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/digisci-2026/group/" target="_blank" rel="noopener">모둠 편성기</a></h3>
+        <p>모둠을 나눌 때 쓰는 도우미</p>
+        <div class="tags"><span>교실 도구</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="모둠 편성기 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="timer">
+        <div class="el" aria-hidden="true"><span>21</span><b>Ti</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/digisci-2026/timer/" target="_blank" rel="noopener">수업용 타이머</a></h3>
+        <p>활동 시간을 재는 타이머</p>
+        <div class="tags"><span>교실 도구</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="수업용 타이머 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="group-timer">
+        <div class="el" aria-hidden="true"><span>22</span><b>Tm</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/question/timer/" target="_blank" rel="noopener">모둠활동 타이머</a></h3>
+        <p>모둠활동 시간을 재는 타이머</p>
+        <div class="tags"><span>교실 도구</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="모둠활동 타이머 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-cat="event" style="--c:var(--event)">
+    <h2>학교 행사 <small>체험학습, 천체관측, 공개수업</small></h2>
+    <div class="grid">
+      <article class="app" data-id="seoulland">
+        <div class="el" aria-hidden="true"><span>23</span><b>Sl</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/seoulland/" target="_blank" rel="noopener">서울랜드 체험학습 · 학생용</a></h3>
+        <p>가는 길, 지도, 모둠 등록, 안전 안내</p>
+        <div class="tags"><span>10월 8일 행사</span><span>학생용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="서울랜드 체험학습 · 학생용 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="seoulland-t">
+        <div class="el" aria-hidden="true"><span>24</span><b>St</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/seoulland/teacher.html" target="_blank" rel="noopener">서울랜드 체험학습 · 교사용</a></h3>
+        <p>로그인 후 출결, 모둠, 보고를 실시간으로 공유하는 인솔 화면</p>
+        <div class="tags"><span>10월 8일 행사</span><span>교사용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="서울랜드 체험학습 · 교사용 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="stargazing">
+        <div class="el" aria-hidden="true"><span>25</span><b>Sg</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/stargazing/" target="_blank" rel="noopener">가을밤 천체관측 신청</a></h3>
+        <p>천체관측 행사 참가 신청과 확인</p>
+        <div class="tags"><span>11월 23일 행사</span><span>학생·학부모용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="가을밤 천체관측 신청 즐겨찾기">★</button>
+      </article>
+      <article class="app" data-id="open-class">
+        <div class="el" aria-hidden="true"><span>26</span><b>Oc</b></div>
+        <div class="info"><h3><a href="https://syjh0412.github.io/gas-trip/visit.html" target="_blank" rel="noopener">공개수업 참관 안내</a></h3>
+        <p>기체의 성질 공개수업 일시와 오시는 길 안내</p>
+        <div class="tags"><span>11월 30일 행사</span><span>참관 교사용</span></div></div>
+        <button class="star" type="button" aria-pressed="false" aria-label="공개수업 참관 안내 즐겨찾기">★</button>
+      </article>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden>조건에 맞는 앱이 없습니다. 검색어를 지우거나 전체를 눌러 보세요.</p>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:13.5px}
+</style>
+<footer><div class="wrap">© 2026 신연. 즐겨찾기는 이 브라우저에만 저장됩니다. · 2026년 12월 정리</div></footer>
+
+<script>
+(function(){
+  var KEY='platform-favs-v1', favs={};
+  try{favs=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){favs={}}
+  var apps=[].slice.call(document.querySelectorAll('.app')),
+      groups=[].slice.call(document.querySelectorAll('.group')),
+      chips=[].slice.call(document.querySelectorAll('.chip')),
+      q=document.getElementById('q'), shown=document.getElementById('shown'),
+      empty=document.getElementById('empty'), filter='all';
+  apps.forEach(function(a){
+    var s=a.querySelector('.star');
+    if(favs[a.dataset.id]) s.setAttribute('aria-pressed','true');
+    s.addEventListener('click',function(){
+      var on=s.getAttribute('aria-pressed')!=='true';
+      s.setAttribute('aria-pressed',on?'true':'false');
+      if(on) favs[a.dataset.id]=1; else delete favs[a.dataset.id];
+      try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}
+      if(filter==='fav') apply();
+    });
+  });
+  function apply(){
+    var term=q.value.trim().toLowerCase(), n=0;
+    groups.forEach(function(g){
+      var any=false;
+      [].forEach.call(g.querySelectorAll('.app'),function(a){
+        var ok=(filter==='all'||filter===g.dataset.cat||(filter==='fav'&&favs[a.dataset.id]))
+          &&(!term||(a.textContent+' '+g.querySelector('h2').textContent).toLowerCase().indexOf(term)>-1);
+        a.hidden=!ok; if(ok){any=true;n++}
+      });
+      g.hidden=!any;
+    });
+    shown.textContent=n; empty.hidden=n>0;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    filter=c.dataset.f;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    apply();
+  })});
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>
