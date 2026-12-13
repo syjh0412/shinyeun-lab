@@ -87,6 +87,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 #lib .book b{display:block;font-size:16px}
 #lib .book small{color:#6b6450}
 #lib .book .st{float:right;font-size:12px;font-weight:700;color:#3f7d5a;margin-top:-20px}
+#lib .book.lock{opacity:.6;cursor:not-allowed}
 #lib .b0{border-left-color:#ff9f8a}#lib .b1{border-left-color:#a9c8ff}#lib .b2{border-left-color:#9fd8c0}#lib .b3{border-left-color:#ffd66b}
 </style>
 </head>
@@ -251,7 +252,13 @@ function openExam(e){if(e)e.preventDefault();var h='';
   ["final","final2n","final2"].forEach(function(k,i){var P=part((ME&&ME.R)||{},k),a=P.a,c=P.c,st="";
     if(ME&&ME.R)st=P.done?"✅ 완료"+(c.xn?" · 실전 최고 "+c.best+"점":""):c.any?"선택형 "+c.d+" / "+a.q.length:"아직 안 함";
     h+='<a class="book b'+i+'" href="'+a.url+'" target="_blank" rel="noopener"><b>'+esc(a.nm)+'</b><small>'+esc(a.sub)+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
-  showPan("시험 준비실","연습실을 누르면 새 탭에서 열려요.","#e8def5",h);}
+  h+='<a class="book b3'+(W2?'':' lock')+'" id="w2b" href="'+HUB+'wrong2.html#act" target="_blank" rel="noopener"><b>우리 학년이 많이 틀린 문장 TOP 12</b><small id="w2s">'+(W2?W2ON:W2OFF)+'</small></a>';
+  showPan("시험 준비실","연습실을 누르면 새 탭에서 열려요.","#e8def5",h);chkW2();}
+/* 오답 TOP 12: 선생님이 현황판에서 공개해야 열린다(모음 화면과 같은 잠금) */
+var W2=false,W2ON="연습실 2에서 많이 틀린 문장 — ○/✕ 눌러 다시 판단해 보기",W2OFF="🔒 선생님이 열어 주시면 볼 수 있어요";
+function chkW2(){post({action:"gateget",k:"w2"}).then(function(r){W2=!!(r&&r.gate&&r.gate.all);var b=document.getElementById("w2b"),t=document.getElementById("w2s");
+  if(b){b.classList.toggle("lock",!W2);t.textContent=W2?W2ON:W2OFF;}}).catch(function(){});}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#w2b");if(b&&b.classList.contains("lock")){e.preventDefault();document.getElementById("w2s").textContent="🔒 아직이에요. 선생님이 열어 주시면 볼 수 있어요.";}});
 function showPan(title,hint,bg,h){document.getElementById("libT").textContent=title;document.getElementById("libH").textContent=hint;
   document.querySelector("#lib .pan").style.background=bg;document.getElementById("libBody").innerHTML=h;document.getElementById("lib").hidden=false;}
 function closeLib(){document.getElementById("lib").hidden=true;}
