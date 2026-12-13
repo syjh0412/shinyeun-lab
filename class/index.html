@@ -70,6 +70,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 .word{font-size:14px;color:#4b4534}
 @media (max-width:760px){.main{grid-template-columns:1fr}.side{position:static}.top{grid-template-columns:1fr}.dday{display:flex;align-items:center;justify-content:center;gap:10px}.dday b{display:inline;font-size:24px}}
 
+.pfl{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.pfl ul{margin:8px 0;padding:0;list-style:none}.pfl li{padding:4px 0}.pfl li.n a{font-weight:700}.pfl a{color:#5b4636}
 .fbm,.fbr{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.fbr{border-color:#7aa98a;background:#f2fbf4}.fbm p,.fbr p{margin:4px 0 0;white-space:pre-wrap}.fbm small,.fbr small{color:#8a7a66}.fbt{font-size:12px;padding:1px 8px;border-radius:99px;font-weight:700}.fbt.ok{background:#dff2e4;color:#2f6e45}.fbt.no{background:#fde3dc;color:#a8432b}
 .fbb button.sel{outline:3px solid #5b4636;outline-offset:1px}.fbl{margin:10px 0 0;font-size:14px;color:#5b4636}.fbq{font-weight:700;margin:12px 0 6px;font-size:15px}.fbb{display:flex;gap:8px;flex-wrap:wrap}.fbb button,#fbSend{flex:1 1 120px;padding:9px 12px;border:1.6px solid #5b4636;border-radius:10px;background:#fff;font:inherit;font-size:15px;cursor:pointer}.fbb button[data-fb=ok]{background:#e3f4e8}.fbb button[data-fb=no]{background:#fde8e1}#fbSend{background:#5b4636;color:#fff;margin-top:6px;width:100%}.fbb button:disabled,#fbSend:disabled{opacity:.5}#fbTx{width:100%;box-sizing:border-box;min-height:90px;margin-top:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px}
 #lib .pan{max-height:92vh;overflow:auto}#lib .sec{margin-top:10px;border-top:1.5px dashed #c9b48a;padding-top:6px}#lib .sec summary{cursor:pointer;font-size:16px;font-weight:700;padding:4px 0;list-style-position:inside}#lib .sec summary small{font-weight:400;color:#7a6a50;font-size:13px}
@@ -490,6 +491,9 @@ function openPerf(e){if(e)e.preventDefault();
     f.querySelector("button").disabled=true;o.innerHTML='<p class="pfm">확인하는 중…</p>';
     post({action:"perf",sid:a,pw:pw}).then(function(r){f.pw.value="";f.querySelector("button").disabled=false;
       if(!r||r.error){o.innerHTML='<p class="err">'+esc((r&&r.error)||"확인하지 못했어요.")+'</p>';return;}
+      if(r.locked){o.innerHTML='<div class="pfl"><b>🔒 정기시험 연습실 1·2·3을 모두 해야 점수를 볼 수 있어요</b><ul>'+(r.parts||[]).map(function(x){
+          return '<li class="'+(x.done?"y":"n")+'">'+(x.done?"✅":"⬜")+' <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nm)+'</a>'+(x.done?" 완료":x.q?" · 선택형 "+x.d+" / "+x.q:" · 실전 모드를 끝까지")+'</li>';}).join("")+
+          '</ul><p class="pfm">다 하고 나서 다시 [확인]을 눌러 주세요. (연습실 2는 실전 모드를 한 번 끝내면 완료예요)</p></div>';return;}
       document.getElementById("libH").textContent=r.cls+"반 "+r.num+"번 "+r.name+" · 나에게만 보여요";
       o.innerHTML=r.items&&r.items.length?perfTable(r):'<p class="pfm">아직 공개된 수행평가 점수가 없어요.</p>';
       if(r.items&&r.items.length){fbBind(a,pw,r.fb||null);f.hidden=true;}
