@@ -70,6 +70,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 .word{font-size:14px;color:#4b4534}
 @media (max-width:760px){.main{grid-template-columns:1fr}.side{position:static}.top{grid-template-columns:1fr}.dday{display:flex;align-items:center;justify-content:center;gap:10px}.dday b{display:inline;font-size:24px}}
 
+.pff{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.pff input{flex:1 1 130px;min-width:0;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}.pff button{padding:9px 16px;border:0;border-radius:10px;background:#5b4636;color:#fff;font:inherit;font-size:16px;cursor:pointer}.pff button:disabled{opacity:.5}#pfOut .err{color:#c0392b;margin:6px 0}
 #loginBox .btns{flex-wrap:wrap}#loginBox .btns button{white-space:nowrap;padding:6px 10px;flex:1 1 auto}
 .pft{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:16px}.pft th,.pft td{padding:8px 10px;border-bottom:1px dashed var(--line);text-align:left}.pft td:last-child,.pft th:last-child{text-align:right;white-space:nowrap}.pft tfoot td{border-bottom:0;border-top:2px solid #5b4636;font-weight:700}.pft small{color:#8a7a66}.pfw{color:#a08c72}.pfm{font-size:14px;color:#6b5a48;margin:6px 0}
 .ava{transition:transform .3s linear;pointer-events:none}
@@ -415,20 +416,25 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   AVA[kv[0]]=kv[1]==="t"?(AVA[kv[0]]?0:1):Number(kv[1]);ls(avaKey(),AVA);openAva();});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#avaBtn"))openAva(e);});
 /* ── 선생님 별관: 내 수행평가 점수 (출근한 본인 것만, 서버가 공개한 영역만 보내 준다. 이 기기에 저장하지 않는다) ── */
-function openPerf(e){if(e)e.preventDefault();var h,P=ME&&ME.R?ME.R.perf:null,hint="내 점수는 출근한 나에게만 보여요";
-  if(!ME||!ME.t)h='<p class="pfm">먼저 <b>출근하기</b>를 해 주세요. 반·번호·여권 암호가 맞아야 내 점수가 보여요.</p>';
-  else if(ME.R.first)h='<p class="pfm">여권 암호를 방금 처음 만들었어요. 선생님께 확인을 받은 뒤에 점수를 볼 수 있어요.</p>';
-  else if(P&&P.wait)h='<p class="pfm">선생님께 확인을 받은 뒤에 점수를 볼 수 있어요. 선생님께 말씀드리세요.</p>';
-  else if(!P||!P.items||!P.items.length)h='<p class="pfm">아직 공개된 수행평가 점수가 없어요.</p>';
-  else{var sum=0,max=0,miss=0,allMax=true;
-    h='<table class="pft"><thead><tr><th>영역</th><th>내 점수</th></tr></thead><tbody>';
-    P.items.forEach(function(it){var num=typeof it.sc==="number";if(it.sc==null)miss++;else if(num)sum+=it.sc;if(it.max==null)allMax=false;else max+=it.max;
-      h+='<tr><td>'+esc(it.nm)+'</td><td>'+(it.sc==null?'<span class="pfw">아직 입력 전</span>':'<b>'+esc(String(it.sc))+'</b>'+(it.max!=null?' <small>/ '+esc(String(it.max))+'</small>':''))+'</td></tr>';});
-    h+='</tbody><tfoot><tr><td>합계</td><td><b>'+(Math.round(sum*100)/100)+'</b>'+(allMax?' <small>/ '+max+'</small>':'')+'</td></tr></tfoot></table>';
-    if(miss)h+='<p class="pfm">아직 입력되지 않은 영역 '+miss+'개는 합계에 들어가지 않았어요.</p>';
-    h+='<p class="pfm">점수가 이상하면 선생님께 말씀드리세요. 다 봤으면 창을 닫고, 함께 쓰는 기기라면 <b>퇴근하기</b>를 눌러 주세요.</p>';
-    hint=ME.cls+"반 "+ME.num+"번 "+ME.name+" · 나에게만 보여요";}
-  showPan("선생님 별관 · 내 수행평가",hint,"#fff3ea",h);}
+function perfTable(r){var h='<table class="pft"><thead><tr><th>영역</th><th>내 점수</th></tr></thead><tbody>';
+  r.items.forEach(function(it){h+='<tr><td>'+esc(it.nm)+'</td><td>'+(it.sc==null?'<span class="pfw">아직 입력 전</span>':'<b>'+esc(String(it.sc))+'</b>'+(it.max!=null?' <small>/ '+esc(String(it.max))+'</small>':''))+'</td></tr>';});
+  return h+'</tbody></table><p class="pfm">점수가 이상하면 선생님께 말씀드리세요. 다 봤으면 <b>닫기</b>를 눌러 주세요. 창을 닫으면 점수는 이 기기에 남지 않아요.</p>';}
+function openPerf(e){if(e)e.preventDefault();
+  var sid=ME&&ME.cls?("1"+("0"+ME.cls).slice(-2)+("0"+ME.num).slice(-2)):"";
+  showPan("선생님 별관 · 내 수행평가","선생님께 낸 비번으로 확인해요 · 나에게만 보여요","#fff3ea",
+    '<form id="pfF" class="pff" autocomplete="off"><input name="sid" inputmode="numeric" maxlength="5" placeholder="학번 (예: 10406)" aria-label="학번" value="'+sid+'">'+
+    '<input name="pw" type="password" placeholder="점수 확인 비번" aria-label="점수 확인 비번"><button type="submit">확인</button></form><div id="pfOut"><p class="pfm">구글 설문으로 선생님께 낸 비번을 넣어요. (출근할 때 쓰는 여권 암호와 다를 수 있어요)</p></div>');
+  var f=document.getElementById("pfF"),o=document.getElementById("pfOut");(sid?f.pw:f.sid).focus();
+  f.onsubmit=function(ev){ev.preventDefault();var a=f.sid.value.replace(/\D/g,""),pw=f.pw.value.trim();
+    if(a.length!==5||!pw){o.innerHTML='<p class="err">학번 다섯 자리와 비번을 넣어 주세요.</p>';return;}
+    f.querySelector("button").disabled=true;o.innerHTML='<p class="pfm">확인하는 중…</p>';
+    post({action:"perf",sid:a,pw:pw}).then(function(r){f.pw.value="";f.querySelector("button").disabled=false;
+      if(!r||r.error){o.innerHTML='<p class="err">'+esc((r&&r.error)||"확인하지 못했어요.")+'</p>';return;}
+      document.getElementById("libH").textContent=r.cls+"반 "+r.num+"번 "+r.name+" · 나에게만 보여요";
+      o.innerHTML=r.items&&r.items.length?perfTable(r):'<p class="pfm">아직 공개된 수행평가 점수가 없어요.</p>';
+    }).catch(function(){f.querySelector("button").disabled=false;o.innerHTML='<p class="err">연결이 안 됐어요. 잠시 뒤 다시 해 주세요.</p>';});};}
+/* 창을 닫으면 점수를 화면에서도 지운다 */
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#libX")){var o=document.getElementById("pfOut");if(o)document.getElementById("libBody").innerHTML="";}},true);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#perfBtn"))openPerf(e);});
 
 /* ── 출근(로그인) ── */
@@ -452,7 +458,7 @@ function load(){
   var R={},err={};
   var jobs=[
     post({action:"login",cls:ME.cls,num:ME.num,name:ME.name,code:ME.pw}).then(function(r){if(!r||r.error)throw new Error((r&&r.error)||"오류");
-      R.gas=r.state&&r.state.xm;R.final=pj(r.final);R.final2=pj(r.final2);R.final2n=pj(r.final2n);if(r.name)ME.name=r.name;R.perf=r.perf===undefined?undefined:r.perf;R.first=!!r.first;}).catch(function(x){err.gas=String(x.message||x);}),
+      R.gas=r.state&&r.state.xm;R.final=pj(r.final);R.final2=pj(r.final2);R.final2n=pj(r.final2n);if(r.name)ME.name=r.name;}).catch(function(x){err.gas=String(x.message||x);}),
     jsonp(API_F,{action:"examGet",cls:ME.cls,num:ME.num}).then(function(r){R.force=pj(r.json);}).catch(function(x){if(!/없/.test(String(x)))err.force=String(x);}),
     jsonp(API_M,{s:2,action:"names"}).then(function(r){var e=((r.roster||{})[String(ME.cls)]||[]).filter(function(x){return String(x.num)===String(ME.num);})[0];
       if(!e||!e.set){R.moon=null;return;}var cs=ss("hub_cs_"+ME.cls+"_"+ME.num)||ME.pw;
