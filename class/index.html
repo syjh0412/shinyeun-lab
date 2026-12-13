@@ -70,6 +70,9 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 .word{font-size:14px;color:#4b4534}
 @media (max-width:760px){.main{grid-template-columns:1fr}.side{position:static}.top{grid-template-columns:1fr}.dday{display:flex;align-items:center;justify-content:center;gap:10px}.dday b{display:inline;font-size:24px}}
 
+#lib .pan{max-height:92vh;overflow:auto}#lib .sec{margin-top:10px;border-top:1.5px dashed #c9b48a;padding-top:6px}#lib .sec summary{cursor:pointer;font-size:16px;font-weight:700;padding:4px 0;list-style-position:inside}#lib .sec summary small{font-weight:400;color:#7a6a50;font-size:13px}
+#lib .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:6px}#lib .chip{display:block;text-align:left;text-decoration:none;color:inherit;background:#fff;border:1.5px solid #5b4636;border-radius:10px;padding:7px 9px;font:inherit;font-size:14px;cursor:pointer;line-height:1.35}#lib .chip b{display:block;font-size:12px;color:#8a6a3a}#lib .chip:hover{background:#fff7dc}
+.dkv{position:fixed;inset:0;z-index:60;background:rgba(20,16,12,.88);display:flex;flex-direction:column;padding:10px}.dkh{display:flex;align-items:center;gap:12px;color:#fff;font-size:16px;padding:2px 6px 8px}.dkh .dkn{margin-left:auto;opacity:.8}.dkh button{background:#fff;border:0;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}.dki{flex:1;display:flex;align-items:center;gap:8px;min-height:0}.dki img{flex:1;min-width:0;max-height:100%;object-fit:contain;background:#fff;border-radius:6px}.dki button{width:44px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.85);font-size:30px;cursor:pointer;flex:none}.dki button:disabled{opacity:.25;cursor:default}
 .pff{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.pff input{flex:1 1 130px;min-width:0;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}.pff button{padding:9px 16px;border:0;border-radius:10px;background:#5b4636;color:#fff;font:inherit;font-size:16px;cursor:pointer}.pff button:disabled{opacity:.5}#pfOut .err{color:#c0392b;margin:6px 0}
 #loginBox .btns{flex-wrap:wrap}#loginBox .btns button{white-space:nowrap;padding:6px 10px;flex:1 1 auto}
 .pft{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:16px}.pft th,.pft td{padding:8px 10px;border-bottom:1px dashed var(--line);text-align:left}.pft td:last-child,.pft th:last-child{text-align:right;white-space:nowrap}.pft tfoot td{border-bottom:0;border-top:2px solid #5b4636;font-weight:700}.pft small{color:#8a7a66}.pfw{color:#a08c72}.pfm{font-size:14px;color:#6b5a48;margin:6px 0}
@@ -303,7 +306,34 @@ function openLib(e){if(e)e.preventDefault();var ns=noteState(),h='';
   LIB.forEach(function(b,i){var x=ns.L[i],st=!ME?"":x.d?"✅ 완료":x.N?"직접 연 빈칸 "+x.n+" / "+x.N:"아직 안 함";
     h+='<a class="book b'+i+'" href="'+HUB+b[0]+'-note.html" target="_blank" rel="noopener"><b>'+esc(b[1])+'</b><small>'+esc(b[2])+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
   h+='<a class="book b3" href="'+HUB+'card.html" target="_blank" rel="noopener"><b>시험 전날 1장 정리</b><small>세 단원에서 자주 틀리는 것만 한 장에</small></a>';
-  showPan("자료실","책을 누르면 새 탭에서 열려요.","#fdf0c4",h);}
+  h='<details class="sec" open><summary>단권화 노트 · 시험 정리</summary>'+h+'</details>';
+  SLIDES.forEach(function(g,gi){h+='<details class="sec"><summary>'+esc(g.nm)+' <small>'+esc(g.sub)+'</small></summary><div class="chips">'+
+    g.L.map(function(x,i){return g.deck?'<button type="button" class="chip" data-dk="'+gi+'-'+i+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</button>'
+      :'<a class="chip" href="'+g.base+x[2]+'" target="_blank" rel="noopener"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</a>';}).join("")+'</div></details>';});
+  showPan("자료실","누르면 새 탭에서 열려요. 아라호 시즌 2 슬라이드는 이 창에서 넘겨 봐요.","#fdf0c4",h);}
+/* 각 웹앱에 올라가 있는 수업 슬라이드를 원래 자리에서 그대로 불러온다(복사하지 않음) */
+var SLIDES=[
+ {nm:"힘 탐정 사무소 수업 슬라이드",sub:"힘의 작용 · PDF",base:"https://syjh0412.github.io/question/",L:[
+  ["1차시","힘의 표현","1_Force_Vision.pdf"],["2차시","알짜힘","2_Net_Force_Detectives.pdf"],["3차시","중력","3_Gravity_Case_Files.pdf"],["4차시","탄성력","4_Elastic_Force_Blueprint.pdf"],
+  ["5차시","마찰력","5_Friction_Control_Hacks.pdf"],["6차시","부력","6_Force_Doctor_Buoyancy_Mission.pdf"],["7차시","힘과 운동","7_Decoding_Net_Force.pdf"],["8차시","여러 가지 힘의 이용","8_Force_Investigation_Blueprint.pdf"]]},
+ {nm:"아라호 시즌 1 · 태양계",sub:"미션 정리 자료 · PDF",base:"https://syjh0412.github.io/araho-solar/docs/",L:[
+  ["미션 1","태양계의 구성원","m1_solar_system_members.pdf"],["미션 2","8개의 행성 분류","m2_planet_classification.pdf"],["미션 3","태양의 해부학","m3_sun_anatomy.pdf"],["미션 4","우주 기상 주의보","m4_space_weather.pdf"]]},
+ {nm:"아라호 시즌 2 · 지구와 달",sub:"수업 슬라이드 · 여기서 넘겨 보기",deck:1,base:"https://syjh0412.github.io/araho-earthmoon/img/slides/",L:[
+  ["미션 1","별은 왜 원을 그릴까?","c1",10],["미션 2","계절마다 바뀌는 밤하늘","c2",10],["미션 3","달은 변신하지 않는다","c3",10],["미션 4","가려지는 태양, 그림자 속의 달","c4",10]]}];
+function openDeck(gi,i,j){var g=SLIDES[gi],x=g.L[i],n=x[3];j=j||0;
+  var ov=document.createElement("div");ov.className="dkv";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","수업 슬라이드");
+  ov.innerHTML='<div class="dkh"><b>'+esc(x[0]+" · "+x[1])+'</b><span class="dkn"></span><button type="button" class="dkx">닫기</button></div><div class="dki"><button type="button" class="dkp" aria-label="앞 장">‹</button><img alt=""><button type="button" class="dkq" aria-label="다음 장">›</button></div>';
+  var im=ov.querySelector("img"),nn=ov.querySelector(".dkn");
+  function go(k){j=Math.max(0,Math.min(n-1,k));im.src=g.base+x[2]+"/"+("0"+(j+1)).slice(-2)+".jpg";im.alt=x[1]+" "+(j+1)+"쪽";nn.textContent=(j+1)+" / "+n;
+    ov.querySelector(".dkp").disabled=j===0;ov.querySelector(".dkq").disabled=j===n-1;
+    if(j+1<n){var pre=new Image();pre.src=g.base+x[2]+"/"+("0"+(j+2)).slice(-2)+".jpg";}}
+  function close(){ov.remove();document.removeEventListener("keydown",kk,true);}
+  function kk(e){if(e.key==="Escape"){close();e.stopPropagation();}else if(e.key==="ArrowRight"){go(j+1);e.preventDefault();e.stopPropagation();}else if(e.key==="ArrowLeft"){go(j-1);e.preventDefault();e.stopPropagation();}}
+  ov.querySelector(".dkx").onclick=close;ov.querySelector(".dkp").onclick=function(){go(j-1);};ov.querySelector(".dkq").onclick=function(){go(j+1);};
+  ov.onclick=function(e){if(e.target===ov)close();};
+  var sx=null;im.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});im.addEventListener("touchend",function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(j+(d<0?1:-1));sx=null;});
+  document.addEventListener("keydown",kk,true);document.body.appendChild(ov);go(j);}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dk]");if(!b)return;var a=b.getAttribute("data-dk").split("-");openDeck(+a[0],+a[1]);});
 function openExam(e){if(e)e.preventDefault();var h='';
   ["final","final2n","final2"].forEach(function(k,i){var P=part((ME&&ME.R)||{},k),a=P.a,c=P.c,st="";
     if(ME&&ME.R)st=P.done?"✅ 완료"+(c.xn?" · 실전 최고 "+c.best+"점":""):c.any?"선택형 "+c.d+" / "+a.q.length:"아직 안 함";
