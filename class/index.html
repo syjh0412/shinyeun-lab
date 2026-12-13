@@ -70,6 +70,8 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 .word{font-size:14px;color:#4b4534}
 @media (max-width:760px){.main{grid-template-columns:1fr}.side{position:static}.top{grid-template-columns:1fr}.dday{display:flex;align-items:center;justify-content:center;gap:10px}.dday b{display:inline;font-size:24px}}
 
+.ava{transition:transform .3s linear;pointer-events:none}
+.goB{cursor:pointer}.goB:hover rect,.goB:focus rect{fill:#ffe99a}.goB:focus{outline:none}
 .guest .dim{opacity:0}
 .bulb.lit{fill:var(--c)}
 .list li.half .lamp{background:linear-gradient(90deg,var(--lit) 50%,#cfc8b8 50%)}
@@ -191,7 +193,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
       <section class="card">
         <h2>방 목록 <small style="font-weight:500;color:#6b6450">— 전구가 다 켜진 방은 다 한 곳</small></h2>
         <ul class="list" id="list"></ul>
-        <p class="demo">꼬마전구는 그 방에서 한 만큼 켜지고, 다 하면 방이 환해져요. 자료실은 이 기기에서 한 단권화 노트 기록으로 켜져요.</p>
+        <p class="demo"><b>방을 누르면 연구원이 걸어가요.</b> 도착해서 말풍선(또는 그 방)을 한 번 더 누르면 들어가요. 키보드 ↑↓로도 움직여요.<br>꼬마전구는 그 방에서 한 만큼 켜지고, 다 하면 방이 환해져요. 자료실은 이 기기에서 한 단권화 노트 기록으로 켜져요.</p>
       </section>
       <section class="card word"><b>교실 한마디</b><br><span id="word"></span></section>
     </div>
@@ -288,7 +290,7 @@ function draw(S,err){
   document.getElementById("rank").textContent=S?RANKS[n]:"사원증";
   document.getElementById("pbar").style.width=(S?n/ROOMS.length*100:0)+"%";
   document.getElementById("ptxt").textContent=S?"전구를 다 켠 방 "+n+" / "+ROOMS.length:"";
-  setLevel(n,CLIMB);CLIMB=false;
+  setLevel(n);
   var cs=document.getElementById("csBox");cs.innerHTML=(S&&err&&err.moon==="cs")?'<form id="csF"><input name="cs" placeholder="아라호 콜사인" autocomplete="off"><button type="submit">아라호 기록 확인</button></form>':'';
   var cf=document.getElementById("csF");if(cf)cf.onsubmit=function(e){e.preventDefault();var v=cf.cs.value.trim();if(!v)return;ss("hub_cs_"+ME.cls+"_"+ME.num,v);load();};}
 
@@ -313,7 +315,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 function showPan(title,hint,bg,h){document.getElementById("libT").textContent=title;document.getElementById("libH").textContent=hint;
   document.querySelector("#lib .pan").style.background=bg;document.getElementById("libBody").innerHTML=h;document.getElementById("lib").hidden=false;}
 function closeLib(){document.getElementById("lib").hidden=true;}
-bld.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-k]");if(!a)return;var k=a.getAttribute("data-k");if(k==="note")openLib(e);else if(k==="exam")openExam(e);});
+bld.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-k]");if(!a)return;var k=a.getAttribute("data-k");
+  if(k!==AT||MOVING){e.preventDefault();walkTo(k);return;}
+  if(k==="note")openLib(e);else if(k==="exam")openExam(e);});
 document.addEventListener("click",function(e){var t=e.target,l=t.closest&&t.closest("[data-lib]");if(l)return (l.getAttribute("data-lib")==="exam"?openExam:openLib)(e);if(t.id==="lib"||(t.closest&&t.closest("#libX")))closeLib();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLib();});
 
@@ -341,11 +345,59 @@ function avaHTML(){var o="#5b4636",c=AVA,sw=' stroke="'+o+'" stroke-width="1.1" 
   else if(on("hat",3))h+='<path d="M-9.4 -35.4 Q0 -47.5 9.4 -35.4 Z" fill="#8a6a45"'+sw+'/><path d="M-12.4 -35.4 H12.4" stroke="'+o+'" stroke-width="2.4" stroke-linecap="round"/>';
   return h;}
 function renderAva(){var h=avaHTML();[].forEach.call(document.querySelectorAll(".ava,.avaP"),function(g){g.innerHTML=h;});}
-var climbT=[];
-function setLevel(n,climb){LEVEL=n;renderAva();climbT.forEach(clearTimeout);climbT=[];
-  [].forEach.call(document.querySelectorAll(".ava"),function(g){var P=g.getAttribute("data-pos").split(";").map(function(x){return x.split(",");});
-    function at(i){g.style.transform="translate("+P[i][0]+"px,"+P[i][1]+"px)";}
-    if(climb&&n>0){at(0);for(var i=1;i<=n;i++)(function(i){climbT.push(setTimeout(function(){at(i);},i*460));})(i);}else at(Math.min(n,P.length-1));});}
+/* ── 연구원 조종: 방(또는 층 이름)을 누르면 계단으로 걸어가고, 도착하면 [들어가기]가 뜬다 ── */
+var FLOOR={exam:-1,lobby:0,note:0,force:1,gas:2,heart:3,solar:4,moon:5},ORDER=["exam","lobby","force","gas","heart","solar","moon"];
+var GO={moon:"관제센터로",solar:"탐사하러",heart:"쉬러 가기",gas:"여행사로",force:"사무소로",note:"자료 보기",exam:"연습하러"};
+var AT=ss("lab_at")||"lobby",MOVING=false,walkT=[];if(FLOOR[AT]==null)AT="lobby";
+function setLevel(n){LEVEL=n;renderAva();snap();}
+function visSvg(){var L=bld.querySelectorAll("svg.wide,svg.tall");for(var i=0;i<L.length;i++)if(L[i].getBoundingClientRect().width>0)return L[i];return null;}
+function geo(svg){var vb=svg.viewBox.baseVal,sr=svg.getBoundingClientRect(),f=vb.width/sr.width,
+    P=svg.querySelector(".ava").getAttribute("data-pos").split(";").map(function(x){x=x.split(",");return [Number(x[0]),Number(x[1])];});
+  function box(k){var r=svg.querySelector('a.room[data-k="'+k+'"]').getBoundingClientRect();return {r:(r.right-sr.left)*f,b:(r.bottom-sr.top)*f};}
+  var lob=box("lobby"),S={};
+  ORDER.concat(["note"]).forEach(function(k){var x=box(k);S[k]=k==="moon"?[x.r+13,P[5][1]]:k==="exam"?[lob.r-22,x.b-5]:[x.r-22,x.b-5];});
+  return {P:P,S:S};}
+function route(G,from,to){var a=FLOOR[from],b=FLOOR[to],R=[];
+  if(a===b){R.push(G.S[to]);return R;}
+  if(a<0){R.push(G.S.lobby);a=0;if(b===0){if(to!=="lobby")R.push(G.S[to]);return R;}}
+  var end=Math.max(b,0),st=end>a?1:-1;R.push(G.P[a]);
+  for(var i=a;i!==end;i+=st)R.push(G.P[i+st]);
+  if(b<0){R.push(G.S.lobby);R.push(G.S.exam);}else R.push(G.S[to]);
+  return R;}
+function bubble(svg){var g=svg.querySelector(".goB");
+  if(!g){g=document.createElementNS("http://www.w3.org/2000/svg","a");g.setAttribute("class","goB");
+    g.innerHTML='<rect x="-38" y="-13" width="76" height="21" rx="10.5" fill="#fffdf6" stroke="#5b4636" stroke-width="1.6"/><path d="M-4 8 L0 13 L4 8" fill="#fffdf6" stroke="#5b4636" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 7.4 H3" stroke="#fffdf6" stroke-width="2"/><text class="rt" x="0" y="2.2" text-anchor="middle" style="font-size:11px"></text>';
+    svg.appendChild(g);}
+  return g;}
+function showB(svg,pt){var g=bubble(svg);
+  if(!GO[AT]||!pt){g.style.display="none";return;}
+  var src=svg.querySelector('a.room[data-k="'+AT+'"]'),w=svg.viewBox.baseVal.width;
+  g.setAttribute("data-k",AT);g.setAttribute("href",src.getAttribute("href"));
+  if(src.getAttribute("target")){g.setAttribute("target","_blank");g.setAttribute("rel","noopener");}else{g.removeAttribute("target");g.removeAttribute("rel");}
+  g.setAttribute("aria-label",GO[AT]+" 들어가기");g.querySelector("text").textContent=GO[AT]+" ▶";
+  g.setAttribute("transform","translate("+Math.max(41,Math.min(w-41,pt[0]))+" "+Math.max(16,pt[1]-62)+")");g.style.display="";}
+function put(svg,pt){svg.querySelector(".ava").style.transform="translate("+pt[0]+"px,"+pt[1]+"px)";}
+function snap(){walkT.forEach(clearTimeout);walkT=[];MOVING=false;var svg=visSvg();if(!svg)return;var G=geo(svg),g=svg.querySelector(".ava");
+  g.style.transition="none";put(svg,G.S[AT]);g.getBoundingClientRect();g.style.transition="";showB(svg,G.S[AT]);}
+function walkTo(k){if(FLOOR[k]==null)return;var svg=visSvg();if(!svg)return;
+  walkT.forEach(clearTimeout);walkT=[];
+  if(k===AT&&!MOVING)return;
+  var G=geo(svg),R=route(G,AT,k);AT=k;ss("lab_at",k);MOVING=true;bubble(svg).style.display="none";
+  R.forEach(function(pt,i){walkT.push(setTimeout(function(){put(svg,pt);},i*300));});
+  walkT.push(setTimeout(function(){MOVING=false;showB(svg,G.S[k]);},R.length*300+60));}
+var rzT=null,rzW=innerWidth;window.addEventListener("resize",function(){if(innerWidth===rzW)return;rzW=innerWidth;clearTimeout(rzT);rzT=setTimeout(snap,150);});
+/* 키보드: ↑↓ 층 이동, ←→ 1층 자료실·로비, Enter 들어가기 */
+document.addEventListener("keydown",function(e){
+  var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||tag==="BUTTON"||e.ctrlKey||e.metaKey||e.altKey)return;
+  var lib=document.getElementById("lib");if(lib&&!lib.hidden)return;
+  var i=ORDER.indexOf(AT==="note"?"lobby":AT),k=null;
+  if(e.key==="ArrowUp")k=ORDER[Math.min(i+1,ORDER.length-1)];
+  else if(e.key==="ArrowDown")k=ORDER[Math.max(i-1,0)];
+  else if(e.key==="ArrowLeft"&&AT==="lobby")k="note";
+  else if(e.key==="ArrowRight"&&AT==="note")k="lobby";
+  else if(e.key==="Enter"&&!MOVING&&GO[AT]&&!(tag==="A")){e.preventDefault();
+    if(AT==="note")openLib();else if(AT==="exam")openExam();else window.open(bld.querySelector('a.room[data-k="'+AT+'"]').getAttribute("href"),"_blank","noopener");return;}
+  if(k){e.preventDefault();if(k!==AT)walkTo(k);}});
 function openAva(e){if(e)e.preventDefault();if(!ME)return;
   function b(k,v,inner,cls){return '<button type="button" class="'+(cls||"")+(AVA[k]===v?" sel":"")+'" data-av="'+k+':'+v+'">'+inner+'</button>';}
   var h='<div class="avp"><svg viewBox="-18 -50 36 52" width="110" height="160" aria-hidden="true"><g class="avaP"></g></svg></div>';
