@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신연랩 · 신나는 연구소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBaReunHiPi/subsets/NanumBaReunHiPi-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--ink:#3d3226;--paper:#fbf7ee;--line:#d9cfb8;--navy:#5b4636;--lit:#ffd66b;--dark:#33405f;--red:#d64541;--blue:#2f6fd0;--green:#3f7d5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:linear-gradient(rgba(91,70,54,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(91,70,54,.05) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:6px 2px 10px}
+header h1{margin:0;font-size:34px;font-family:'Jua','NanumBaReunHiPi',sans-serif;font-weight:400;color:#5b4636}
+header small{color:#6b6450;font-weight:600}
+header .sp{flex:1}
+header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
+/* 늘 보이는 줄: 공지 + D-DAY */
+.top{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
+.news,.dday{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.news h2,.dday h2{margin:0 0 4px;font-size:12px;letter-spacing:.08em;color:#8a7f62}
+.news ul{margin:0;padding:0;list-style:none}
+.news li{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+.tag{flex:none;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:#e6efe4;color:var(--green)}
+.tag.ex{background:#fde9e8;color:var(--red)}
+.dday{min-width:150px;text-align:center}
+.dday b{display:block;font-size:30px;line-height:1.1;color:var(--red)}
+.dday span{font-size:13px;color:#6b6450}
+/* 건물 + 옆 칸 */
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.bld{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;position:relative;overflow:hidden}
+.bld svg{display:block;width:100%;height:auto;border-radius:12px}
+.room{cursor:pointer}
+.room:hover .fl,.room:focus .fl{stroke:#d64541;stroke-width:3.4}
+.room:focus{outline:none}
+.rt{font-family:'Jua','NanumBaReunHiPi',sans-serif;font-weight:400;font-size:14px;fill:#5b4636}
+.hand{font-family:'Jua','NanumBaReunHiPi',sans-serif}
+.dim{fill:#7d776c;opacity:.42;transition:opacity .6s}
+.on .dim{opacity:0}
+.bulb{fill:#cfc8b8;stroke:#5b4636;stroke-width:.7;transition:fill .6s}
+.on .bulb{fill:var(--c)}
+.done{opacity:0;transition:opacity .6s}
+.on .done{opacity:1}
+.side{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h2{margin:0 0 6px;font-size:15px}
+.idc{display:flex;gap:12px;align-items:center}
+.idc .ph{flex:none;width:54px;height:54px;border-radius:12px;background:#e8f0fc;display:grid;place-items:center}
+.idc b{font-size:17px}
+.bar{height:10px;border-radius:999px;background:#eee6d3;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--lit);width:0;transition:width .5s}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.list li:first-child{border-top:0}
+.list .lamp{flex:none;width:14px;height:14px;border-radius:50%;background:#cfc8b8;border:1px solid #5b4636}
+.list li.on .lamp{background:var(--lit);box-shadow:0 0 0 3px #fff3c4}
+.list .t{flex:1;min-width:0}
+.list .t b{display:block}
+.list .t small{color:#6b6450}
+.list a.go{flex:none;text-decoration:none;font-weight:700;font-size:13px;border:1px solid var(--navy);border-radius:999px;padding:4px 12px}
+.demo{font-size:12px;color:#8a7f62;margin-top:8px}
+.demo button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.word{font-size:14px;color:#4b4534}
+@media (max-width:760px){.main{grid-template-columns:1fr}.top{grid-template-columns:1fr}.dday{display:flex;align-items:center;justify-content:center;gap:10px}.dday b{display:inline;font-size:24px}}
+
+.guest .dim{opacity:0}
+.bulb.lit{fill:var(--c)}
+.list li.half .lamp{background:linear-gradient(90deg,var(--lit) 50%,#cfc8b8 50%)}
+.list .nl{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.list .nl a{font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:#fffdf6}
+#loginBox form,#csBox form{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#loginBox select,#loginBox input,#csBox input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0;flex:1 1 84px}
+#loginBox button,#csBox button{font:inherit;font-weight:700;padding:6px 14px;border:1px solid var(--navy);border-radius:8px;background:var(--navy);color:#fff;cursor:pointer}
+#loginBox .btns{display:flex;gap:6px;margin-top:10px}
+#loginBox .btns button{background:#fff;color:var(--navy)}
+.err{color:#b3261e;font-size:13px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>신연랩</h1><small>신나는 연구소</small><span class="sp"></span>
+    <a class="tch" id="tch" href="#">소장실 (선생님)</a>
+  </header>
+
+  <div class="top">
+    <section class="news"><h2>오늘의 소식</h2><ul id="news"></ul></section>
+    <section class="dday"><h2 id="ddn">D-DAY</h2><b id="ddv">–</b><span id="ddd"></span></section>
+  </div>
+
+  <div class="main">
+    <div class="bld" id="bld">
+      <svg viewBox="0 0 400 626" role="img" aria-label="신연랩 건물. 방을 누르면 그 방으로 들어갑니다.">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcecf7"/><stop offset="1" stop-color="#fdf1dc"/></linearGradient></defs>
+<rect width="400" height="626" fill="url(#sky)"/>
+<g fill="#fff" opacity=".9"><ellipse cx="70" cy="60" rx="30" ry="11"/><ellipse cx="92" cy="52" rx="20" ry="11"/><ellipse cx="350" cy="130" rx="26" ry="9"/><ellipse cx="334" cy="123" rx="16" ry="9"/></g>
+<g id="moon" transform="translate(340 50)"></g><text x="340" y="82" text-anchor="middle" font-size="11" fill="#5b4636" id="moonName" class="hand"></text>
+<g transform="translate(0 86)"><rect x="0" y="414" width="400" height="126" fill="#c7a981"/><path d="M0 414 H400" stroke="#5b4636" stroke-width="2"/>
+<path d="M0 414 q20 -10 40 0 q20 -8 20 0 M340 414 q14 -10 30 0 q16 -8 30 0" fill="#9fcf9a" stroke="#5b4636" stroke-width="1.4"/>
+</g>
+<path d="M60 150 H340" stroke="#5b4636" stroke-width="2.4"/><path d="M266 150 V138 H334 V150" fill="none" stroke="#5b4636" stroke-width="1.6"/>
+<path d="M296 150 V100" stroke="#5b4636" stroke-width="2"/><path d="M296 100 h36 l-7 8 l7 8 h-36 z" fill="#ff9f8a" stroke="#5b4636" stroke-width="1.4"/><text x="312" y="112" text-anchor="middle" font-size="10.5" class="hand" fill="#fff">신연랩</text>
+<a class="room" data-k="moon" href="https://syjh0412.github.io/araho-earthmoon/" target="_blank" rel="noopener"><path d="M148 150 A52 52 0 0 1 252 150 Z" fill="#bfe3d6"/><path d="M200 98 L214 150 H186 Z" fill="#2c3a5e"/><circle cx="198" cy="126" r="1.4" fill="#fff"/><circle cx="204" cy="138" r="1" fill="#fff"/><path d="M206 118 L244 84" stroke="#5b4636" stroke-width="9" stroke-linecap="round"/><path d="M206 118 L244 84" stroke="#e9c99a" stroke-width="5.5" stroke-linecap="round"/><path class="dim" d="M148 150 A52 52 0 0 1 252 150 Z"/><path class="fl" d="M148 150 A52 52 0 0 1 252 150 Z" fill="none" stroke="#5b4636" stroke-width="2.4"/><g><rect x="64" y="118" width="124" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="126.0" y="134" text-anchor="middle">아라호 관제센터</text></g><g class="done" transform="translate(262 136)"><circle r="11" fill="#fff" stroke="#3f7d5a" stroke-width="2"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#3f7d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a>
+<a class="room" data-k="heart" href="https://syjh0412.github.io/moon-message/?s=AKfycbyR9iRA2c2sfy2P2mW401Lq1GHl0N6zom_4yaPCsH7Gn3pzM-uGCU1EEXdSm5IH3KrKfg" target="_blank" rel="noopener"><rect x="60" y="150" width="280" height="86" fill="#fde8ef"/><rect x="60" y="227" width="280" height="9" fill="#d9b98a"/><path d="M60 227 H340" stroke="#5b4636" stroke-width="1.2"/><path d="M66 152 Q200 166 334 152" fill="none" stroke="#5b4636" stroke-width="1"/><circle cx="90.4" cy="157" r="3" fill="#ff9f8a" stroke="#5b4636" stroke-width=".7"/><circle cx="114.8" cy="157" r="3" fill="#ffd66b" stroke="#5b4636" stroke-width=".7"/><circle cx="139.2" cy="160" r="3" fill="#f7b6d2" stroke="#5b4636" stroke-width=".7"/><circle cx="163.6" cy="160" r="3" fill="#a9c8ff" stroke="#5b4636" stroke-width=".7"/><circle cx="188.0" cy="160" r="3" fill="#ff9f8a" stroke="#5b4636" stroke-width=".7"/><circle cx="212.4" cy="160" r="3" fill="#ffd66b" stroke="#5b4636" stroke-width=".7"/><circle cx="236.8" cy="160" r="3" fill="#f7b6d2" stroke="#5b4636" stroke-width=".7"/><circle cx="261.2" cy="160" r="3" fill="#a9c8ff" stroke="#5b4636" stroke-width=".7"/><circle cx="285.6" cy="157" r="3" fill="#ff9f8a" stroke="#5b4636" stroke-width=".7"/><circle cx="310.0" cy="157" r="3" fill="#ffd66b" stroke="#5b4636" stroke-width=".7"/><g><rect x="70" y="164" width="96" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="118" y="180" text-anchor="middle">달빛 다락방</text></g><circle cx="296" cy="192" r="22" fill="#2c3a5e" stroke="#5b4636" stroke-width="2.2"/><path d="M300 178 a14 14 0 1 0 8 24 a11 11 0 1 1 -8 -24z" fill="#ffe99a"/><circle cx="284" cy="184" r="1.3" fill="#fff"/><circle cx="290" cy="204" r="1" fill="#fff"/><circle cx="308" cy="186" r="1" fill="#fff"/><rect x="232" y="194" width="26" height="20" rx="4" fill="#ff9f8a" stroke="#5b4636" stroke-width="1.5"/><path d="M237 202 h16" stroke="#5b4636" stroke-width="2" stroke-linecap="round"/><path d="M245 214 v13" stroke="#5b4636" stroke-width="2.4"/><path d="M258 198 h7 v6 h-7" fill="#ffd66b" stroke="#5b4636" stroke-width="1.1"/><rect x="150" y="212" width="62" height="6" rx="2" fill="#b98652" stroke="#5b4636" stroke-width="1.3"/><path d="M158 218 v9 M204 218 v9" stroke="#5b4636" stroke-width="2"/><path d="M160 202 h14 v6 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4 z" fill="#fff" stroke="#5b4636" stroke-width="1.2"/><path d="M174 204 q5 0 5 3 q0 3 -5 3" fill="none" stroke="#5b4636" stroke-width="1.1"/><path d="M164 198 q2 -3 0 -6 M170 198 q2 -3 0 -6" fill="none" stroke="#5b4636" stroke-width=".9" opacity=".6"/><g transform="rotate(-10 196 204)"><rect x="187" y="196" width="13" height="16" rx="2" fill="#2c3a5e" stroke="#5b4636" stroke-width="1"/><circle cx="193.5" cy="204" r="3" fill="#ffe99a"/></g><rect x="196" y="196" width="13" height="16" rx="2" fill="#fff8e6" stroke="#5b4636" stroke-width="1"/><path d="M202.5 207 l-3.5 -3.4 a2 2 0 0 1 3.5 -2 a2 2 0 0 1 3.5 2 z" fill="#f08a9b"/><ellipse cx="108" cy="222" rx="20" ry="6" fill="#d7b6f0" stroke="#5b4636" stroke-width="1.4"/><ellipse cx="132" cy="223" rx="12" ry="4.5" fill="#9fd8c0" stroke="#5b4636" stroke-width="1.2"/><rect class="fl" x="60" y="150" width="280" height="86" fill="none" stroke="#5b4636" stroke-width="2.4"/></a>
+<g transform="translate(0 86)"><a class="room" data-k="gas" href="https://syjh0412.github.io/gas-trip/" target="_blank" rel="noopener"><rect x="60" y="150" width="280" height="86" fill="#dcefff"/><rect x="60" y="227" width="280" height="9" fill="#d9b98a"/><path d="M60 227 H340" stroke="#5b4636" stroke-width="1.2"/><g><rect x="70" y="164" width="128" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="134.0" y="180" text-anchor="middle">기체 안전 여행사</text></g><path d="M66 152 Q200.0 164 334 152" fill="none" stroke="#5b4636" stroke-width="1"/><circle class="bulb" cx="88.3" cy="155.8" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="110.7" cy="157.3" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="133.0" cy="158.5" r="3" style="--c:#a9c8ff"/><circle class="bulb" cx="155.3" cy="159.3" r="3" style="--c:#ff9f8a"/><circle class="bulb" cx="177.7" cy="159.8" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="200.0" cy="160.0" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="222.3" cy="159.8" r="3" style="--c:#a9c8ff"/><circle class="bulb" cx="244.7" cy="159.3" r="3" style="--c:#ff9f8a"/><circle class="bulb" cx="267.0" cy="158.5" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="289.3" cy="157.3" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="311.7" cy="155.8" r="3" style="--c:#a9c8ff"/><circle cx="300" cy="198" r="17" fill="#cfeaff" stroke="#5b4636" stroke-width="2"/><path d="M283 198 H317 M300 181 V215" stroke="#5b4636" stroke-width="1.2"/><rect x="216" y="176" width="34" height="42" rx="2" fill="#fff" stroke="#5b4636" stroke-width="1.4"/><ellipse cx="233" cy="191" rx="9" ry="10" fill="#ff9f8a" stroke="#5b4636" stroke-width="1"/><path d="M227 199 L231 207 H235 L239 199" fill="none" stroke="#5b4636" stroke-width="1"/><rect x="230" y="207" width="6" height="5" fill="#c99b62" stroke="#5b4636" stroke-width=".8"/><path d="M92 213 Q95 220 92 226" fill="none" stroke="#5b4636" stroke-width=".9"/><circle cx="92" cy="204" r="9" fill="#a9c8ff" stroke="#5b4636" stroke-width="1.3"/><circle cx="89" cy="201" r="2" fill="#fff" opacity=".8"/><path d="M116 207 Q119 214 116 220" fill="none" stroke="#5b4636" stroke-width=".9"/><circle cx="116" cy="198" r="9" fill="#ffd66b" stroke="#5b4636" stroke-width="1.3"/><circle cx="113" cy="195" r="2" fill="#fff" opacity=".8"/><path d="M140 215 Q143 222 140 228" fill="none" stroke="#5b4636" stroke-width=".9"/><circle cx="140" cy="206" r="9" fill="#9fd8c0" stroke="#5b4636" stroke-width="1.3"/><circle cx="137" cy="203" r="2" fill="#fff" opacity=".8"/><rect x="166" y="204" width="34" height="23" rx="4" fill="#e8a05c" stroke="#5b4636" stroke-width="1.5"/><path d="M176 204 v-6 h14 v6" fill="none" stroke="#5b4636" stroke-width="1.5"/><path d="M166 213 H200" stroke="#5b4636" stroke-width="1"/><circle cx="266" cy="214" r="9" fill="#9fd8c0" stroke="#5b4636" stroke-width="1.3"/><path d="M258 212 q8 -5 16 2" fill="none" stroke="#5b4636" stroke-width=".9"/><path d="M266 223 v4 M259 227 h14" stroke="#5b4636" stroke-width="1.4"/><rect class="dim" x="60" y="150" width="280" height="86"/><rect class="fl" x="60" y="150" width="280" height="86" fill="none" stroke="#5b4636" stroke-width="2.4"/><g class="done" transform="translate(320 168)"><circle r="11" fill="#fff" stroke="#3f7d5a" stroke-width="2"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#3f7d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a>
+<a class="room" data-k="force" href="https://syjh0412.github.io/question/" target="_blank" rel="noopener"><rect x="60" y="236" width="280" height="86" fill="#f8e3d6"/><rect x="60" y="313" width="280" height="9" fill="#d9b98a"/><path d="M60 313 H340" stroke="#5b4636" stroke-width="1.2"/><g><rect x="70" y="250" width="118" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="129.0" y="266" text-anchor="middle">힘 탐정 사무소</text></g><path d="M66 238 Q200.0 250 334 238" fill="none" stroke="#5b4636" stroke-width="1"/><circle class="bulb" cx="88.3" cy="241.8" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="110.7" cy="243.3" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="133.0" cy="244.5" r="3" style="--c:#a9c8ff"/><circle class="bulb" cx="155.3" cy="245.3" r="3" style="--c:#ff9f8a"/><circle class="bulb" cx="177.7" cy="245.8" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="200.0" cy="246.0" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="222.3" cy="245.8" r="3" style="--c:#a9c8ff"/><circle class="bulb" cx="244.7" cy="245.3" r="3" style="--c:#ff9f8a"/><circle class="bulb" cx="267.0" cy="244.5" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="289.3" cy="243.3" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="311.7" cy="241.8" r="3" style="--c:#a9c8ff"/><rect x="200" y="258" width="62" height="40" rx="2" fill="#e9c99a" stroke="#5b4636" stroke-width="1.5"/><rect x="206" y="264" width="14" height="12" fill="#fff" stroke="#5b4636" stroke-width=".8"/><rect x="238" y="262" width="16" height="12" fill="#fffbe0" stroke="#5b4636" stroke-width=".8"/><rect x="222" y="280" width="15" height="12" fill="#fff" stroke="#5b4636" stroke-width=".8"/><path d="M213 270 L246 268 L229 286 Z" fill="none" stroke="#d64541" stroke-width="1.2"/><rect x="96" y="296" width="74" height="6" fill="#b98652" stroke="#5b4636" stroke-width="1.3"/><path d="M102 302 V313 M164 302 V313" stroke="#5b4636" stroke-width="2"/><path d="M150 296 v-12 l-12 -6" fill="none" stroke="#5b4636" stroke-width="1.6"/><path d="M130 276 l10 -6 l6 10 z" fill="#ffd66b" stroke="#5b4636" stroke-width="1.2"/><circle cx="112" cy="287" r="7" fill="#dff1ff" stroke="#5b4636" stroke-width="2"/><path d="M117 292 l8 6" stroke="#5b4636" stroke-width="3" stroke-linecap="round"/><path d="M300 313 V262 M292 268 h16" stroke="#5b4636" stroke-width="2"/><path d="M286 268 q14 -16 28 0 z" fill="#8a6a45" stroke="#5b4636" stroke-width="1.3"/><path d="M282 268 h36" stroke="#5b4636" stroke-width="2.4" stroke-linecap="round"/><path d="M190 306 H226" stroke="#d64541" stroke-width="2.6" stroke-linecap="round"/><path d="M234 306 l-9 -5 v10 z" fill="#d64541"/><rect class="dim" x="60" y="236" width="280" height="86"/><rect class="fl" x="60" y="236" width="280" height="86" fill="none" stroke="#5b4636" stroke-width="2.4"/><g class="done" transform="translate(320 254)"><circle r="11" fill="#fff" stroke="#3f7d5a" stroke-width="2"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#3f7d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a>
+<a class="room" data-k="note" href="https://syjh0412.github.io/test/hub/" target="_blank" rel="noopener"><rect x="60" y="322" width="150" height="92" fill="#fdf0c4"/><rect x="60" y="405" width="150" height="9" fill="#d9b98a"/><path d="M60 405 H210" stroke="#5b4636" stroke-width="1.2"/><g><rect x="70" y="328" width="62" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="101.0" y="344" text-anchor="middle">자료실</text></g><rect x="88" y="354" width="92" height="56" fill="#c99b62" stroke="#5b4636" stroke-width="1.5"/><rect x="91" y="356" width="86" height="15" fill="#fff3d8"/><rect x="91" y="374" width="86" height="15" fill="#fff3d8"/><rect x="91" y="392" width="86" height="15" fill="#fff3d8"/><rect x="92" y="359" width="7" height="12" fill="#ff9f8a" stroke="#5b4636" stroke-width=".8"/><rect x="100" y="359" width="9" height="12" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="110" y="360" width="6" height="11" fill="#ff9f8a" stroke="#5b4636" stroke-width=".8"/><rect x="117" y="358" width="9" height="13" fill="#9fd8c0" stroke="#5b4636" stroke-width=".8"/><rect x="127" y="360" width="6" height="11" fill="#d7b6f0" stroke="#5b4636" stroke-width=".8"/><rect x="134" y="359" width="8" height="12" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="143" y="359" width="6" height="12" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="150" y="358" width="6" height="13" fill="#9fd8c0" stroke="#5b4636" stroke-width=".8"/><rect x="157" y="360" width="8" height="11" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="166" y="359" width="8" height="12" fill="#f2c08a" stroke="#5b4636" stroke-width=".8"/><rect x="92" y="378" width="8" height="11" fill="#d7b6f0" stroke="#5b4636" stroke-width=".8"/><rect x="101" y="376" width="8" height="13" fill="#a9c8ff" stroke="#5b4636" stroke-width=".8"/><rect x="110" y="378" width="7" height="11" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="118" y="377" width="9" height="12" fill="#ff9f8a" stroke="#5b4636" stroke-width=".8"/><rect x="128" y="378" width="8" height="11" fill="#9fd8c0" stroke="#5b4636" stroke-width=".8"/><rect x="137" y="376" width="8" height="13" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="146" y="377" width="9" height="12" fill="#d7b6f0" stroke="#5b4636" stroke-width=".8"/><rect x="156" y="377" width="8" height="12" fill="#a9c8ff" stroke="#5b4636" stroke-width=".8"/><rect x="165" y="378" width="7" height="11" fill="#9fd8c0" stroke="#5b4636" stroke-width=".8"/><rect x="92" y="396" width="8" height="11" fill="#ff9f8a" stroke="#5b4636" stroke-width=".8"/><rect x="101" y="395" width="6" height="12" fill="#f2c08a" stroke="#5b4636" stroke-width=".8"/><rect x="108" y="394" width="8" height="13" fill="#d7b6f0" stroke="#5b4636" stroke-width=".8"/><rect x="117" y="394" width="9" height="13" fill="#9fd8c0" stroke="#5b4636" stroke-width=".8"/><rect x="127" y="394" width="7" height="13" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="135" y="395" width="6" height="12" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="142" y="395" width="9" height="12" fill="#ffd66b" stroke="#5b4636" stroke-width=".8"/><rect x="152" y="395" width="8" height="12" fill="#f2c08a" stroke="#5b4636" stroke-width=".8"/><rect x="161" y="394" width="8" height="13" fill="#d7b6f0" stroke="#5b4636" stroke-width=".8"/><path d="M88 372.5 H180 M88 390.5 H180" stroke="#5b4636" stroke-width="1.2"/><rect class="dim" x="60" y="322" width="150" height="92"/><rect class="fl" x="60" y="322" width="150" height="92" fill="none" stroke="#5b4636" stroke-width="2.4"/><g class="done" transform="translate(190 340)"><circle r="11" fill="#fff" stroke="#3f7d5a" stroke-width="2"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#3f7d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a>
+<a class="room" data-k="lobby" href="#mine"><rect x="210" y="322" width="130" height="92" fill="#ebe6f7"/><rect x="210" y="405" width="130" height="9" fill="#d9b98a"/><path d="M210 405 H340" stroke="#5b4636" stroke-width="1.2"/><g><rect x="220" y="328" width="46" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="243.0" y="344" text-anchor="middle">로비</text></g><rect x="290" y="358" width="34" height="48" rx="3" fill="#b98652" stroke="#5b4636" stroke-width="1.6"/><circle cx="317" cy="384" r="2.4" fill="#ffd66b" stroke="#5b4636" stroke-width=".7"/><rect x="295" y="364" width="24" height="14" rx="2" fill="#dff1ff" stroke="#5b4636" stroke-width="1"/><rect x="220" y="358" width="50" height="30" rx="2" fill="#e9c99a" stroke="#5b4636" stroke-width="1.4"/><rect x="225" y="363" width="16" height="9" fill="#fff"/><rect x="245" y="363" width="20" height="9" fill="#fffbe0"/><rect x="225" y="376" width="40" height="7" fill="#fff"/><path d="M272 406 l2 -10 h12 l2 10 z" fill="#e08a5c" stroke="#5b4636" stroke-width="1.2"/><path d="M280 396 q-10 -10 -2 -16 q2 8 2 16 q6 -12 12 -10 q-2 8 -12 10" fill="#7fbf8f" stroke="#5b4636" stroke-width="1"/><rect class="dim" x="210" y="322" width="130" height="92"/><rect class="fl" x="210" y="322" width="130" height="92" fill="none" stroke="#5b4636" stroke-width="2.4"/><g class="done" transform="translate(320 340)"><circle r="11" fill="#fff" stroke="#3f7d5a" stroke-width="2"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#3f7d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a>
+<a class="room" data-k="exam" href="https://syjh0412.github.io/test/hub/" target="_blank" rel="noopener"><rect x="60" y="420" width="280" height="84" fill="#e8def5"/><rect x="60" y="495" width="280" height="9" fill="#d9b98a"/><path d="M60 495 H340" stroke="#5b4636" stroke-width="1.2"/><g><rect x="70" y="434" width="92" height="22" rx="7" fill="#fff8e6" stroke="#5b4636" stroke-width="1.6"/><text class="rt" x="116.0" y="450" text-anchor="middle">시험 준비실</text></g><path d="M66 422 Q200.0 434 334 422" fill="none" stroke="#5b4636" stroke-width="1"/><circle class="bulb" cx="88.3" cy="425.8" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="110.7" cy="427.3" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="133.0" cy="428.5" r="3" style="--c:#a9c8ff"/><circle class="bulb" cx="155.3" cy="429.3" r="3" style="--c:#ff9f8a"/><circle class="bulb" cx="177.7" cy="429.8" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="200.0" cy="430.0" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="222.3" cy="429.8" r="3" style="--c:#a9c8ff"/><circle class="bulb" cx="244.7" cy="429.3" r="3" style="--c:#ff9f8a"/><circle class="bulb" cx="267.0" cy="428.5" r="3" style="--c:#ffd66b"/><circle class="bulb" cx="289.3" cy="427.3" r="3" style="--c:#9fd8c0"/><circle class="bulb" cx="311.7" cy="425.8" r="3" style="--c:#a9c8ff"/><circle cx="300" cy="462" r="12" fill="#fff" stroke="#5b4636" stroke-width="1.8"/><path d="M300 462 V454 M300 462 l6 4" stroke="#5b4636" stroke-width="1.6" stroke-linecap="round"/><rect x="176" y="438" width="80" height="24" rx="2" fill="#4f6b4f" stroke="#5b4636" stroke-width="1.5"/><text x="216" y="455" text-anchor="middle" font-size="12.5" fill="#fff" class="hand">연습실 1 · 2 · 3</text><rect x="92" y="478" width="44" height="5" fill="#b98652" stroke="#5b4636" stroke-width="1.2"/><path d="M96 483 V495 M132 483 V495" stroke="#5b4636" stroke-width="1.8"/><rect x="100" y="471" width="18" height="7" fill="#fff" stroke="#5b4636" stroke-width=".9"/><path d="M123 477 l7 -8" stroke="#f0a500" stroke-width="2.2" stroke-linecap="round"/><rect x="160" y="478" width="44" height="5" fill="#b98652" stroke="#5b4636" stroke-width="1.2"/><path d="M164 483 V495 M200 483 V495" stroke="#5b4636" stroke-width="1.8"/><rect x="168" y="471" width="18" height="7" fill="#fff" stroke="#5b4636" stroke-width=".9"/><path d="M191 477 l7 -8" stroke="#f0a500" stroke-width="2.2" stroke-linecap="round"/><rect x="228" y="478" width="44" height="5" fill="#b98652" stroke="#5b4636" stroke-width="1.2"/><path d="M232 483 V495 M268 483 V495" stroke="#5b4636" stroke-width="1.8"/><rect x="236" y="471" width="18" height="7" fill="#fff" stroke="#5b4636" stroke-width=".9"/><path d="M259 477 l7 -8" stroke="#f0a500" stroke-width="2.2" stroke-linecap="round"/><rect class="dim" x="60" y="420" width="280" height="84"/><rect class="fl" x="60" y="420" width="280" height="84" fill="none" stroke="#5b4636" stroke-width="2.4"/><g class="done" transform="translate(320 438)"><circle r="11" fill="#fff" stroke="#3f7d5a" stroke-width="2"/><path d="M-5 0 l4 4 l7 -8" fill="none" stroke="#3f7d5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a>
+<path d="M30 414 V378" stroke="#5b4636" stroke-width="5"/><circle cx="30" cy="364" r="20" fill="#9fcf9a" stroke="#5b4636" stroke-width="1.8"/><circle cx="22" cy="358" r="3" fill="#ff9f8a"/><circle cx="38" cy="368" r="3" fill="#ffd66b"/>
+<g transform="translate(368 398)"><ellipse cx="0" cy="8" rx="11" ry="9" fill="#f2c08a" stroke="#5b4636" stroke-width="1.5"/><circle cx="0" cy="-5" r="8" fill="#f2c08a" stroke="#5b4636" stroke-width="1.5"/><path d="M-7 -9 l1 -8 l6 5 M7 -9 l-1 -8 l-6 5" fill="#f2c08a" stroke="#5b4636" stroke-width="1.5" stroke-linejoin="round"/><circle cx="-3" cy="-6" r="1" fill="#5b4636"/><circle cx="3" cy="-6" r="1" fill="#5b4636"/><path d="M-2 -2 q2 2 4 0" fill="none" stroke="#5b4636" stroke-width="1"/><path d="M10 12 q12 0 8 -12" fill="none" stroke="#5b4636" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="200" y="528" text-anchor="middle" font-size="12" fill="#5b4636" class="hand">새 단원이 생기면 방이 늘어나요</text>
+</g>
+</svg>
+    </div>
+
+    <div class="side">
+      <section class="card" id="mine">
+        <div class="idc">
+          <div class="ph"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="12" r="7" fill="#5b9bd8"/><path d="M4 32c1-9 7-12 13-12s12 3 13 12z" fill="#5b9bd8"/></svg></div>
+          <div style="flex:1;min-width:0"><b id="rank">사원증</b><br><small id="who"></small>
+            <div class="bar"><i id="pbar"></i></div><small id="ptxt"></small></div>
+        </div>
+        <div id="loginBox"></div><div id="csBox"></div>
+      </section>
+      <section class="card">
+        <h2>방 목록 <small style="font-weight:500;color:#6b6450">— 전구가 다 켜진 방은 다 한 곳</small></h2>
+        <ul class="list" id="list"></ul>
+        <p class="demo">꼬마전구는 그 방에서 한 만큼 켜지고, 다 하면 방이 환해져요. 자료실은 이 기기에서 한 단권화 노트 기록으로 켜져요.</p>
+      </section>
+      <section class="card word"><b>교실 한마디</b><br><span id="word"></span></section>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── 여기만 고치면 되는 설정 ── */
+var NEWS=[["공지","신연랩에 오신 것을 환영합니다!"],["평가","과학 시험 대비 연습실이 지하에 열려 있어요."]];
+var EXAM={name:"과학 시험",date:"2026-12-18"};
+var WORDS=["모르는 것을 모른다고 말하는 데서 과학이 시작된다.","그래프는 점이 아니라 경향을 보는 것!","입자로 설명해 보자."];
+var HUB="https://syjh0412.github.io/test/hub/";
+var API_GAS="https://script.google.com/macros/s/AKfycbxbvXQSs2h9tIhctngXsC4tdaWXCe8lGf3iz2iLqOJQBaazbtuyjCnONKZuI2IJFWVUMg/exec",API_F="https://script.google.com/macros/s/AKfycbxxP2vCoD8f3q7nGbX8aga4kYP9_cX6r6vQum7YWVfRGcWcLO96vmxmXX0YEg1c7-g/exec",API_M="https://script.google.com/macros/s/AKfycbxNm28yoKc0w33ZKzgVZspQVUxzagBU1oewJEIJef4qILhxR93avtzHD3llbvumzJlaBA/exec";
+  var A=[
+    {k:"force",nm:"힘 탐정 사무소",sub:"힘의 작용 · 시험 연습",src:"force",url:"https://syjh0412.github.io/question/",q:"f11 f12 f13 f21 f22 f23 f31 f32 f33 f41 f42 f43 f51 f52 f53 f61 f62 f63 f71 f72 f73".split(" "),n:["n1","n2","n3"]},
+    {k:"gas",nm:"통통 입자 여행",sub:"기체의 성질 · 시험 연습",src:"gas",url:"https://syjh0412.github.io/gas-trip/",q:"g12 g13 g21 g23 g31 g33 g41 g42 g51 g52 g61 g63 g71 g73".split(" "),n:["n1","n2"]},
+    {k:"moon",nm:"아라호 관제센터 시즌 2",sub:"지구와 달 · 시험 연습",src:"moon",url:"https://syjh0412.github.io/araho-earthmoon/",q:"x11 x1 x2 x3 x12 x13 x5 x14 x15 x7 x18 x17 x9b".split(" "),n:["n4","n2"]},
+    {k:"final",nm:"정기시험 연습실",sub:"세 단원 종합",src:"final",url:"https://syjh0412.github.io/test/",q:"t01 t02 t03 t04 t05 t06 t07 t08 t09 t10 t11 t12 t13b t14 t15 t16 t17 t18 t19 t20 t21 t22".split(" "),n:["e1","e2"]},
+    {k:"final2n",nm:"정기시험 연습실 2",sub:"옳은 것 모두 고르기",src:"final2n",url:"https://syjh0412.github.io/test/2/",q:"m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12 m13 m14 m15 m16 m17 m18 m19 m20 m21 m22".split(" "),n:["e1","e2"],paper:true},
+    {k:"final2",nm:"정기시험 연습실 3",sub:"실전 대비",src:"final2",url:"https://syjh0412.github.io/test/3/",q:"p01 p02 p03 p04 p05 p06 p07 p08 p09 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22".split(" "),n:["e1","e2"]}
+  ];
+var ROOMS=[
+  {k:"force",nm:"힘 탐정 사무소",sub:"2층 · 힘의 작용",url:"https://syjh0412.github.io/question/",parts:["force"]},
+  {k:"gas",nm:"기체 안전 여행사",sub:"3층 · 기체의 성질",url:"https://syjh0412.github.io/gas-trip/",parts:["gas"]},
+  {k:"moon",nm:"아라호 관제센터",sub:"옥상 · 지구와 달의 운동",url:"https://syjh0412.github.io/araho-earthmoon/",parts:["moon"]},
+  {k:"note",nm:"자료실",sub:"1층 · 단권화 노트 3권",url:HUB},
+  {k:"exam",nm:"시험 준비실",sub:"지하 · 정기시험 연습실 1 · 2 · 3",url:HUB,parts:["final","final2n","final2"]}
+];
+var NOTES=[["force","힘의 작용"],["gas","기체의 성질"],["moon","지구와 달"]];
+var RANKS=["수습 연구원","연구원","선임 연구원","책임 연구원","수석 연구원","명예 소장"];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){return null;}}
+function post(o){return fetch(API_GAS,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json();});}
+var seq=0;
+function jsonp(api,params){return new Promise(function(done,fail){var cb="lcb_"+(++seq)+"_"+Date.now(),sc,q=["callback="+cb];
+  var tm=setTimeout(function(){clean();fail("시간 초과");},20000);
+  function clean(){clearTimeout(tm);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc&&sc.parentNode)sc.parentNode.removeChild(sc);}
+  window[cb]=function(r){clean();if(r&&r.ok)done(r);else fail((r&&r.error)||"오류");};
+  Object.keys(params).forEach(function(k){q.push(encodeURIComponent(k)+"="+encodeURIComponent(params[k]));});
+  sc=document.createElement("script");sc.src=api+"?"+q.join("&");sc.onerror=function(){clean();fail("연결 실패");};document.head.appendChild(sc);});}
+function pj(x){if(!x)return null;if(typeof x==="object")return x;try{return JSON.parse(x);}catch(e){return null;}}
+
+/* 늘 보이는 줄 */
+document.getElementById("news").innerHTML=NEWS.map(function(n){return '<li><span class="tag'+(n[0]==="평가"?" ex":"")+'">'+esc(n[0])+'</span><span>'+esc(n[1])+'</span></li>';}).join("");
+(function(){var t=new Date(),d=new Date(EXAM.date+"T00:00:00"),n=Math.ceil((d-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+  document.getElementById("ddn").textContent=EXAM.name;document.getElementById("ddv").textContent=n>0?"D-"+n:n===0?"D-DAY":"끝!";
+  document.getElementById("ddd").textContent=(d.getMonth()+1)+"월 "+d.getDate()+"일";})();
+document.getElementById("word").textContent=WORDS[new Date().getDate()%WORDS.length];
+document.getElementById("tch").href=HUB+"teacher.html";
+
+/* ── 기록 집계(모음 화면과 같은 기준) ── */
+function cnt(rec,a){var ex=(rec&&rec.exam)||{},es=(rec&&rec.essay)||{},d=0;a.q.forEach(function(id){var v=ex[id];if(v&&(v.ok||v.gv))d++;});
+  var e=a.n.filter(function(id){return es[id]&&es[id].ok;}).length,xf=(rec&&rec.xfull)||{};
+  return{d:d,e:e,xn:xf.n||0,best:xf.best,any:!!rec&&(d>0||e>0||!!xf.n||Object.keys(ex).length>0)};}
+function part(R,k){var a=A.filter(function(x){return x.k===k;})[0],c=cnt(R[a.src],a),done,p;
+  if(a.paper){done=c.xn>0;p=done?1:c.any?0.5:0;}else{done=c.d>=a.q.length||(c.xn>0&&/^final/.test(a.k));p=done?1:c.d/a.q.length;}
+  return{a:a,c:c,done:done,p:p};}
+function noteState(){var D=ME?ls("hub_note:"+ME.cls+"-"+ME.num):null,L=NOTES.map(function(n){var x=D&&D[n[0]];return{k:n[0],nm:n[1],n:x?x.n:0,N:x?x.N:0,d:!!(x&&x.d)};});
+  var p=L.reduce(function(s,x){return s+(x.d?1:x.N?x.n/x.N:0);},0)/L.length;return{L:L,p:p,done:L.every(function(x){return x.d;})};}
+function roomState(R,err){
+  return ROOMS.map(function(r){var o={r:r,p:0,done:false,det:""};
+    if(r.k==="note"){var ns=noteState();o.p=ns.p;o.done=ns.done;o.notes=ns.L;
+      o.det=ns.L.map(function(x){return x.nm+" "+(x.d?"✅":x.N?x.n+"/"+x.N:"–");}).join(" · ");}
+    else{var P=r.parts.map(function(k){return part(R,k);});o.p=P.reduce(function(s,x){return s+x.p;},0)/P.length;o.done=P.every(function(x){return x.done;});
+      if(P.length===1){var c=P[0].c,a=P[0].a;o.det="선택형 "+c.d+"/"+a.q.length+" · 논술 "+c.e+"/"+a.n.length;
+        if(r.k==="moon"&&err.moon==="cs")o.det="아라호 콜사인이 여권 암호와 달라요 — 아래에서 콜사인을 넣어 주세요";
+        else if(err[a.src]&&!c.any)o.det="기록을 불러오지 못했어요 (잠시 뒤 다시)";}
+      else o.det="연습실 "+P.filter(function(x){return x.done;}).length+" / "+P.length+" 완료";}
+    return o;});}
+
+/* ── 그리기 ── */
+var svg=document.querySelector("#bld svg"),ME=null,LAST=null,busy=false;
+function paintRooms(S){
+  svg.classList.toggle("guest",!S);
+  ROOMS.forEach(function(r,i){var a=svg.querySelector('.room[data-k="'+r.k+'"]');if(!a)return;var o=S?S[i]:null;
+    a.classList.toggle("on",!!(o&&o.done));
+    var dim=a.querySelector(".dim");if(dim)dim.style.opacity=!o?"":o.done?"0":String(0.42-0.3*o.p);
+    var B=[].slice.call(a.querySelectorAll(".bulb")),n=o?Math.round(o.p*B.length):0;B.forEach(function(b,j){b.classList.toggle("lit",j<n);});});}
+function listHTML(S){
+  return ROOMS.map(function(r,i){var o=S?S[i]:null,cls=o?(o.done?"on":o.p>0?"half":""):"";
+    var sub=esc(r.sub)+(o&&o.det?' · '+esc(o.det):'');
+    var extra=r.k==="note"?'<div class="nl">'+NOTES.map(function(n){return '<a href="'+HUB+n[0]+'-note.html" target="_blank" rel="noopener">'+esc(n[1])+'</a>';}).join("")+'</div>':'';
+    return '<li class="'+cls+'"><span class="lamp"></span><div class="t"><b>'+esc(r.nm)+'</b><small>'+sub+'</small>'+extra+'</div><a class="go" href="'+r.url+'" target="_blank" rel="noopener">'+(o&&o.done?"복습":o&&o.p>0?"이어서":"들어가기")+'</a></li>';}).join("")+
+    '<li><span style="flex:none;width:14px;text-align:center;color:#f08a9b">♥</span><div class="t"><b>달빛 다락방</b><small>달이 전해 준 메시지 · 마음을 돌아보고 나누는 곳</small></div><a class="go" href="https://syjh0412.github.io/moon-message/?s=AKfycbyR9iRA2c2sfy2P2mW401Lq1GHl0N6zom_4yaPCsH7Gn3pzM-uGCU1EEXdSm5IH3KrKfg" target="_blank" rel="noopener">쉬러 가기</a></li>';}
+function draw(S,err){
+  LAST=S;paintRooms(S);document.getElementById("list").innerHTML=listHTML(S);
+  var n=S?S.filter(function(o){return o.done;}).length:0;
+  document.getElementById("rank").textContent=S?RANKS[n]:"사원증";
+  document.getElementById("pbar").style.width=(S?n/ROOMS.length*100:0)+"%";
+  document.getElementById("ptxt").textContent=S?"전구를 다 켠 방 "+n+" / "+ROOMS.length:"";
+  var cs=document.getElementById("csBox");cs.innerHTML=(S&&err&&err.moon==="cs")?'<form id="csF"><input name="cs" placeholder="아라호 콜사인" autocomplete="off"><button type="submit">아라호 기록 확인</button></form>':'';
+  var cf=document.getElementById("csF");if(cf)cf.onsubmit=function(e){e.preventDefault();var v=cf.cs.value.trim();if(!v)return;ss("hub_cs_"+ME.cls+"_"+ME.num,v);load();};}
+
+/* ── 출근(로그인) ── */
+var who=document.getElementById("who"),box=document.getElementById("loginBox"),ROS=null;
+function form(msg){
+  ME=null;draw(null);who.textContent="출근하면 내가 한 방에 전구가 켜져요";
+  var me=ls("hub_me")||{};
+  box.innerHTML='<form id="meF"><select name="cls" aria-label="반"><option value="">반</option></select><select name="num" aria-label="번호"><option value="">번호</option></select>'+
+    '<input name="pw" type="password" placeholder="여권 암호" autocomplete="off" aria-label="여권 암호"><button type="submit">출근하기</button></form>'+(msg?'<p class="err">'+esc(msg)+'</p>':'');
+  var f=document.getElementById("meF");
+  function nums(){var L=(ROS||{})[f.cls.value]||[];f.num.innerHTML='<option value="">번호</option>'+L.map(function(x){return '<option value="'+esc(x.num)+'">'+esc(x.num)+'번 '+esc(x.name||"")+'</option>';}).join("");if(me.num&&f.cls.value===String(me.cls))f.num.value=String(me.num);}
+  (ROS?Promise.resolve(ROS):fetch(API_GAS+"?roster=1").then(function(r){return r.json();}).then(function(r){ROS=(r&&r.roster)||{};return ROS;})).then(function(){
+    f.cls.innerHTML='<option value="">반</option>'+Object.keys(ROS).filter(function(c){return /^\d+$/.test(c)&&c!=="0"&&c!=="99";}).sort(function(a,b){return a-b;}).map(function(c){return '<option value="'+c+'">'+c+'반</option>';}).join("");
+    if(me.cls){f.cls.value=String(me.cls);}nums();}).catch(function(){box.insertAdjacentHTML("beforeend",'<p class="err">명단을 불러오지 못했어요. 잠시 뒤 새로 고침해 주세요.</p>');});
+  f.cls.onchange=nums;
+  f.onsubmit=function(e){e.preventDefault();var c=f.cls.value,n=f.num.value,pw=f.pw.value.trim();if(!c||!n||!pw)return form("반, 번호, 여권 암호를 모두 넣어 주세요.");
+    var e2=((ROS||{})[c]||[]).filter(function(x){return String(x.num)===String(n);})[0]||{};ME={cls:c,num:n,name:e2.name||"",pw:pw};load();};
+}
+function load(){
+  if(!ME||busy)return;busy=true;who.textContent=ME.cls+"반 "+ME.num+"번 "+ME.name+" · 기록을 모으는 중…";box.innerHTML="";
+  var R={},err={};
+  var jobs=[
+    post({action:"login",cls:ME.cls,num:ME.num,name:ME.name,code:ME.pw}).then(function(r){if(!r||r.error)throw new Error((r&&r.error)||"오류");
+      R.gas=r.state&&r.state.xm;R.final=pj(r.final);R.final2=pj(r.final2);R.final2n=pj(r.final2n);if(r.name)ME.name=r.name;}).catch(function(x){err.gas=String(x.message||x);}),
+    jsonp(API_F,{action:"examGet",cls:ME.cls,num:ME.num}).then(function(r){R.force=pj(r.json);}).catch(function(x){if(!/없/.test(String(x)))err.force=String(x);}),
+    jsonp(API_M,{s:2,action:"names"}).then(function(r){var e=((r.roster||{})[String(ME.cls)]||[]).filter(function(x){return String(x.num)===String(ME.num);})[0];
+      if(!e||!e.set){R.moon=null;return;}var cs=ss("hub_cs_"+ME.cls+"_"+ME.num)||ME.pw;
+      return jsonp(API_M,{s:2,action:"login",cls:ME.cls,num:ME.num,code:cs}).then(function(r2){R.moon=(r2.state)||null;}).catch(function(x){err.moon=/콜사인|암호|code/.test(String(x))?"cs":String(x);});}).catch(function(){err.moon="net";})
+  ];
+  Promise.all(jobs).then(function(){busy=false;
+    if(err.gas&&/암호|비밀|다릅/.test(err.gas))return form("여권 암호가 맞지 않아요. 통통 입자 여행에서 쓰던 암호를 넣어 주세요.");
+    if(err.gas&&!R.gas&&!R.final)return form("기록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.");
+    ls("hub_me",{cls:ME.cls,num:ME.num});   /* 암호가 맞은 뒤에만 남긴다(단권화 노트 기록용) */
+    ME.R=R;ME.err=err;ME.t=Date.now();
+    who.textContent=ME.cls+"반 "+ME.num+"번 "+ME.name;
+    box.innerHTML='<div class="btns"><button type="button" id="meRe">새로 고침</button><button type="button" id="meOut">퇴근하기</button></div>';
+    document.getElementById("meRe").onclick=load;document.getElementById("meOut").onclick=out;
+    draw(roomState(R,err),err);idle();});
+}
+function out(){ss("hub_pw",null);try{localStorage.removeItem("hub_me");}catch(e){}clearTimeout(T);form();}
+/* 함께 쓰는 학교 기기를 생각해 암호는 저장하지 않고, 15분 동안 손대지 않으면 자동으로 퇴근 처리한다 */
+var T=null;function idle(){clearTimeout(T);if(ME)T=setTimeout(out,15*60000);}
+["click","keydown","touchstart","scroll"].forEach(function(ev){document.addEventListener(ev,idle,{passive:true});});
+/* 앱을 하고 돌아오면 기록을 다시 읽는다 */
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&ME&&ME.t&&Date.now()-ME.t>20000)load();});
+form();
+
+/* 오늘 밤 달 모양(대략 계산: 삭망월 29.53일) */
+(function(){var syn=29.530588,ref=Date.UTC(2000,0,6,18,14),age=((Date.now()-ref)/864e5)%syn;if(age<0)age+=syn;
+  var p=age/syn,r=16,k=Math.cos(2*Math.PI*p),rx=Math.abs(k)*r,g=document.getElementById("moon");
+  var wax=p<0.5,lit;
+  /* 밝은 부분: 차는 달은 오른쪽, 기우는 달은 왼쪽 */
+  var outer='M0 '+(-r)+' A'+r+' '+r+' 0 0 '+(wax?1:0)+' 0 '+r, inner=' A'+rx.toFixed(1)+' '+r+' 0 0 '+((k>0)===wax?0:1)+' 0 '+(-r)+' Z';
+  g.innerHTML='<circle r="'+r+'" fill="#c9d3e0" stroke="#5b4636" stroke-width="1.4"/><path d="'+outer+inner+'" fill="#ffe99a"/>';
+  var names=["삭","초승달","상현달","상현 지난 달","보름달","하현 전 달","하현달","그믐달"],i=Math.round(p*8)%8;
+  document.getElementById("moonName").textContent="오늘 밤 달: "+names[i];})();
+
+</script>
+</body>
+</html>
