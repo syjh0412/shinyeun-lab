@@ -40,7 +40,7 @@ button:disabled{opacity:.5}
 <body>
 <div class="wrap">
   <h1>점수 확인 답장</h1>
-  <p class="sub">학생이 선생님 별관에서 보낸 수행평가 확인입니다. 답장을 쓰면 학생이 별관에서 점수를 다시 확인할 때 보입니다.</p>
+  <p class="sub"><a href="https://syjh0412.github.io/test/hub/teacher.html" style="color:#5b4636">← 선생님 현황판</a> · 학생이 선생님 별관에서 보낸 수행평가 확인입니다. 답장을 쓰면 학생이 별관에서 점수를 다시 확인할 때 보입니다.</p>
   <div class="card" id="lg">
     <form class="login" id="lgF"><input type="password" id="pin" placeholder="선생님 비밀번호" autocomplete="current-password"><button class="pri" type="submit">열기</button><span id="lgM" class="err"></span></form>
   </div>
@@ -64,9 +64,9 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function post(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json();});}
 function load(){var L=document.getElementById("list");L.innerHTML='<div class="empty">불러오는 중…</div>';
   return post({action:"perfList",pin:PIN}).then(function(r){
-    if(!r||r.error){if(r&&/비밀번호/.test(r.error)){ss("hub_tpin",null);document.getElementById("main").hidden=true;document.getElementById("lg").hidden=false;document.getElementById("lgM").textContent=r.error;return;}
+    if(!r||r.error){if(r&&/비밀번호/.test(r.error)){ss("reply_tpin",null);document.getElementById("main").hidden=true;document.getElementById("lg").hidden=false;document.getElementById("lgM").textContent=r.error;return;}
       L.innerHTML='<div class="empty err">'+esc((r&&r.error)||"불러오지 못했어요")+'</div>';return;}
-    ss("hub_tpin",PIN);document.getElementById("lg").hidden=true;document.getElementById("main").hidden=false;
+    ss("reply_tpin",PIN);document.getElementById("lg").hidden=true;document.getElementById("main").hidden=false;
     ROWS=r.rows||[];TOTAL=r.total||0;draw();
   }).catch(function(){L.innerHTML='<div class="empty err">연결이 안 됐어요. 잠시 뒤 새로 고침해 주세요.</div>';});}
 function draw(){
@@ -95,7 +95,7 @@ document.querySelector(".bar").addEventListener("click",function(e){var t=e.targ
   [].forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x===t);});draw();});
 document.getElementById("rf").onclick=load;
 document.getElementById("lgF").onsubmit=function(e){e.preventDefault();PIN=document.getElementById("pin").value.trim();if(PIN)load();};
-PIN=ss("hub_tpin")||"";if(PIN)load();
+PIN=ss("reply_tpin")||"";if(!PIN){try{var hp=JSON.parse(ss("hub_tpin")||"{}");if(hp&&hp.gas)PIN=String(hp.gas);}catch(e){}}if(PIN)load(); /* 현황판(hub_tpin, {gas,force,moon})에서 연 경우 기체 앱 비밀번호를 그대로 쓴다 */
 </script>
 </body>
 </html>
