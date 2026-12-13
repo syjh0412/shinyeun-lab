@@ -9,7 +9,7 @@
 :root{--ink:#3d3226;--line:#cdb995;--bg:#faf5ea}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px}
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.wrap{max-width:1500px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:24px;margin:0 0 4px}
 .sub{color:#7a6a50;margin:0 0 16px;font-size:14px}
 .card{background:#fff;border:1.6px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
@@ -22,9 +22,15 @@ button:disabled{opacity:.5}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .bar .tab.on{background:#5b4636;color:#fff}
 .bar .sum{margin-left:auto;color:#6b5a48;font-size:14px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:12px;border-top:1px dashed var(--line);padding:12px 0}
-.row:first-child{border-top:0}
-.who b{display:block;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:#fff;border:1.6px solid var(--line);border-radius:14px;padding:10px 12px}
+.col h2{margin:0 0 4px;font-size:18px;display:flex;align-items:baseline;gap:8px}.col h2 small{font-size:12px;color:#8a7a66;font-weight:500}
+.col .none{color:#a99a80;font-size:13px;padding:10px 0}
+.row{border-top:1px dashed var(--line);padding:10px 0}
+.row:first-of-type{border-top:0}
+.who{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.who b{font-size:15px}.who .st{margin-top:0}
+.re{flex-direction:column;align-items:stretch;gap:5px}.re textarea{width:100%;flex:none;min-height:56px}.re button{align-self:flex-end;padding:5px 12px;font-size:14px}
+@media(max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .who small{color:#8a7a66}
 .st{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;font-weight:700;margin-top:4px}
 .st.ok{background:#dff2e4;color:#2f6e45}.st.no{background:#fde3dc;color:#a8432b}
@@ -34,7 +40,7 @@ button:disabled{opacity:.5}
 .done{font-size:13px;color:#2f6e45;margin-top:4px}
 .empty{color:#8a7a66;padding:20px 0;text-align:center}
 .err{color:#c0392b}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
+@media(max-width:600px){.cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -53,7 +59,7 @@ button:disabled{opacity:.5}
       <button type="button" id="rf">새로 고침</button>
       <span class="sum" id="sum"></span>
     </div>
-    <div class="card" id="list"></div>
+    <div class="cols" id="list"></div>
   </div>
 </div>
 <script>
@@ -74,13 +80,17 @@ function draw(){
   document.getElementById("sum").textContent="확인 보냄 "+ROWS.length+(TOTAL?" / "+TOTAL+"명":"")+" · 이상 없음 "+ok+" · 이의 "+no+" (답장할 것 "+todo+")";
   var L=ROWS.filter(function(x){return F==="all"?true:F==="ok"?x.st==="이상 없음":F==="no"?x.st!=="이상 없음":need(x);})
     .sort(function(a,b){return F==="all"||F==="ok"?(a.sid<b.sid?-1:1):(a.t-b.t);});
-  var box=document.getElementById("list");
-  if(!L.length){box.innerHTML='<div class="empty">'+(F==="todo"?"답장할 확인이 없어요 👍":"아직 없어요")+'</div>';return;}
-  box.innerHTML=L.map(function(x){var isOk=x.st==="이상 없음";
-    return '<div class="row" data-sid="'+esc(x.sid)+'"><div class="who"><b>'+esc(x.cls)+'반 '+esc(x.num)+'번 '+esc(x.name)+'</b><small>'+esc(x.at)+'</small><br><span class="st '+(isOk?"ok":"no")+'">'+esc(x.st)+'</span></div>'+
+  var box=document.getElementById("list"),CL=["1","2","3","4"];
+  ROWS.forEach(function(x){if(CL.indexOf(String(x.cls))<0)CL.push(String(x.cls));});
+  box.innerHTML=CL.map(function(c){var all=ROWS.filter(function(x){return String(x.cls)===c;}),M=L.filter(function(x){return String(x.cls)===c;}).sort(function(a,b){return F==="todo"||F==="no"?(a.t-b.t):(Number(a.num)-Number(b.num));});
+    var okc=all.filter(function(x){return x.st==="이상 없음";}).length,tod=all.filter(need).length;
+    return '<section class="col"><h2>'+esc(c)+'반 <small>보냄 '+all.length+' · 이상 없음 '+okc+' · 이의 '+(all.length-okc)+(tod?' · 답장할 것 <b style="color:#a8432b">'+tod+'</b>':'')+'</small></h2>'+
+      (M.length?M.map(card).join(""):'<div class="none">'+(F==="todo"?"답장할 것 없음 👍":"없음")+'</div>')+'</section>';}).join("");}
+function card(x){var isOk=x.st==="이상 없음";
+    return '<div class="row" data-sid="'+esc(x.sid)+'"><div class="who"><b>'+esc(x.num)+'번 '+esc(x.name)+'</b><span class="st '+(isOk?"ok":"no")+'">'+esc(x.st)+'</span><small style="color:#8a7a66">'+esc(x.at)+'</small></div>'+
       '<div>'+(x.msg?'<p class="msg">'+esc(x.msg)+'</p>':'')+
       (isOk&&!x.re&&!x.msg?'':'<div class="re"><textarea maxlength="1000" placeholder="학생에게 보낼 답장">'+esc(x.re)+'</textarea><button class="pri" type="button" data-send>'+(x.re?"고쳐 보내기":"답장")+'</button></div>'+(x.re?'<div class="done">✓ '+esc(x.reAt)+' 답장함</div>':''))+
-      (isOk&&!x.re&&!x.msg?'<button type="button" data-open style="font-size:13px;padding:4px 10px">답장 쓰기</button>':'')+'</div></div>';}).join("");}
+      (isOk&&!x.re&&!x.msg?'<button type="button" data-open style="font-size:12px;padding:3px 9px;margin-top:4px">답장 쓰기</button>':'')+'</div></div>';}
 document.getElementById("list").addEventListener("click",function(e){
   var row=e.target.closest(".row");if(!row)return;var sid=row.getAttribute("data-sid");
   if(e.target.closest("[data-open]")){var x=ROWS.filter(function(r){return r.sid===sid;})[0];x._open=1;
