@@ -46,7 +46,7 @@ button:disabled{opacity:.5}
   </div>
   <div id="main" hidden>
     <div class="bar">
-      <button class="tab on" data-f="todo" type="button">답장할 것</button>
+      <button class="tab on" data-f="todo" type="button" title="이의 있음 + 하고 싶은 말을 쓴 이상 없음 중 아직 답장 안 한 것">답장할 것</button>
       <button class="tab" data-f="no" type="button">이의 있음 전체</button>
       <button class="tab" data-f="ok" type="button">이상 없음</button>
       <button class="tab" data-f="all" type="button">전체</button>
@@ -70,17 +70,17 @@ function load(){var L=document.getElementById("list");L.innerHTML='<div class="e
     ROWS=r.rows||[];TOTAL=r.total||0;draw();
   }).catch(function(){L.innerHTML='<div class="empty err">연결이 안 됐어요. 잠시 뒤 새로 고침해 주세요.</div>';});}
 function draw(){
-  var ok=ROWS.filter(function(x){return x.st==="이상 없음";}).length,no=ROWS.length-ok,todo=ROWS.filter(function(x){return x.st!=="이상 없음"&&!x.re;}).length;
+  var ok=ROWS.filter(function(x){return x.st==="이상 없음";}).length,no=ROWS.length-ok,need=function(x){return !x.re&&(x.st!=="이상 없음"||!!x.msg);},todo=ROWS.filter(need).length;
   document.getElementById("sum").textContent="확인 보냄 "+ROWS.length+(TOTAL?" / "+TOTAL+"명":"")+" · 이상 없음 "+ok+" · 이의 "+no+" (답장할 것 "+todo+")";
-  var L=ROWS.filter(function(x){return F==="all"?true:F==="ok"?x.st==="이상 없음":F==="no"?x.st!=="이상 없음":(x.st!=="이상 없음"&&!x.re);})
+  var L=ROWS.filter(function(x){return F==="all"?true:F==="ok"?x.st==="이상 없음":F==="no"?x.st!=="이상 없음":need(x);})
     .sort(function(a,b){return F==="all"||F==="ok"?(a.sid<b.sid?-1:1):(a.t-b.t);});
   var box=document.getElementById("list");
   if(!L.length){box.innerHTML='<div class="empty">'+(F==="todo"?"답장할 확인이 없어요 👍":"아직 없어요")+'</div>';return;}
   box.innerHTML=L.map(function(x){var isOk=x.st==="이상 없음";
     return '<div class="row" data-sid="'+esc(x.sid)+'"><div class="who"><b>'+esc(x.cls)+'반 '+esc(x.num)+'번 '+esc(x.name)+'</b><small>'+esc(x.at)+'</small><br><span class="st '+(isOk?"ok":"no")+'">'+esc(x.st)+'</span></div>'+
       '<div>'+(x.msg?'<p class="msg">'+esc(x.msg)+'</p>':'')+
-      (isOk&&!x.re?'':'<div class="re"><textarea maxlength="1000" placeholder="학생에게 보낼 답장">'+esc(x.re)+'</textarea><button class="pri" type="button" data-send>'+(x.re?"고쳐 보내기":"답장")+'</button></div>'+(x.re?'<div class="done">✓ '+esc(x.reAt)+' 답장함</div>':''))+
-      (isOk&&!x.re?'<button type="button" data-open style="font-size:13px;padding:4px 10px">답장 쓰기</button>':'')+'</div></div>';}).join("");}
+      (isOk&&!x.re&&!x.msg?'':'<div class="re"><textarea maxlength="1000" placeholder="학생에게 보낼 답장">'+esc(x.re)+'</textarea><button class="pri" type="button" data-send>'+(x.re?"고쳐 보내기":"답장")+'</button></div>'+(x.re?'<div class="done">✓ '+esc(x.reAt)+' 답장함</div>':''))+
+      (isOk&&!x.re&&!x.msg?'<button type="button" data-open style="font-size:13px;padding:4px 10px">답장 쓰기</button>':'')+'</div></div>';}).join("");}
 document.getElementById("list").addEventListener("click",function(e){
   var row=e.target.closest(".row");if(!row)return;var sid=row.getAttribute("data-sid");
   if(e.target.closest("[data-open]")){var x=ROWS.filter(function(r){return r.sid===sid;})[0];x._open=1;
