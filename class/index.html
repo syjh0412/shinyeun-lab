@@ -450,7 +450,9 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 /* ── 선생님 별관: 내 수행평가 점수 (출근한 본인 것만, 서버가 공개한 영역만 보내 준다. 이 기기에 저장하지 않는다) ── */
 function perfTable(r){var h='<table class="pft"><thead><tr><th>영역</th><th>내 점수</th></tr></thead><tbody>';
   r.items.forEach(function(it){h+='<tr><td>'+esc(it.nm)+'</td><td>'+(it.sc==null?'<span class="pfw">아직 입력 전</span>':'<b>'+esc(String(it.sc))+'</b>'+(it.max!=null?' <small>/ '+esc(String(it.max))+'</small>':''))+'</td></tr>';});
-  return h+'</tbody></table><div id="pfFb"></div><p class="pfm">다 봤으면 <b>닫기</b>를 눌러 주세요. 창을 닫으면 점수와 답장은 이 기기에 남지 않아요.</p>';}
+  var sum=0,max=0,miss=0,allMax=true;r.items.forEach(function(it){if(typeof it.sc==="number")sum+=it.sc;else miss++;if(it.max==null)allMax=false;else max+=it.max;});
+  h+='</tbody><tfoot><tr><td>총점</td><td>'+(miss?'<span class="pfw">'+(miss===r.items.length?'아직 입력 전':'입력 전 영역 '+miss+'개 빼고 '+(Math.round(sum*100)/100))+'</span>':'<b>'+(Math.round(sum*100)/100)+'</b>')+(allMax?' <small>/ '+max+'</small>':'')+'</td></tr></tfoot>';
+  return h+'</table><div id="pfFb"></div><p class="pfm">다 봤으면 <b>닫기</b>를 눌러 주세요. 창을 닫으면 점수와 답장은 이 기기에 남지 않아요.</p>';}
 /* 점수 확인 답신: 이상 없음 / 이상해요(자세히) → 선생님 답장까지 같은 자리에서 본다 */
 function fbHTML(fb){var h='';
   if(fb){h+='<div class="fbm"><b>내가 보낸 확인</b> <span class="fbt '+(fb.st==="이상 없음"?"ok":"no")+'">'+esc(fb.st)+'</span> <small>'+esc(fb.at)+'</small>'+(fb.msg?'<p>'+esc(fb.msg)+'</p>':'')+'</div>';
