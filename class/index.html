@@ -251,7 +251,7 @@ function openLib(e){if(e)e.preventDefault();var ns=noteState(),h='';
 function openExam(e){if(e)e.preventDefault();var h='';
   ["final","final2n","final2"].forEach(function(k,i){var P=part((ME&&ME.R)||{},k),a=P.a,c=P.c,st="";
     if(ME&&ME.R)st=P.done?"✅ 완료"+(c.xn?" · 실전 최고 "+c.best+"점":""):c.any?"선택형 "+c.d+" / "+a.q.length:"아직 안 함";
-    h+='<a class="book b'+i+'" href="'+a.url+'" target="_blank" rel="noopener"><b>'+esc(a.nm)+'</b><small>'+esc(a.sub)+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
+    h+='<a class="book b'+i+'" href="'+a.url+'" target="_blank" rel="noopener"><b>'+esc(k==="final"?"정기시험 연습실 1":a.nm)+'</b><small>'+esc(a.sub)+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
   h+='<a class="book b3'+(W2?'':' lock')+'" id="w2b" href="'+HUB+'wrong2.html#act" target="_blank" rel="noopener"><b>우리 학년이 많이 틀린 문장 TOP 12</b><small id="w2s">'+(W2?W2ON:W2OFF)+'</small></a>';
   showPan("시험 준비실","연습실을 누르면 새 탭에서 열려요.","#e8def5",h);chkW2();}
 /* 오답 TOP 12: 선생님이 현황판에서 공개해야 열린다(모음 화면과 같은 잠금) */
