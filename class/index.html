@@ -569,6 +569,7 @@ form();
   var ms=/[?&]season=(\w+)/.exec(q);if(ms){if(ms[1]==="xmas"){S="winter";X=true;}else{S=ms[1];X=false;}}
   var P={spring:{sky:["#dcecf7","#fdeef0"],grass:"#a6d89a",fx:"petal",leaf:"#ffc7d6"},summer:{sky:["#bfe3f7","#fdf6dc"],grass:"#86cc7e",fx:null,leaf:"#86cc7e"},
          autumn:{sky:["#e3ecf2","#fbe6cc"],grass:"#e9b36a",fx:"leaf",leaf:"#f0a856"},winter:{sky:["#cddff0","#f3f1ee"],grass:"#fbfdff",fx:"snow",leaf:"#e8eef5"}}[S]||null;
+  window.LAB_SEASON={S:S,X:X};
   if(!P)return;
   var G={wide:{w:604,h:480,roof:78,b0:172,b1:452,ground:388,tree:204,man:396,door:[416,366],annex:true},
          tall:{w:400,h:712,roof:150,b0:60,b1:340,ground:586,tree:30,treeY:586,man:274,door:[307,564],annex:false}};
@@ -625,6 +626,91 @@ form();
       var gr=svg.querySelector('rect[fill="#c7a981"]'),at=gr?(gr.parentNode===svg?gr:gr.parentNode):ava;svg.insertBefore(F,at);}
   });
   })();
+
+/* 배경 음악: 파일 없이 브라우저가 직접 연주(Web Audio). 오른쪽 아래 🎵 버튼으로 켜고 끈다.
+   크리스마스(12/1~26)에는 저작권이 끝난 캐럴(징글벨 1857, 위 위시 유 어 메리 크리스마스 전래)을 오르골처럼,
+   그 밖에는 계절마다 다른 잔잔한 곡(직접 만든 것)을 튼다. 켜 둔 상태는 이 기기에 기억한다. */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var SN=window.LAB_SEASON||{S:"winter",X:false};
+  var btn=document.createElement("button");btn.type="button";btn.id="musicBtn";btn.setAttribute("aria-pressed","false");
+  btn.innerHTML='<span class="mi">🎵</span><span class="mt">음악</span>';btn.title="배경 음악 켜기/끄기";
+  var st=document.createElement("style");st.textContent="#musicBtn{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #5b4636;border-radius:999px;background:#fff8e6;color:#5b4636;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #5b4636}#musicBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #5b4636}#musicBtn.on{background:#ffe99a}#musicBtn.on .mi{display:inline-block;animation:mBob 1s ease-in-out infinite}@keyframes mBob{50%{transform:translateY(-3px) rotate(-8deg)}}@media (prefers-reduced-motion:reduce){#musicBtn.on .mi{animation:none}}";
+  document.head.appendChild(st);document.body.appendChild(btn);
+  function lsg(){try{return localStorage.getItem("lab_music");}catch(e){return null;}}function lss(v){try{localStorage.setItem("lab_music",v);}catch(e){}}
+
+  var ctx=null,master=null,wet=null,timer=null,ON=false,seq=[],L=0,bpm=100,t0=0,pos=0,loopN=0;
+  var NN={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,Bb:10,B:11};
+  function mid(s){var m=/^([A-G][#b]?)(-?\d)$/.exec(s);return 12*(+m[2]+1)+NN[m[1]];}
+  function hz(n){return 440*Math.pow(2,(n-69)/12);}
+  function setup(c){ctx=c||new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    var cv=ctx.createConvolver(),len=ctx.sampleRate*2.2,b=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    cv.buffer=b;wet=ctx.createGain();wet.gain.value=.28;cv.connect(wet);wet.connect(master);master._cv=cv;}
+  function out(g){g.connect(master);g.connect(master._cv);}
+  /* 오르골(종소리) */
+  function bell(n,t,v,dur){var f=hz(n),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.9,dur*1.6));out(g);
+    [[1,1,"sine"],[2.001,.32,"sine"],[3.01,.12,"triangle"]].forEach(function(p){var o=ctx.createOscillator(),h=ctx.createGain();o.type=p[2];o.frequency.value=f*p[0];h.gain.value=p[1];o.connect(h);h.connect(g);o.start(t);o.stop(t+Math.max(1,dur*1.7));});}
+  /* 부드러운 베이스·화음 */
+  function pad(n,t,v,dur){var g=ctx.createGain(),o=ctx.createOscillator(),lp=ctx.createBiquadFilter();o.type="triangle";o.frequency.value=hz(n);lp.type="lowpass";lp.frequency.value=900;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setTargetAtTime(0,t+dur*.85,.12);o.connect(lp);lp.connect(g);out(g);o.start(t);o.stop(t+dur+.6);}
+  function jingle(t,v){var len=.06,b=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    var s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;hp.type="highpass";hp.frequency.value=6500;g.gain.value=v;s.connect(hp);hp.connect(g);out(g);s.start(t);}
+
+  /* 곡 만들기: 이벤트 {b:박, d:길이, n:음, k:악기, v:세기} */
+  var CH={C:[48,52,55],Dm:[50,53,57],Em:[52,55,59],F:[53,57,60],G:[55,59,62],Am:[57,60,64],Bb:[46,50,53],A:[57,61,64],D:[50,54,57],G7:[55,59,62,65],E:[52,56,59]};
+  function mel(str,b0,o){var b=b0,E=[];str.trim().split(/\s+/).forEach(function(tk){if(tk==="|")return;var p=tk.split(":"),d=+p[1];if(p[0]!=="r")E.push({b:b,d:d,n:mid(p[0])+(o||12),k:"bell",v:.16});b+=d;});return{E:E,end:b};}
+  function comp(chords,b0,beats,style){var E=[];chords.forEach(function(c,i){var ch=CH[c],b=b0+i*beats;
+      E.push({b:b,d:beats,n:ch[0]-12,k:"pad",v:.09});
+      if(style==="waltz"){E.push({b:b+1,d:.9,n:ch[1],k:"pad",v:.035});E.push({b:b+2,d:.9,n:ch[2],k:"pad",v:.035});}
+      else{for(var j=1;j<beats;j++)E.push({b:b+j,d:.9,n:ch[j%ch.length],k:"pad",v:.035});}});return E;}
+  function carols(){var E=[],b=0;
+    /* 징글벨 후렴 (C장조 4/4) */
+    var A="E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4";
+    var jb=mel(A+" F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 "+A+" F4:1 F4:1 F4:1 F4:1 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4",b);
+    E=E.concat(jb.E,comp(["C","C","C","C","F","C","G","G","C","C","C","C","F","C","G","C"],b,4));
+    for(var i=0;i<64;i+=1)E.push({b:b+i,d:.1,k:"jing",v:i%2?.025:.04});
+    b=jb.end+2;
+    /* 위 위시 유 어 메리 크리스마스 (G장조 3/4) */
+    var ww=mel("D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 C4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3",b);
+    E=E.concat(ww.E,comp(["G","C","A","D","Em","C","D","G"],b+1,3,"waltz"));
+    return{E:E,L:ww.end+2,bpm:108};}
+  /* 계절 곡: 코드 진행 위에 오르골 아르페지오와 짧은 선율(정해진 씨앗으로 늘 같은 곡) */
+  function seasonal(S){var cfg={spring:{c:["C","Am","F","G","C","Em","F","G"],bpm:92},summer:{c:["F","G","Em","Am","F","G","C","C"],bpm:104},
+      autumn:{c:["Am","F","C","G","Am","F","G","E"],bpm:80},winter:{c:["Dm","Bb","F","C","Dm","Bb","C","A"],bpm:70}}[S]||{c:["C","Am","F","G"],bpm:90};
+    var seed=S.length*7+3;function r(){seed=(seed*9301+49297)%233280;return seed/233280;}
+    var E=comp(cfg.c,0,4),pent=[0,2,4,7,9];
+    cfg.c.forEach(function(c,i){var ch=CH[c],b=i*4;
+      [0,1,2,1,2,0,1,2].forEach(function(k,j){E.push({b:b+j*.5,d:.5,n:ch[k%ch.length]+12,k:"bell",v:.07});});
+      var m=[0,1.5,3];m.forEach(function(x,j){if(r()<.7){var base=ch[0]+24,n=base+pent[Math.floor(r()*5)];E.push({b:b+x,d:j===2?1:1.5,n:n,k:"bell",v:.13});}});});
+    return{E:E,L:cfg.c.length*4,bpm:cfg.bpm};}
+  function pick(){var t=SN.X?carols():seasonal(SN.S);seq=t.E.sort(function(a,b){return a.b-b.b;});L=t.L;bpm=t.bpm;}
+  function play(e,t){var dur=e.d*60/bpm;if(e.k==="bell")bell(e.n,t,e.v,dur);else if(e.k==="pad")pad(e.n,t,e.v,dur);else jingle(t,e.v);}
+  function tick(){var spb=60/bpm,ahead=ctx.currentTime+.15;
+    while(true){if(pos>=seq.length){pos=0;loopN++;}var e=seq[pos],t=t0+(loopN*L+e.b)*spb;if(t>ahead)break;if(t>ctx.currentTime-.05)play(e,t);pos++;}}
+  function start(){if(!ctx){setup();pick();}if(ctx.state==="suspended")ctx.resume();
+    t0=ctx.currentTime+.15;pos=0;loopN=0;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,.4);
+    clearInterval(timer);timer=setInterval(tick,40);ON=true;paint();}
+  function stop(soft){ON=soft?ON:false;if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.15);
+      setTimeout(function(){if(!ON||soft){clearInterval(timer);timer=null;if(ctx.state==="running"&&(!ON||soft))ctx.suspend();}},500);}paint();}
+  function paint(){btn.classList.toggle("on",ON);btn.setAttribute("aria-pressed",ON?"true":"false");btn.querySelector(".mt").textContent=ON?"음악 끄기":"음악";}
+  /* 점검용(?musictest): 소리를 파일로 만들어 본다 */
+  if(/[?&]musictest/.test(location.search))window.__labMusicRender=function(sec,which){
+    if(which)SN={S:which==="xmas"?"winter":which,X:which==="xmas"};
+    var off=new OfflineAudioContext(2,44100*sec,44100);setup(off);pick();master.gain.value=.9;var spb=60/bpm;
+    for(var n=0;;n++){var e=seq[n%seq.length],t=.1+(Math.floor(n/seq.length)*L+e.b)*spb;if(t>sec-.5)break;play(e,t);}
+    return off.startRendering().then(function(buf){var a=buf.getChannelData(0),b=buf.getChannelData(1),N=a.length,v=new DataView(new ArrayBuffer(44+N*4)),pk=0;
+      function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+      w(0,"RIFF");v.setUint32(4,36+N*4,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,44100,true);v.setUint32(28,44100*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,N*4,true);
+      for(var i=0;i<N;i++){pk=Math.max(pk,Math.abs(a[i]));v.setInt16(44+i*4,Math.max(-1,Math.min(1,a[i]))*32767,true);v.setInt16(46+i*4,Math.max(-1,Math.min(1,b[i]))*32767,true);}
+      var u=new Uint8Array(v.buffer),s2="";for(var j=0;j<u.length;j+=32768)s2+=String.fromCharCode.apply(null,u.subarray(j,j+32768));return {peak:pk,wav:btoa(s2)};});};
+  btn.addEventListener("click",function(){if(ON){stop();lss("off");}else{start();lss("on");}});
+  /* 다른 탭(방)으로 가면 쉬고, 돌아오면 이어서 */
+  document.addEventListener("visibilitychange",function(){if(!ON||!ctx)return;if(document.hidden)stop(true);else start();});
+  /* 켜 두었던 기기: 브라우저가 자동 재생을 막으므로 첫 클릭 때 다시 켠다 */
+  if(lsg()==="on"){var once=function(e){document.removeEventListener("pointerdown",once,true);if(e.target.closest&&e.target.closest("#musicBtn"))return;if(!ON)start();};
+    document.addEventListener("pointerdown",once,true);btn.querySelector(".mt").textContent="음악 (눌러서 이어 듣기)";}
+})();
 
 </script>
 </body>
