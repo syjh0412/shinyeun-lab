@@ -70,6 +70,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 .word{font-size:14px;color:#4b4534}
 @media (max-width:760px){.main{grid-template-columns:1fr}.side{position:static}.top{grid-template-columns:1fr}.dday{display:flex;align-items:center;justify-content:center;gap:10px}.dday b{display:inline;font-size:24px}}
 
+.list .ico{position:relative;flex:none;width:44px;height:44px;border-radius:12px;background:#fff8e6;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center}.list .ico svg{display:block}.list .ico .lamp{position:absolute;right:-4px;bottom:-4px;width:13px;height:13px;border:2px solid #fff;margin:0}.list li.free .ico .lamp{display:none}.list li.on .ico{background:#fff3c4;border-color:#e9c86a}
 .pfl{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.pfl ul{margin:8px 0;padding:0;list-style:none}.pfl li{padding:4px 0}.pfl li.n a{font-weight:700}.pfl a{color:#5b4636}
 .fbm,.fbr{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}.fbr{border-color:#7aa98a;background:#f2fbf4}.fbm p,.fbr p{margin:4px 0 0;white-space:pre-wrap}.fbm small,.fbr small{color:#8a7a66}.fbt{font-size:12px;padding:1px 8px;border-radius:99px;font-weight:700}.fbt.ok{background:#dff2e4;color:#2f6e45}.fbt.no{background:#fde3dc;color:#a8432b}
 .fbb button.sel{outline:3px solid #5b4636;outline-offset:1px}.fbl{margin:10px 0 0;font-size:14px;color:#5b4636}.fbq{font-weight:700;margin:12px 0 6px;font-size:15px}.fbb{display:flex;gap:8px;flex-wrap:wrap}.fbb button,#fbSend{flex:1 1 120px;padding:9px 12px;border:1.6px solid #5b4636;border-radius:10px;background:#fff;font:inherit;font-size:15px;cursor:pointer}.fbb button[data-fb=ok]{background:#e3f4e8}.fbb button[data-fb=no]{background:#fde8e1}#fbSend{background:#5b4636;color:#fff;margin-top:6px;width:100%}.fbb button:disabled,#fbSend:disabled{opacity:.5}#fbTx{width:100%;box-sizing:border-box;min-height:90px;margin-top:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px}
@@ -289,14 +290,23 @@ function paintRooms(S){
       a.classList.toggle("on",!!(o&&o.done));
       var dim=a.querySelector(".dim");if(dim)dim.style.opacity=!o?"":o.done?"0":String(0.42-0.3*o.p);
       var B=[].slice.call(a.querySelectorAll(".bulb")),n=o?Math.round(o.p*B.length):0;B.forEach(function(b,j){b.classList.toggle("lit",j<n);});});});}
+var ICO={
+ force:'<path d="M6 30 H26" stroke="#e0584a" stroke-width="3" stroke-linecap="round"/><path d="M22 25 L29 30 L22 35" fill="none" stroke="#e0584a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="14" r="8" fill="#dff1ff" stroke="#5b4636" stroke-width="2.2"/><path d="M23 20 L30 27" stroke="#5b4636" stroke-width="3.4" stroke-linecap="round"/><path d="M13 11 q3 -3 6 -1" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+ gas:'<path d="M20 5 C30 5 33 13 31 19 C29 25 24 27 22 30 H18 C16 27 11 25 9 19 C7 13 10 5 20 5 Z" fill="#ffb3a7" stroke="#5b4636" stroke-width="2"/><path d="M20 5 C16 9 15 20 18 30 M20 5 C24 9 25 20 22 30" fill="none" stroke="#5b4636" stroke-width="1.2"/><path d="M18 30 L17 33 M22 30 L23 33" stroke="#5b4636" stroke-width="1.4"/><rect x="15" y="33" width="10" height="5" rx="1.5" fill="#d9a066" stroke="#5b4636" stroke-width="1.6"/><circle cx="14" cy="15" r="1.8" fill="#fff"/><circle cx="25" cy="13" r="1.5" fill="#fff"/><circle cx="21" cy="20" r="1.5" fill="#fff"/>',
+ moon:'<circle cx="14" cy="24" r="10" fill="#7fb5ff" stroke="#5b4636" stroke-width="2"/><path d="M8 20 q4 -3 7 1 q2 4 6 2 M10 29 q4 0 6 -3" fill="none" stroke="#5fb07a" stroke-width="2.2" stroke-linecap="round"/><path d="M29 4 A8 8 0 1 0 35 17 A6.5 6.5 0 1 1 29 4 Z" fill="#ffd66b" stroke="#5b4636" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 22 A16 16 0 0 1 33 20" fill="none" stroke="#5b4636" stroke-width="1.2" stroke-dasharray="2 2"/>',
+ note:'<rect x="6" y="26" width="28" height="7" rx="1.5" fill="#9fd8c0" stroke="#5b4636" stroke-width="1.8"/><rect x="8" y="19" width="25" height="7" rx="1.5" fill="#a9c8ff" stroke="#5b4636" stroke-width="1.8"/><rect x="7" y="12" width="26" height="7" rx="1.5" fill="#ff9f8a" stroke="#5b4636" stroke-width="1.8"/><path d="M28 12 V5 L30.5 7 L33 5 V12" fill="#ffd66b" stroke="#5b4636" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 15.5 H22 M12 22.5 H24 M10 29.5 H21" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+ exam:'<rect x="7" y="5" width="22" height="29" rx="2.5" fill="#fff" stroke="#5b4636" stroke-width="2"/><path d="M11 12 H24 M11 17 H24 M11 22 H19" stroke="#c9b48a" stroke-width="1.8" stroke-linecap="round"/><path d="M12 27 l3 3 l6 -7" fill="none" stroke="#3f7d5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 31 L35 15 L38 16.5 L30 32.5 Z" fill="#ffd66b" stroke="#5b4636" stroke-width="1.6" stroke-linejoin="round"/><path d="M27 31 L26.4 35 L30 32.5" fill="#f2c08a" stroke="#5b4636" stroke-width="1.2" stroke-linejoin="round"/>',
+ solar:'<circle cx="13" cy="15" r="7" fill="#ffb13b" stroke="#5b4636" stroke-width="1.8"/><path d="M13 3 V5.5 M13 24.5 V27 M1 15 H3.5 M22.5 15 H25 M4.5 6.5 L6.3 8.3 M19.7 21.7 L21.5 23.5 M21.5 6.5 L19.7 8.3 M6.3 21.7 L4.5 23.5" stroke="#e08a2c" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="28" cy="27" rx="10" ry="3.4" fill="none" stroke="#5b4636" stroke-width="1.8" transform="rotate(-18 28 27)"/><circle cx="28" cy="27" r="5.5" fill="#d9b98a" stroke="#5b4636" stroke-width="1.8"/><path d="M19 29.5 A10 3.4 -18 0 0 37 23" fill="none" stroke="#5b4636" stroke-width="1.8" transform="rotate(0)"/>',
+ heart:'<rect x="6" y="5" width="24" height="31" rx="3" fill="#2c3a5e" stroke="#5b4636" stroke-width="2"/><path d="M20 11 A6 6 0 1 0 24 19 A4.6 4.6 0 1 1 20 11 Z" fill="#ffe99a"/><circle cx="11" cy="10" r=".9" fill="#fff"/><circle cx="26" cy="27" r=".9" fill="#fff"/><path d="M28 30 C28 26 33 25 34.5 28 C36 25 41 26 40 30 C39.4 33 34.5 36 34.5 36 C34.5 36 28.6 33 28 30 Z" fill="#ff8fa3" stroke="#5b4636" stroke-width="1.6" stroke-linejoin="round" transform="translate(-4 0)"/>'};
+function ico(k){return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40" width="38" height="38">'+ICO[k]+'</svg><i class="lamp"></i></span>';}
 function listHTML(S){
   return ROOMS.map(function(r,i){var o=S?S[i]:null,cls=o?(o.done?"on":o.p>0?"half":""):"";
     var sub=esc(r.sub)+(o&&o.det?' · '+esc(o.det):'');
     var extra=r.k==="note"?'<div class="nl">'+NOTES.map(function(n){return '<a href="'+HUB+n[0]+'-note.html" target="_blank" rel="noopener">'+esc(n[1])+'</a>';}).join("")+'</div>':'';
     var go=(r.k==="note"||r.k==="exam")?'<a class="go" href="#lib" data-lib="'+r.k+'">':'<a class="go" href="'+r.url+'" target="_blank" rel="noopener">';
-    return '<li class="'+cls+'"><span class="lamp"></span><div class="t"><b>'+esc(r.nm)+'</b><small>'+sub+'</small>'+extra+'</div>'+go+(o&&o.done?"복습":o&&o.p>0?"이어서":"들어가기")+'</a></li>';}).join("")+
-    '<li><span style="flex:none;width:14px;text-align:center;color:#e08a2c">✦</span><div class="t"><b>태양계 탐사실</b><small>5층 · 아라호 시즌 1 · 태양계</small></div><a class="go" href="https://syjh0412.github.io/araho-solar/" target="_blank" rel="noopener">탐사하기</a></li>'+
-    '<li><span style="flex:none;width:14px;text-align:center;color:#f08a9b">♥</span><div class="t"><b>달빛 다락방</b><small>4층 · 달이 전해 준 메시지 · 마음을 돌아보고 나누는 곳</small></div><a class="go" href="https://syjh0412.github.io/moon-message/?s=AKfycbyR9iRA2c2sfy2P2mW401Lq1GHl0N6zom_4yaPCsH7Gn3pzM-uGCU1EEXdSm5IH3KrKfg" target="_blank" rel="noopener">쉬러 가기</a></li>';}
+    return '<li class="'+cls+'">'+ico(r.k)+'<div class="t"><b>'+esc(r.nm)+'</b><small>'+sub+'</small>'+extra+'</div>'+go+(o&&o.done?"복습":o&&o.p>0?"이어서":"들어가기")+'</a></li>';}).join("")+
+    '<li class="free">'+ico("solar")+'<div class="t"><b>태양계 탐사실</b><small>5층 · 아라호 시즌 1 · 태양계</small></div><a class="go" href="https://syjh0412.github.io/araho-solar/" target="_blank" rel="noopener">탐사하기</a></li>'+
+    '<li class="free">'+ico("heart")+'<div class="t"><b>달빛 다락방</b><small>4층 · 달이 전해 준 메시지 · 마음을 돌아보고 나누는 곳</small></div><a class="go" href="https://syjh0412.github.io/moon-message/?s=AKfycbyR9iRA2c2sfy2P2mW401Lq1GHl0N6zom_4yaPCsH7Gn3pzM-uGCU1EEXdSm5IH3KrKfg" target="_blank" rel="noopener">쉬러 가기</a></li>';}
 function draw(S,err){
   LAST=S;paintRooms(S);document.getElementById("list").innerHTML=listHTML(S);
   var n=S?S.filter(function(o){return o.done;}).length:0;
@@ -522,12 +532,16 @@ function form(msg){
   f.onsubmit=function(e){e.preventDefault();var c=f.cls.value,n=f.num.value,pw=f.pw.value.trim();if(!c||!n||!pw)return form("반, 번호, 비번을 모두 넣어 주세요.");
     var e2=((ROS||{})[c]||[]).filter(function(x){return String(x.num)===String(n);})[0]||{};ME={cls:c,num:n,name:e2.name||"",pw:pw};load();};
 }
+function mergeNote(c,n,sv){if(!sv||typeof sv!=="object")return;var K="hub_note:"+c+"-"+n,L=ls(K)||{},ch=0;
+  ["force","gas","moon"].forEach(function(k){var s=sv[k];if(!s||!s.n)return;var l=L[k]||{},sn=Math.max(s.n||0,l.sn||0);
+    if(sn>(l.sn||0)||(s.d&&!l.d)){L[k]=Object.assign({},l,{n:Math.max(l.n||0,sn),N:s.N||l.N,d:(s.d||l.d)?1:0,t:l.t||s.t,sn:sn});ch=1;}});
+  if(ch)ls(K,L);}
 function load(){
   if(!ME||busy)return;busy=true;who.textContent=ME.cls+"반 "+ME.num+"번 "+ME.name+" · 기록을 모으는 중…";box.innerHTML="";
   var R={},err={};
   var jobs=[
     post({action:"labLogin",cls:ME.cls,num:ME.num,pw:ME.pw}).then(function(r){if(!r||r.error)throw new Error((r&&r.error)||"오류");
-      R.gas=r.state&&r.state.xm;R.final=pj(r.final);R.final2=pj(r.final2);R.final2n=pj(r.final2n);if(r.force&&r.force.exam)R.force=r.force;if(r.name)ME.name=r.name;}).catch(function(x){err.gas=String(x.message||x);}),
+      R.gas=r.state&&r.state.xm;R.final=pj(r.final);R.final2=pj(r.final2);R.final2n=pj(r.final2n);if(r.force&&r.force.exam)R.force=r.force;try{mergeNote(ME.cls,ME.num,pj(r.note));}catch(e){}if(r.name)ME.name=r.name;}).catch(function(x){err.gas=String(x.message||x);}),
     jsonp(API_F,{action:"examGet",cls:ME.cls,num:ME.num}).then(function(r){var v=pj(r.json);if(v&&v.exam&&Object.keys(v.exam).length&&!R.force)R.force=v;}).catch(function(x){if(!/없/.test(String(x)))err.force=String(x);}),
     jsonp(API_M,{s:2,action:"names"}).then(function(r){var e=((r.roster||{})[String(ME.cls)]||[]).filter(function(x){return String(x.num)===String(ME.num);})[0];
       if(!e||!e.set){R.moon=null;return;}var cs=ss("hub_cs_"+ME.cls+"_"+ME.num)||ME.pw;
