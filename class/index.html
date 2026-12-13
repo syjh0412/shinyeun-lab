@@ -559,6 +559,73 @@ form();
   var names=["삭","초승달","상현달","상현 지난 달","보름달","하현 전 달","하현달","그믐달"],i=Math.round(p*8)%8;
   [].forEach.call(document.querySelectorAll(".moonT"),function(t){t.textContent="오늘 밤 달: "+names[i];});})();
 
+/* 계절 배경: 날짜에 맞춰 하늘·풀·날리는 것이 바뀐다. 12월 1~26일은 크리스마스 꾸미기.
+   미리 보기: 주소 끝에 ?season=spring|summer|autumn|winter|xmas 또는 ?date=2026-04-10 */
+(function(){
+  var NS="http://www.w3.org/2000/svg",q=location.search,d=new Date();
+  var md=/[?&]date=(\d{4}-\d\d-\d\d)/.exec(q);if(md)d=new Date(md[1]+"T12:00:00+09:00");
+  var kst=new Date(d.getTime()+(9*60+d.getTimezoneOffset())*6e4),m=kst.getMonth()+1,day=kst.getDate();
+  var S=m>=3&&m<=5?"spring":m>=6&&m<=8?"summer":m>=9&&m<=11?"autumn":"winter",X=m===12&&day<=26;
+  var ms=/[?&]season=(\w+)/.exec(q);if(ms){if(ms[1]==="xmas"){S="winter";X=true;}else{S=ms[1];X=false;}}
+  var P={spring:{sky:["#dcecf7","#fdeef0"],grass:"#a6d89a",fx:"petal",leaf:"#ffc7d6"},summer:{sky:["#bfe3f7","#fdf6dc"],grass:"#86cc7e",fx:null,leaf:"#86cc7e"},
+         autumn:{sky:["#e3ecf2","#fbe6cc"],grass:"#e9b36a",fx:"leaf",leaf:"#f0a856"},winter:{sky:["#cddff0","#f3f1ee"],grass:"#fbfdff",fx:"snow",leaf:"#e8eef5"}}[S]||null;
+  if(!P)return;
+  var G={wide:{w:604,h:480,roof:78,b0:172,b1:452,ground:388,tree:204,man:396,door:[416,366],annex:true},
+         tall:{w:400,h:712,roof:150,b0:60,b1:340,ground:586,tree:30,treeY:586,man:274,door:[307,564],annex:false}};
+  var css=document.createElement("style");
+  css.textContent=".ssn,.ssn *{pointer-events:none}.fx i{display:none}"+
+    "@keyframes ssFall{from{transform:translate(0,-30px)}to{transform:translate(var(--dx),var(--fy))}}"+
+    "@keyframes ssSpin{from{rotate:0deg}to{rotate:360deg}}@keyframes ssBlink{0%,100%{opacity:1}50%{opacity:.35}}"+
+    ".ssf{animation:ssFall var(--t) linear var(--dl) infinite}.ssf>*{transform-box:fill-box;transform-origin:center;animation:ssSpin 6s linear infinite}"+
+    ".ssb{animation:ssBlink 1.6s ease-in-out infinite}.ssb.b2{animation-delay:.8s}"+
+    "@media (prefers-reduced-motion:reduce){.ssf,.ssf>*,.ssb{animation:none}}";
+  document.head.appendChild(css);
+  function el(s){var t=document.createElementNS(NS,"g");t.setAttribute("class","ssn");t.innerHTML=s;return t;}
+  function rnd(i){var x=Math.sin(i*99.13+7.7)*43758.5453;return x-Math.floor(x);}
+  function wave(x0,x1,y,h){var s="M"+x0+" "+y,x=x0;while(x<x1){var n=Math.min(x+14,x1);s+=" Q"+((x+n)/2)+" "+(y-h-(rnd(x)*2))+" "+n+" "+y;x=n;}return s;}
+  function tree(x,y){return '<g transform="translate('+x+' '+y+')"><rect x="-3" y="-9" width="6" height="9" fill="#9b6a3c" stroke="#5b4636" stroke-width="1.2"/>'+
+    '<path d="M-17 -9 L0 -27 L17 -9 Z M-14 -20 L0 -38 L14 -20 Z M-10 -31 L0 -48 L10 -31 Z" fill="#4f9a6b" stroke="#5b4636" stroke-width="1.3" stroke-linejoin="round"/>'+
+    '<path d="M0 -55 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 z" fill="#ffd66b" stroke="#5b4636" stroke-width="1"/>'+
+    '<circle class="ssb" cx="-8" cy="-13" r="2.2" fill="#ff7b6b"/><circle class="ssb b2" cx="7" cy="-15" r="2.2" fill="#ffd66b"/><circle class="ssb b2" cx="-5" cy="-25" r="2" fill="#7fb5ff"/>'+
+    '<circle class="ssb" cx="5" cy="-27" r="2" fill="#ff7b6b"/><circle class="ssb" cx="-2" cy="-37" r="1.8" fill="#ffd66b"/></g>';}
+  function snowman(x,y){return '<g transform="translate('+x+' '+y+')"><circle cy="-9" r="9" fill="#fff" stroke="#5b4636" stroke-width="1.3"/><circle cy="-24" r="6.5" fill="#fff" stroke="#5b4636" stroke-width="1.3"/>'+
+    '<path d="M-6 -29 h12 M-4 -29 v-8 h8 v8" fill="#5b4636" stroke="#5b4636" stroke-width="1.6"/><circle cx="-2.3" cy="-25" r="1" fill="#5b4636"/><circle cx="2.3" cy="-25" r="1" fill="#5b4636"/>'+
+    '<path d="M0 -23 l5 1 -5 1 z" fill="#f08a3c"/><path d="M-6 -18 q6 3 12 0 l1 4 -3 -1" fill="none" stroke="#e0584a" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<circle cy="-11" r="1" fill="#5b4636"/><circle cy="-6" r="1" fill="#5b4636"/></g>';}
+  function lights(x0,x1,y,sag){var n=Math.round((x1-x0)/40),s='<path d="M'+x0+' '+y;var b='';
+    for(var i=0;i<n;i++){var a=x0+(x1-x0)*i/n,c=x0+(x1-x0)*(i+1)/n;s+=' Q'+((a+c)/2)+' '+(y+sag*2)+' '+c+' '+y;
+      for(var k=1;k<4;k++){var t=k/4,bx=a+(c-a)*t,by=y+sag*2*2*t*(1-t);b+='<ellipse class="ssb'+((i+k)%2?' b2':'')+'" cx="'+bx.toFixed(1)+'" cy="'+(by+3).toFixed(1)+'" rx="2.2" ry="3" fill="'+["#ff7b6b","#ffd66b","#7fd0a0","#7fb5ff"][(i*3+k)%4]+'" stroke="#5b4636" stroke-width=".6"/>';}}
+    return s+'" fill="none" stroke="#5b4636" stroke-width="1"/>'+b;}
+  function fx(g,kind){var n=kind==="snow"?32:14,s="";
+    for(var i=0;i<n;i++){var x=rnd(i)*g.w,t=(kind==="snow"?9:12)+rnd(i+50)*8,dl=-rnd(i+90)*t,dx=(rnd(i+20)-.5)*60,shape;
+      if(kind==="snow")shape='<circle r="'+(1.4+rnd(i+5)*1.8).toFixed(1)+'" fill="#fff" stroke="#c9d6e6" stroke-width=".5"/>';
+      else if(kind==="petal")shape='<ellipse rx="3.2" ry="2" fill="#ffc7d6" stroke="#e79ab0" stroke-width=".5"/>';
+      else shape='<path d="M0 -4 q4 2 0 8 q-4 -6 0 -8 z" fill="'+["#e9893f","#d9a03c","#c8613a"][i%3]+'"/>';
+      s+='<g class="ssf" style="--t:'+t.toFixed(1)+'s;--dl:'+dl.toFixed(1)+'s;--dx:'+dx.toFixed(0)+'px;--fy:'+(g.ground+10)+'px"><g transform="translate('+x.toFixed(0)+' 0)">'+shape+'</g></g>';}
+    return s;}
+  ["wide","tall"].forEach(function(k){var svg=document.querySelector("#bld svg."+k);if(!svg)return;var g=G[k];
+    var st=svg.querySelectorAll("defs linearGradient stop");if(st.length>=2){st[0].setAttribute("stop-color",P.sky[0]);st[1].setAttribute("stop-color",P.sky[1]);}
+    [].forEach.call(svg.querySelectorAll('path[fill="#9fcf9a"]'),function(p){p.setAttribute("fill",P.grass);});
+    var ava=svg.querySelector(".ava"),deco="";
+    /* 좁은 그림 왼쪽 둥근 나무: 계절 색, 크리스마스에는 트리로 바꾼다 */
+    var rt=svg.querySelector('circle[cx="30"][cy="378"]');if(rt){rt.setAttribute("fill",P.leaf);var tk=rt.nextElementSibling;if(X){rt.style.display="none";if(tk&&tk.tagName==="path")tk.style.display="none";}}
+    if(S==="winter"){
+      deco+='<path d="'+wave(0,g.w,g.ground+1,4)+' V'+(g.ground+4)+' H0 Z" fill="#fbfdff" stroke="#5b4636" stroke-width="1.2"/>';
+      deco+='<path d="'+wave(g.b0-5,g.b1+5,g.roof+1,4)+' Z" fill="#fbfdff" stroke="#5b4636" stroke-width="1.2"/>';
+      if(g.annex)deco+='<path d="M532 346 L566 320 L600 346" fill="none" stroke="#5b4636" stroke-width="5.5" stroke-linejoin="round"/><path d="M533 345.5 L566 320.5 L599 345.5" fill="none" stroke="#fbfdff" stroke-width="3.4" stroke-linejoin="round"/>';
+    }
+    if(X){
+      deco+=lights(g.b0,g.b1,g.roof+4,4);
+      deco+=tree(g.tree,g.treeY||g.roof)+snowman(g.man,g.roof);
+      deco+='<g transform="translate('+g.door[0]+' '+g.door[1]+')"><circle r="5.2" fill="none" stroke="#4f9a6b" stroke-width="3"/><circle r="5.2" fill="none" stroke="#5b4636" stroke-width=".6"/><path d="M-2.5 4.5 l2.5 -2 2.5 2" fill="#e0584a" stroke="#c0392b" stroke-width="1"/></g>';
+    }
+    if(deco){var L=el(deco);svg.insertBefore(L,ava);}
+    if(P.fx){var F=el(fx(g,P.fx));F.setAttribute("class","ssn sfx");
+      /* 건물 뒤(땅보다 앞서)에 넣어 하늘에서만 보이게 */
+      var gr=svg.querySelector('rect[fill="#c7a981"]'),at=gr?(gr.parentNode===svg?gr:gr.parentNode):ava;svg.insertBefore(F,at);}
+  });
+  })();
+
 </script>
 </body>
 </html>
