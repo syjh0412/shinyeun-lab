@@ -194,7 +194,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
       <section class="card" id="mine">
         <div class="idc">
           <div class="ph"><svg viewBox="-16 -48 32 50" width="52" height="80" aria-hidden="true"><g class="avaP"></g></svg></div>
-          <div style="flex:1;min-width:0"><b id="rank">사원증</b><br><small id="who"></small>
+          <div style="flex:1;min-width:0"><b id="rank">연구원증</b><br><small id="who"></small>
             <div class="bar"><i id="pbar"></i></div><small id="ptxt"></small></div>
         </div>
         <div id="loginBox"></div><div id="csBox"></div>
@@ -297,7 +297,7 @@ function listHTML(S){
 function draw(S,err){
   LAST=S;paintRooms(S);document.getElementById("list").innerHTML=listHTML(S);
   var n=S?S.filter(function(o){return o.done;}).length:0;
-  document.getElementById("rank").textContent=S?RANKS[n]:"사원증";
+  document.getElementById("rank").textContent=S?RANKS[n]:"연구원증";
   document.getElementById("pbar").style.width=(S?n/ROOMS.length*100:0)+"%";
   document.getElementById("ptxt").textContent=S?"전구를 다 켠 방 "+n+" / "+ROOMS.length:"";
   setLevel(n);
@@ -481,7 +481,7 @@ function openPerf(e){if(e)e.preventDefault();
   var sid=ME&&ME.cls?("1"+("0"+ME.cls).slice(-2)+("0"+ME.num).slice(-2)):"";
   showPan("선생님 별관 · 내 수행평가","선생님께 낸 비번으로 확인해요 · 나에게만 보여요","#fff3ea",
     '<form id="pfF" class="pff" autocomplete="off"><input name="pf_sid" id="pfSid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="학번 (예: 10406)" aria-label="학번" autocomplete="off" autocorrect="off" spellcheck="false" readonly value="'+sid+'">'+
-    '<input name="pf_pw" id="pfPw" type="password" placeholder="점수 확인 비번" aria-label="점수 확인 비번" autocomplete="new-password" readonly><button type="submit">확인</button></form><div id="pfOut"><p class="pfm">구글 설문으로 선생님께 낸 비번을 넣어요. (출근할 때 쓰는 여권 암호와 다를 수 있어요)</p></div>');
+    '<input name="pf_pw" id="pfPw" type="password" placeholder="점수 확인 비번" aria-label="점수 확인 비번" autocomplete="new-password" readonly><button type="submit">확인</button></form><div id="pfOut"><p class="pfm">구글 설문으로 선생님께 낸 비번을 넣어요. (입실할 때 쓰는 여권 암호와 다를 수 있어요)</p></div>');
   var f=document.getElementById("pfF"),o=document.getElementById("pfOut");f.sid=document.getElementById("pfSid");f.pw=document.getElementById("pfPw");
   function unlock(){f.sid.readOnly=false;f.pw.readOnly=false;}
   setTimeout(function(){unlock();if(f.sid.value!==sid)f.sid.value=sid;f.pw.value="";(sid?f.pw:f.sid).focus();},60);
@@ -506,10 +506,10 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 /* ── 출근(로그인) ── */
 var who=document.getElementById("who"),box=document.getElementById("loginBox"),ROS=null;
 function form(msg){
-  ME=null;avaLoad();draw(null);who.textContent="출근하면 내가 한 방에 전구가 켜져요";
+  ME=null;avaLoad();draw(null);who.textContent="입실하면 내가 한 방에 전구가 켜져요";
   var me=ls("hub_me")||{};
   box.innerHTML='<form id="meF"><select name="cls" aria-label="반"><option value="">반</option></select><select name="num" aria-label="번호"><option value="">번호</option></select>'+
-    '<input name="pw" type="password" placeholder="여권 암호" autocomplete="off" aria-label="여권 암호"><button type="submit">출근하기</button></form>'+(msg?'<p class="err">'+esc(msg)+'</p>':'');
+    '<input name="pw" type="password" placeholder="여권 암호" autocomplete="off" aria-label="여권 암호"><button type="submit">입실하기</button></form>'+(msg?'<p class="err">'+esc(msg)+'</p>':'');
   var f=document.getElementById("meF");
   function nums(){var L=(ROS||{})[f.cls.value]||[];f.num.innerHTML='<option value="">번호</option>'+L.map(function(x){return '<option value="'+esc(x.num)+'">'+esc(x.num)+'번 '+esc(x.name||"")+'</option>';}).join("");if(me.num&&f.cls.value===String(me.cls))f.num.value=String(me.num);}
   (ROS?Promise.resolve(ROS):fetch(API_GAS+"?roster=1").then(function(r){return r.json();}).then(function(r){ROS=(r&&r.roster)||{};return ROS;})).then(function(){
@@ -537,7 +537,7 @@ function load(){
     if(!ME.t){CLIMB=true;avaLoad();}
     ME.R=R;ME.err=err;ME.t=Date.now();
     who.textContent=ME.cls+"반 "+ME.num+"번 "+ME.name;
-    box.innerHTML='<div class="btns"><button type="button" id="avaBtn">꾸미기</button><button type="button" id="perfBtn">내 점수</button><button type="button" id="meRe">새로 고침</button><button type="button" id="meOut">퇴근하기</button></div>';
+    box.innerHTML='<div class="btns"><button type="button" id="avaBtn">꾸미기</button><button type="button" id="perfBtn">내 점수</button><button type="button" id="meRe">새로 고침</button><button type="button" id="meOut">퇴실하기</button></div>';
     document.getElementById("meRe").onclick=load;document.getElementById("meOut").onclick=out;
     draw(roomState(R,err),err);idle();});
 }
