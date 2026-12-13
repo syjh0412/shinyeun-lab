@@ -76,6 +76,18 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 #loginBox .btns{display:flex;gap:6px;margin-top:10px}
 #loginBox .btns button{background:#fff;color:var(--navy)}
 .err{color:#b3261e;font-size:13px;margin:6px 0 0}
+
+#lib{position:fixed;inset:0;background:rgba(61,50,38,.45);display:grid;place-items:center;padding:16px;z-index:10}
+#lib[hidden]{display:none}
+#lib .pan{background:#fdf0c4;border:2.4px solid #5b4636;border-radius:18px;max-width:520px;width:100%;padding:16px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#lib h2{margin:0 0 4px;font-family:'Jua',sans-serif;font-weight:400;font-size:24px;color:#5b4636;display:flex;align-items:center}
+#lib h2 button{margin-left:auto;font:inherit;font-size:15px;border:1.6px solid #5b4636;background:#fff8e6;border-radius:999px;padding:2px 14px;cursor:pointer;color:#5b4636}
+#lib p{margin:0 0 10px;font-size:13px;color:#6b5a3a}
+#lib .book{display:block;text-decoration:none;background:#fff;border:1.6px solid #5b4636;border-left-width:12px;border-radius:10px;padding:10px 12px;margin-top:8px}
+#lib .book b{display:block;font-size:16px}
+#lib .book small{color:#6b6450}
+#lib .book .st{float:right;font-size:12px;font-weight:700;color:#3f7d5a;margin-top:-20px}
+#lib .b0{border-left-color:#ff9f8a}#lib .b1{border-left-color:#a9c8ff}#lib .b2{border-left-color:#9fd8c0}#lib .b3{border-left-color:#ffd66b}
 </style>
 </head>
 <body>
@@ -135,6 +147,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
     </div>
   </div>
 </div>
+<div id="lib" hidden><div class="pan" role="dialog" aria-label="자료실"><h2><span id="libT">자료실</span><button type="button" id="libX">닫기</button></h2><p id="libH"></p><div id="libBody"></div></div></div>
 
 <script>
 /* ── 여기만 고치면 되는 설정 ── */
@@ -214,7 +227,8 @@ function listHTML(S){
   return ROOMS.map(function(r,i){var o=S?S[i]:null,cls=o?(o.done?"on":o.p>0?"half":""):"";
     var sub=esc(r.sub)+(o&&o.det?' · '+esc(o.det):'');
     var extra=r.k==="note"?'<div class="nl">'+NOTES.map(function(n){return '<a href="'+HUB+n[0]+'-note.html" target="_blank" rel="noopener">'+esc(n[1])+'</a>';}).join("")+'</div>':'';
-    return '<li class="'+cls+'"><span class="lamp"></span><div class="t"><b>'+esc(r.nm)+'</b><small>'+sub+'</small>'+extra+'</div><a class="go" href="'+r.url+'" target="_blank" rel="noopener">'+(o&&o.done?"복습":o&&o.p>0?"이어서":"들어가기")+'</a></li>';}).join("")+
+    var go=(r.k==="note"||r.k==="exam")?'<a class="go" href="#lib" data-lib="'+r.k+'">':'<a class="go" href="'+r.url+'" target="_blank" rel="noopener">';
+    return '<li class="'+cls+'"><span class="lamp"></span><div class="t"><b>'+esc(r.nm)+'</b><small>'+sub+'</small>'+extra+'</div>'+go+(o&&o.done?"복습":o&&o.p>0?"이어서":"들어가기")+'</a></li>';}).join("")+
     '<li><span style="flex:none;width:14px;text-align:center;color:#e08a2c">✦</span><div class="t"><b>태양계 탐사실</b><small>아라호 시즌 1 · 태양계</small></div><a class="go" href="https://syjh0412.github.io/araho-solar/" target="_blank" rel="noopener">탐사하기</a></li>'+
     '<li><span style="flex:none;width:14px;text-align:center;color:#f08a9b">♥</span><div class="t"><b>달빛 다락방</b><small>달이 전해 준 메시지 · 마음을 돌아보고 나누는 곳</small></div><a class="go" href="https://syjh0412.github.io/moon-message/?s=AKfycbyR9iRA2c2sfy2P2mW401Lq1GHl0N6zom_4yaPCsH7Gn3pzM-uGCU1EEXdSm5IH3KrKfg" target="_blank" rel="noopener">쉬러 가기</a></li>';}
 function draw(S,err){
@@ -225,6 +239,26 @@ function draw(S,err){
   document.getElementById("ptxt").textContent=S?"전구를 다 켠 방 "+n+" / "+ROOMS.length:"";
   var cs=document.getElementById("csBox");cs.innerHTML=(S&&err&&err.moon==="cs")?'<form id="csF"><input name="cs" placeholder="아라호 콜사인" autocomplete="off"><button type="submit">아라호 기록 확인</button></form>':'';
   var cf=document.getElementById("csF");if(cf)cf.onsubmit=function(e){e.preventDefault();var v=cf.cs.value.trim();if(!v)return;ss("hub_cs_"+ME.cls+"_"+ME.num,v);load();};}
+
+/* ── 자료실: 건물의 자료실을 누르면 자료만 모은 창이 열린다 ── */
+var LIB=[["force","힘의 작용 단권화 노트","힘의 평형 · 여러 가지 힘 · 알짜힘"],["gas","기체의 성질 단권화 노트","압력 · 보일 법칙 · 샤를 법칙"],["moon","지구와 달의 운동 단권화 노트","일주 운동 · 연주 운동 · 달의 위상 · 일식과 월식"]];
+function openLib(e){if(e)e.preventDefault();var ns=noteState(),h='';
+  LIB.forEach(function(b,i){var x=ns.L[i],st=!ME?"":x.d?"✅ 완료":x.N?"직접 연 빈칸 "+x.n+" / "+x.N:"아직 안 함";
+    h+='<a class="book b'+i+'" href="'+HUB+b[0]+'-note.html" target="_blank" rel="noopener"><b>'+esc(b[1])+'</b><small>'+esc(b[2])+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
+  h+='<a class="book b3" href="'+HUB+'card.html" target="_blank" rel="noopener"><b>시험 전날 1장 정리</b><small>세 단원에서 자주 틀리는 것만 한 장에</small></a>';
+  showPan("자료실","책을 누르면 새 탭에서 열려요.","#fdf0c4",h);}
+function openExam(e){if(e)e.preventDefault();var h='';
+  ["final","final2n","final2"].forEach(function(k,i){var P=part((ME&&ME.R)||{},k),a=P.a,c=P.c,st="";
+    if(ME&&ME.R)st=P.done?"✅ 완료"+(c.xn?" · 실전 최고 "+c.best+"점":""):c.any?"선택형 "+c.d+" / "+a.q.length:"아직 안 함";
+    h+='<a class="book b'+i+'" href="'+a.url+'" target="_blank" rel="noopener"><b>'+esc(a.nm)+'</b><small>'+esc(a.sub)+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
+  showPan("시험 준비실","연습실을 누르면 새 탭에서 열려요.","#e8def5",h);}
+function showPan(title,hint,bg,h){document.getElementById("libT").textContent=title;document.getElementById("libH").textContent=hint;
+  document.querySelector("#lib .pan").style.background=bg;document.getElementById("libBody").innerHTML=h;document.getElementById("lib").hidden=false;}
+function closeLib(){document.getElementById("lib").hidden=true;}
+svg.querySelector('.room[data-k="note"]').addEventListener("click",openLib);
+svg.querySelector('.room[data-k="exam"]').addEventListener("click",openExam);
+document.addEventListener("click",function(e){var t=e.target,l=t.closest&&t.closest("[data-lib]");if(l)return (l.getAttribute("data-lib")==="exam"?openExam:openLib)(e);if(t.id==="lib"||(t.closest&&t.closest("#libX")))closeLib();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLib();});
 
 /* ── 출근(로그인) ── */
 var who=document.getElementById("who"),box=document.getElementById("loginBox"),ROS=null;
