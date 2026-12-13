@@ -275,7 +275,7 @@ function roomState(R,err){
       o.det=ns.L.map(function(x){return x.nm+" "+(x.d?"✅":x.N?x.n+"/"+x.N:"–");}).join(" · ");}
     else{var P=r.parts.map(function(k){return part(R,k);});o.p=P.reduce(function(s,x){return s+x.p;},0)/P.length;o.done=P.every(function(x){return x.done;});
       if(P.length===1){var c=P[0].c,a=P[0].a;o.det="선택형 "+c.d+"/"+a.q.length+" · 논술 "+c.e+"/"+a.n.length;
-        if(r.k==="moon"&&err.moon==="cs")o.det="아라호 콜사인이 여권 암호와 달라요 — 아래에서 콜사인을 넣어 주세요";
+        if(r.k==="moon"&&err.moon==="cs")o.det="아라호 기록을 보려면 아래에 아라호 콜사인을 넣어 주세요";
         else if(err[a.src]&&!c.any)o.det="기록을 불러오지 못했어요 (잠시 뒤 다시)";}
       else o.det="연습실 "+P.filter(function(x){return x.done;}).length+" / "+P.length+" 완료";}
     return o;});}
@@ -484,7 +484,7 @@ function openPerf(e){if(e)e.preventDefault();
   var sid=ME&&ME.cls?("1"+("0"+ME.cls).slice(-2)+("0"+ME.num).slice(-2)):"";
   showPan("선생님 별관 · 내 수행평가","선생님께 낸 비번으로 확인해요 · 나에게만 보여요","#fff3ea",
     '<form id="pfF" class="pff" autocomplete="off"><input name="pf_sid" id="pfSid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="학번 (예: 10406)" aria-label="학번" autocomplete="off" autocorrect="off" spellcheck="false" readonly value="'+sid+'">'+
-    '<input name="pf_pw" id="pfPw" type="password" placeholder="점수 확인 비번" aria-label="점수 확인 비번" autocomplete="new-password" readonly><button type="submit">확인</button></form><div id="pfOut"><p class="pfm">구글 설문으로 선생님께 낸 비번을 넣어요. (출근할 때 쓰는 여권 암호와 다를 수 있어요)</p></div>');
+    '<input name="pf_pw" id="pfPw" type="password" placeholder="점수 확인 비번" aria-label="점수 확인 비번" autocomplete="new-password" readonly><button type="submit">확인</button></form><div id="pfOut"><p class="pfm">구글 설문으로 선생님께 낸 비번을 넣어요. (출근할 때 쓰는 비번과 같아요)</p></div>');
   var f=document.getElementById("pfF"),o=document.getElementById("pfOut");f.sid=document.getElementById("pfSid");f.pw=document.getElementById("pfPw");
   function unlock(){f.sid.readOnly=false;f.pw.readOnly=false;}
   setTimeout(function(){unlock();if(f.sid.value!==sid)f.sid.value=sid;f.pw.value="";(sid?f.pw:f.sid).focus();},60);
@@ -512,21 +512,21 @@ function form(msg){
   ME=null;avaLoad();draw(null);who.textContent="출근하면 내가 한 방에 전구가 켜져요";
   var me=ls("hub_me")||{};
   box.innerHTML='<form id="meF"><select name="cls" aria-label="반"><option value="">반</option></select><select name="num" aria-label="번호"><option value="">번호</option></select>'+
-    '<input name="pw" type="password" placeholder="여권 암호" autocomplete="off" aria-label="여권 암호"><button type="submit">출근하기</button></form>'+(msg?'<p class="err">'+esc(msg)+'</p>':'');
+    '<input name="pw" type="password" placeholder="비번 (설문에 낸 것)" autocomplete="off" aria-label="비번 (수행평가 확인용으로 설문에 낸 것)"><button type="submit">출근하기</button></form>'+(msg?'<p class="err">'+esc(msg)+'</p>':'');
   var f=document.getElementById("meF");
   function nums(){var L=(ROS||{})[f.cls.value]||[];f.num.innerHTML='<option value="">번호</option>'+L.map(function(x){return '<option value="'+esc(x.num)+'">'+esc(x.num)+'번 '+esc(x.name||"")+'</option>';}).join("");if(me.num&&f.cls.value===String(me.cls))f.num.value=String(me.num);}
   (ROS?Promise.resolve(ROS):fetch(API_GAS+"?roster=1").then(function(r){return r.json();}).then(function(r){ROS=(r&&r.roster)||{};return ROS;})).then(function(){
     f.cls.innerHTML='<option value="">반</option>'+Object.keys(ROS).filter(function(c){return /^\d+$/.test(c)&&c!=="0"&&c!=="99";}).sort(function(a,b){return a-b;}).map(function(c){return '<option value="'+c+'">'+c+'반</option>';}).join("");
     if(me.cls){f.cls.value=String(me.cls);}nums();}).catch(function(){box.insertAdjacentHTML("beforeend",'<p class="err">명단을 불러오지 못했어요. 잠시 뒤 새로 고침해 주세요.</p>');});
   f.cls.onchange=nums;
-  f.onsubmit=function(e){e.preventDefault();var c=f.cls.value,n=f.num.value,pw=f.pw.value.trim();if(!c||!n||!pw)return form("반, 번호, 여권 암호를 모두 넣어 주세요.");
+  f.onsubmit=function(e){e.preventDefault();var c=f.cls.value,n=f.num.value,pw=f.pw.value.trim();if(!c||!n||!pw)return form("반, 번호, 비번을 모두 넣어 주세요.");
     var e2=((ROS||{})[c]||[]).filter(function(x){return String(x.num)===String(n);})[0]||{};ME={cls:c,num:n,name:e2.name||"",pw:pw};load();};
 }
 function load(){
   if(!ME||busy)return;busy=true;who.textContent=ME.cls+"반 "+ME.num+"번 "+ME.name+" · 기록을 모으는 중…";box.innerHTML="";
   var R={},err={};
   var jobs=[
-    post({action:"login",cls:ME.cls,num:ME.num,name:ME.name,code:ME.pw}).then(function(r){if(!r||r.error)throw new Error((r&&r.error)||"오류");
+    post({action:"labLogin",cls:ME.cls,num:ME.num,pw:ME.pw}).then(function(r){if(!r||r.error)throw new Error((r&&r.error)||"오류");
       R.gas=r.state&&r.state.xm;R.final=pj(r.final);R.final2=pj(r.final2);R.final2n=pj(r.final2n);if(r.name)ME.name=r.name;}).catch(function(x){err.gas=String(x.message||x);}),
     jsonp(API_F,{action:"examGet",cls:ME.cls,num:ME.num}).then(function(r){R.force=pj(r.json);}).catch(function(x){if(!/없/.test(String(x)))err.force=String(x);}),
     jsonp(API_M,{s:2,action:"names"}).then(function(r){var e=((r.roster||{})[String(ME.cls)]||[]).filter(function(x){return String(x.num)===String(ME.num);})[0];
@@ -534,8 +534,11 @@ function load(){
       return jsonp(API_M,{s:2,action:"login",cls:ME.cls,num:ME.num,code:cs}).then(function(r2){R.moon=(r2.state)||null;}).catch(function(x){err.moon=/콜사인|암호|code/.test(String(x))?"cs":String(x);});}).catch(function(){err.moon="net";})
   ];
   Promise.all(jobs).then(function(){busy=false;
-    if(err.gas&&/암호|비밀|다릅/.test(err.gas))return form("여권 암호가 맞지 않아요. 통통 입자 여행에서 쓰던 암호를 넣어 주세요.");
-    if(err.gas&&!R.gas&&!R.final)return form("기록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.");
+    if(err.gas){var em=err.gas;
+      if(/맞지 않/.test(em))return form("비번이 맞지 않아요. 수행평가 점수 확인용으로 설문에 낸 비번을 넣어 주세요.");
+      if(/등록되지/.test(em))return form("아직 비번을 내지 않았어요. 선생님이 안내한 설문으로 비번을 먼저 등록해 주세요. (그동안 연습은 정기시험 연습실에서 할 수 있어요)");
+      if(/명단에 없/.test(em)||/잠깐|10분/.test(em))return form(em);
+      return form("기록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.");}
     ls("hub_me",{cls:ME.cls,num:ME.num});   /* 암호가 맞은 뒤에만 남긴다(단권화 노트 기록용) */
     if(!ME.t){CLIMB=true;avaLoad();}
     ME.R=R;ME.err=err;ME.t=Date.now();
