@@ -116,7 +116,10 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
 #lib .book .st{float:right;font-size:12px;font-weight:700;color:#3f7d5a;margin-top:-20px}
 #lib .book.lock{opacity:.6;cursor:not-allowed}
 #lib .b0{border-left-color:#ff9f8a}#lib .b1{border-left-color:#a9c8ff}#lib .b2{border-left-color:#9fd8c0}#lib .b3{border-left-color:#ffd66b}
-.nwx{display:flex;align-items:center;gap:14px}.nwx .nl{flex:1 1 auto;min-width:0}.cw{flex:0 1 340px;display:flex;align-items:center;gap:8px;background:#fff8e6;border:1px dashed var(--line);border-radius:12px;padding:8px 10px}.cw .ce{font-size:24px;flex:none}.cw p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all}.cw button{flex:none;border:1.6px solid #5b4636;background:#ffe99a;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}.qrc{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:#8a7a66}.qrc .qri{width:64px;height:64px}.qri svg{display:block;width:100%;height:100%}.qrc small{font-size:11px}@media (max-width:760px){.nwx{flex-wrap:wrap}.nwx .nl{flex-basis:100%}.cw{flex:1 1 200px}}.qrbig{position:fixed;inset:0;z-index:60;background:rgba(40,32,24,.88);display:flex;align-items:center;justify-content:center;cursor:pointer}.qrbig[hidden]{display:none}.qrbig>div{background:#fff;border-radius:20px;padding:22px;text-align:center}.qrbig .qri{display:block;width:min(70vmin,520px);height:min(70vmin,520px)}.qrbig p{margin:10px 0 2px;font-size:20px;font-weight:700}.qrbig small{color:#8a7a66}</style>
+.nwx{display:flex;align-items:center;gap:14px}.nwx .nl{flex:1 1 auto;min-width:0}.cw{flex:0 1 340px;display:flex;align-items:center;gap:8px;background:#fff8e6;border:1px dashed var(--line);border-radius:12px;padding:8px 10px}.cw .ce{font-size:24px;flex:none}.cw p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.45;word-break:keep-all}.cw button{flex:none;border:1.6px solid #5b4636;background:#ffe99a;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}.qrc{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;padding:0;font:inherit;cursor:pointer;color:#8a7a66}.qrc .qri{width:64px;height:64px}.qri svg{display:block;width:100%;height:100%}.qrc small{font-size:11px}@media (max-width:760px){.nwx{flex-wrap:wrap}.nwx .nl{flex-basis:100%}.cw{flex:1 1 200px}}.qrbig{position:fixed;inset:0;z-index:60;background:rgba(40,32,24,.88);display:flex;align-items:center;justify-content:center;cursor:pointer}.qrbig[hidden]{display:none}.qrbig>div{background:#fff;border-radius:20px;padding:22px;text-align:center}.qrbig .qri{display:block;width:min(70vmin,520px);height:min(70vmin,520px)}.qrbig p{margin:10px 0 2px;font-size:20px;font-weight:700}.qrbig small{color:#8a7a66}.c4s{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;border-radius:14px;background:#fff4d6;border:2px solid #e0a526;color:#4a3410;text-decoration:none}
+.c4s span{font-size:26px}.c4s div{flex:1;min-width:0}.c4s b{font-size:16px}.c4s small{display:block;font-size:12.5px;color:#7a5a1e;word-break:keep-all}
+.c4s i{font-style:normal;font-weight:800;font-size:13.5px;background:#e0a526;color:#fff;border-radius:999px;padding:5px 11px;white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -198,7 +201,7 @@ header .tch{font-size:13px;color:#6b6450;text-decoration:none;border:1px solid v
           <div style="flex:1;min-width:0"><b id="rank">연구원증</b><br><small id="who"></small>
             <div class="bar"><i id="pbar"></i></div><small id="ptxt"></small></div>
         </div>
-        <div id="loginBox"></div><div id="csBox"></div>
+        <div id="loginBox"></div><div id="csBox"></div><div id="c4Box"></div>
       </section>
       <section class="card">
         <h2>방 목록 <small style="font-weight:500;color:#6b6450">— 전구가 다 켜진 방은 다 한 곳</small></h2>
@@ -308,6 +311,8 @@ function listHTML(S){
     '<li class="free">'+ico("solar")+'<div class="t"><b>태양계 탐사실</b><small>5층 · 아라호 시즌 1 · 태양계</small></div><a class="go" href="https://syjh0412.github.io/araho-solar/" target="_blank" rel="noopener">탐사하기</a></li>'+
     '<li class="free">'+ico("heart")+'<div class="t"><b>달빛 다락방</b><small>4층 · 달이 전해 준 메시지 · 마음을 돌아보고 나누는 곳</small></div><a class="go" href="https://syjh0412.github.io/moon-message/?s=AKfycbyR9iRA2c2sfy2P2mW401Lq1GHl0N6zom_4yaPCsH7Gn3pzM-uGCU1EEXdSm5IH3KrKfg" target="_blank" rel="noopener">쉬러 가기</a></li>';}
 function draw(S,err){
+  /* 우리 반 전용: 1학년 4반으로 들어온 학생에게만 '한 해 돌아보기' 설문을 보여 준다 */
+  var c4=document.getElementById("c4Box");if(c4)c4.innerHTML=(S&&ME&&String(ME.cls)==="4")?'<a class="c4s" href="https://syjh0412.github.io/gocheon/survey104.html" target="_blank" rel="noopener"><span>📝</span><div><b>우리 반 한 해 돌아보기</b><small>1학년 4반 전용 · 나를 표현하는 단어, 달라진 점, 고마운 친구</small></div><i>참여하기 →</i></a>':'';
   LAST=S;paintRooms(S);document.getElementById("list").innerHTML=listHTML(S);
   var n=S?S.filter(function(o){return o.done;}).length:0;
   document.getElementById("rank").textContent=S?RANKS[n]:"연구원증";
