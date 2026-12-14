@@ -356,10 +356,16 @@ function openExam(e){if(e)e.preventDefault();var h='';
     if(ME&&ME.R)st=P.done?"✅ 완료"+(c.xn?" · 실전 최고 "+c.best+"점":""):c.any?(a.paper?"실전 아직":"선택형 "+c.d+" / "+a.q.length+(c.xn?" · 실전 ✓":" · 실전 아직")):"아직 안 함";
     h+='<a class="book b'+i+'" href="'+a.url+'" target="_blank" rel="noopener"><b>'+esc(k==="final"?"정기시험 연습실 1":a.nm)+'</b><small>'+esc(a.sub)+'</small>'+(st?'<span class="st">'+esc(st)+'</span>':'')+'</a>';});
   h+='<a class="book b3'+(W2?'':' lock')+'" id="w2b" href="'+HUB+'wrong2.html#act" target="_blank" rel="noopener"><b>우리 학년이 많이 틀린 문장 TOP 12</b><small id="w2s">'+(W2?W2ON:W2OFF)+'</small></a>';
-  h+='<details class="sec" open><summary>종이 시험지 <small>정기시험 연습 · B4 · PDF</small></summary><div class="chips">'+
-    '<a class="chip" href="docs/exam1_test_B4.pdf" target="_blank" rel="noopener"><b>📄 문제지</b>선택형 22 + 논술형 2 (5쪽)</a>'+
-    '<a class="chip" href="docs/exam1_answer_B4.pdf" target="_blank" rel="noopener"><b>✅ 정답과 해설</b>문항별 해설 · 논술 채점 기준 (4쪽)</a></div></details>';
-  showPan("시험 준비실","연습실과 시험지를 누르면 새 탭에서 열려요. 시험지는 먼저 풀고 나서 정답과 해설을 열어 봐요.","#e8def5",h);chkW2();}
+  h+='<details class="sec" open><summary>종이 시험지 <small>정기시험 연습 · B4 · PDF · 선생님이 우리 반을 열어 주면 보여요</small></summary><div class="chips" id="pdfBox">'+pdfChips(null)+'</div></details>';
+  showPan("시험 준비실","연습실과 시험지를 누르면 새 탭에서 열려요. 시험지는 먼저 풀고 나서 정답과 해설을 열어 봐요.","#e8def5",h);chkW2();chkPdf();}
+/* 종이 시험지: 선생님이 반별로 연 것만 보인다 (서버 gateget pdf1q=문제지, pdf1a=정답과 해설) */
+var PDFD="docs/a4fd8a1d11e9a3f00be9/",PDFS=[["pdf1q","📄 문제지","선택형 22 + 논술형 2 (5쪽)","exam1_test_B4.pdf"],["pdf1a","✅ 정답과 해설","문항별 해설 · 논술 채점 기준 (4쪽)","exam1_answer_B4.pdf"]];
+function pdfChips(G){return PDFS.map(function(x){var on=G&&ME&&G[x[0]]&&G[x[0]][String(ME.cls)];
+  return on?'<a class="chip" href="'+PDFD+x[3]+'" target="_blank" rel="noopener"><b>'+x[1]+'</b>'+esc(x[2])+'</a>'
+    :'<span class="chip" style="opacity:.55;cursor:not-allowed"><b>🔒 '+x[1].slice(2)+'</b>'+(!ME?'반·번호로 들어오면 확인해요':G?'선생님이 아직 열지 않았어요':'확인하는 중…')+'</span>';}).join("");}
+function chkPdf(){var box=document.getElementById("pdfBox");if(!box)return;if(!ME){box.innerHTML=pdfChips({});return;}
+  Promise.all(PDFS.map(function(x){return post({action:"gateget",k:x[0]}).then(function(r){return (r&&r.gate)||{};}).catch(function(){return {};});}))
+   .then(function(L){var G={};PDFS.forEach(function(x,i){G[x[0]]=L[i];});var b=document.getElementById("pdfBox");if(b)b.innerHTML=pdfChips(G);});}
 /* 오답 TOP 12: 선생님이 현황판에서 공개해야 열린다(모음 화면과 같은 잠금) */
 var W2=false,W2ON="연습실 2에서 많이 틀린 문장 — ○/✕ 눌러 다시 판단해 보기",W2OFF="🔒 선생님이 열어 주시면 볼 수 있어요";
 function chkW2(){post({action:"gateget",k:"w2"}).then(function(r){W2=!!(r&&r.gate&&r.gate.all);var b=document.getElementById("w2b"),t=document.getElementById("w2s");
