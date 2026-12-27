@@ -24,7 +24,7 @@
     d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:16px;font:18px sans-serif';
     d.innerHTML='<form style="background:#fff;color:#222;border-radius:16px;padding:22px;width:100%;max-width:340px;display:grid;gap:10px"><b>누구인지 알려 주세요</b><small>반·번호·이름과 활동 진행이 선생님께 전해져요.</small>'
       +['cls|반|numeric','num|번호|numeric','name|이름|text'].map(function(x){var a=x.split('|');return '<input name="'+a[0]+'" placeholder="'+a[1]+'" inputmode="'+a[2]+'" required style="font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px">'}).join('')
-      +'<button style="font:inherit;padding:11px;border:0;border-radius:8px;background:#2f6fd0;color:#fff">시작하기</button><button type="button" id="atomSkip" style="font:14px sans-serif;border:0;background:none;color:#666">기록 없이 하기</button></form>';
+      +'<button style="font:inherit;padding:11px;border:0;border-radius:8px;background:#ff8fb3;color:#3d1f35">시작하기 🐣</button><button type="button" id="atomSkip" style="font:14px sans-serif;border:0;background:none;color:#666">기록 없이 하기</button></form>';
     document.body.appendChild(d);
     d.addEventListener('keydown',function(e){e.stopPropagation()});
     d.querySelector('#atomSkip').onclick=function(){d.remove()};
