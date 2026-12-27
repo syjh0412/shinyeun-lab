@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>원자 연구소 학생 현황</title>
+<style>body{font:16px sans-serif;margin:0 auto;max-width:760px;padding:16px;color:#1f2937}input,select,button{font:inherit;padding:8px 10px;border:1px solid #bbb;border-radius:8px}button{background:#2f6fd0;color:#fff;border-color:#2f6fd0}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}#msg{color:#a1281c}</style></head><body>
+<h2>원자 연구소 학생 현황</h2>
+<form id="f"><input id="pin" type="password" placeholder="선생님 비밀번호" required autocomplete="off"> <select id="cls"></select> <button>현황 보기</button></form>
+<p id="msg"></p><p id="sum"></p><div id="out"></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxbvXQSs2h9tIhctngXsC4tdaWXCe8lGf3iz2iLqOJQBaazbtuyjCnONKZuI2IJFWVUMg/exec',timer;
+var $=function(i){return document.getElementById(i)};
+for(var i=1;i<=15;i++)$('cls').add(new Option(i+'반',i));
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function obj(v){if(v&&typeof v==='object')return v;try{return JSON.parse(v||'{}')||{}}catch(e){return {}}}
+function load(){var c=$('cls').value;
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'rows',pin:$('pin').value,cls:c})}).then(function(r){return r.json()}).then(function(r){
+    if(r.error){clearInterval(timer);$('msg').textContent=r.error;return}
+    var M={};(r.rows||[]).forEach(function(x){if(x.key!=='atom'&&x.key!=='atomnote')return;var m=M[x.num]||(M[x.num]={name:x.name});m[x.key]=obj(x.val);if(x.name)m.name=x.name});
+    var ns=Object.keys(M).sort(function(a,b){return a-b}),done=0;
+    var h=ns.map(function(n){var m=M[n],a=m.atom,b=m.atomnote;if(a&&a.done)done++;
+      var t=Math.max(a&&a.t||0,b&&b.t||0),sec=a&&a.sec;
+      return '<tr><td>'+esc(n)+'</td><td>'+esc(m.name)+'</td><td>'+(a?(a.done?'✅ 탈출 '+Math.floor(sec/60)+'분 '+(sec%60)+'초':'자물쇠 '+esc(a.open)+' / 5'):'–')+'</td><td>'+(b?esc(b.n)+' / '+esc(b.N):'–')+'</td><td>'+(t?new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'')+'</td></tr>'}).join('');
+    $('msg').textContent='';$('sum').textContent=c+'반 · 기록 '+ns.length+'명 · 탈출 성공 '+done+'명 (30초마다 새로 고침)';
+    $('out').innerHTML=ns.length?'<table><tr><th>번호</th><th>이름</th><th>방탈출</th><th>연 빈칸</th><th>마지막</th></tr>'+h+'</table>':'<p>아직 기록이 없어요.</p>';
+  }).catch(function(){$('msg').textContent='서버에 연결하지 못했어요.'})}
+$('f').onsubmit=function(e){e.preventDefault();load();clearInterval(timer);timer=setInterval(load,30000)};
+</script></body></html>

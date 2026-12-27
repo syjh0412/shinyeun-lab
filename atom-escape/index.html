@@ -176,6 +176,7 @@ function render(){
   $("next").disabled=S.p===pages.length-1||(k>=0&&!S.open[k]);
   v.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>press(b.dataset.k));
   top_();save();
+  window.atomNow&&window.atomNow();
 }
 function press(k){
   const i=lockIndex(pages[S.p]);if(i<0||S.open[i])return;
@@ -210,5 +211,7 @@ function start(d){
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
+<script>window.atomNow=function(){if(!window.atomRec||!S.p)return;var done=pages[S.p]!=="start"&&S.p===pages.length-1;atomRec("atom",{open:S.open.filter(Boolean).length,done:done?1:0,sec:done?S.sec:null})}</script>
+<script src="rec.js"></script>
 </body>
 </html>
