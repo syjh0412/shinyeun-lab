@@ -54,7 +54,7 @@ function page(){var d=el("section",{hidden:""});f.appendChild(d);return d;}
   p.appendChild(el("p",{class:"help"},"이름과 번호는 묻지 않아요. 성적에 들어가지 않으니 솔직하게 써 주세요."));
   var fs=el("fieldset",{"data-k":"CLS","data-req":"1"});fs.appendChild(el("legend",{},"몇 반인가요?"));
   var s=el("select",{name:"CLS","aria-label":"반"});s.appendChild(el("option",{value:""},"반 고르기"));
-  for(var i=1;i<=8;i++)s.appendChild(el("option",{value:i},i+"반"));fs.appendChild(s);p.appendChild(fs);
+  for(var i=1;i<=4;i++)s.appendChild(el("option",{value:i},i+"반"));fs.appendChild(s);p.appendChild(fs);
   STEPS.forEach(function(st){var p=page();p.appendChild(el("h2",{},st.title));p.appendChild(el("p",{class:"help"},st.help));
     st.q.forEach(function(q){var fs=el("fieldset",{"data-k":q.k});if(q.req!==false)fs.setAttribute("data-req","1");
       var lg=el("legend",{});if(q.label)lg.appendChild(el("em",{},q.label));lg.appendChild(document.createTextNode(q.text||"활동 고르기"));fs.appendChild(lg);
