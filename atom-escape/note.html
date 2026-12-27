@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=840"><title>3-1 화학 선수 개념 단권화</title><link rel="icon" href="data:,"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBaReunHiPi/subsets/NanumBaReunHiPi-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
+/* ── 단권화 틀 (summary-note 스킬). 고치지 말고 쪽 안의 내용만 바꿉니다. ── */
+@page{size:A4;margin:0}
+:root{--ink:#222;--red:#d64541;--blue:#2f6fd0;--gray:#a0a0a0;--green:rgba(150,220,110,.45);--yellow:rgba(255,222,70,.6)}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e6e6e6;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+body.hand{font-family:'NanumBaReunHiPi','Gaegu',cursive}
+body.clean{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#1f2328}
+
+.page{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:11mm 13mm 9mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
+body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:5mm 5mm}
+
+.band{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5pt;color:#666;padding-bottom:1.2mm;border-bottom:1px solid var(--gray)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin:2.5mm 0 3.5mm;padding-bottom:1.5mm;border-bottom:1.4px solid #6ab187}
+.head h1{margin:0;font-size:27pt;line-height:1.1}
+.head small{font-size:10.5pt;color:#4f8f62;text-align:right}
+.foot{display:flex;justify-content:space-between;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
+
+.cols{flex:1;min-height:0;column-count:2;column-gap:9mm;column-fill:auto;column-rule:1px solid rgba(0,0,0,.08);overflow:hidden;font-size:13.2pt;line-height:1.5;--g:0px}
+.cols>:first-child,.cols>.sec:first-child>:first-child{margin-top:0}
+/* 필기 칸: 왼쪽 단에만 정리하고 오른쪽 단은 비워 둡니다 */
+.cols.memo{column-count:1;width:50%;align-self:flex-start;padding-right:4.5mm;border-right:1px solid rgba(0,0,0,.14)}
+.cols h2{font-size:1.25em;line-height:1.3;margin:.2em 0 .45em;break-after:avoid}
+.cols h2 span{background:linear-gradient(transparent 50%,var(--green) 50%);padding:0 .15em}
+.cols h3{font-size:1.04em;margin:calc(.7em + var(--g)) 0 .25em;color:#2b6cb0;break-after:avoid}
+.cols p{margin:0 0 .25em}
+.cols ul,.cols ol{margin:.1em 0 .4em;padding-left:1.2em}
+.cols li{margin:0 0 .15em}
+.sec{margin:0}
+.sec+.sec{margin-top:calc(1.1em + var(--g)*2.5)}
+
+.hl{background:linear-gradient(transparent 50%,var(--yellow) 50%)}
+.key{background:linear-gradient(transparent 45%,var(--yellow) 45%);margin:.35em 0 .5em;padding:0 .2em;font-weight:700;break-inside:avoid}
+.r{color:var(--red)}.b{color:var(--blue)}.g{color:#777}
+.star::after{content:" ★";color:var(--red)}
+.fig{break-inside:avoid;border:1px solid var(--gray);border-radius:2mm;padding:1.5mm 2mm;margin:calc(.4em + var(--g)*.6) 0 .6em;background:#fff}
+.fig svg{display:block;width:100%;height:auto;font-family:inherit}
+.fig .cap{font-size:.84em;color:#555;margin:.3em 0 0;text-align:center}
+.box{break-inside:avoid;border:1px solid #8cc084;background:rgba(150,220,110,.13);border-radius:1.5mm;padding:.35em .6em;margin:calc(.4em + var(--g)*.6) 0 .6em}
+.box p{margin:0}
+.cmp{width:100%;border-collapse:collapse;font-size:.92em;margin:calc(.4em + var(--g)*.6) 0 .7em;break-inside:avoid}
+.cmp th,.cmp td{border-bottom:1px solid #c9c9c9;padding:.25em .35em;text-align:left;vertical-align:top}
+.cmp thead th{border-bottom:1.4px solid #888}
+.cmp td:first-child,.cmp th:first-child{color:#555;white-space:nowrap}
+.final ol.points{padding-left:1.4em}
+.final ol.points li{margin-bottom:.3em}
+
+/* 깔끔한 정리판 */
+body.clean .head{border-bottom:2px solid var(--ink)}
+body.clean .head h1{font-size:24pt;font-weight:800;letter-spacing:-.01em}
+body.clean .head small{color:#555;font-weight:600}
+body.clean .cols{font-size:10.4pt;line-height:1.62;column-rule:1px solid #e4e7eb}
+body.clean .cols.memo{border-right-color:#d7dce3}
+body.clean .cols h2{font-size:1.32em;font-weight:800;color:var(--ink);border-left:1.2mm solid var(--blue);padding:.1em 0 .1em .45em;background:#f1f5fb}
+body.clean .cols h2 span{background:none;padding:0}
+body.clean .cols h3{font-size:1.05em;font-weight:700;color:var(--blue)}
+body.clean .key{background:#fff7d6;border-left:1mm solid #e0b400;padding:.25em .5em;font-weight:700}
+body.clean .hl{background:linear-gradient(transparent 58%,#ffe99a 58%)}
+body.clean .fig{border-color:#d7dce3;border-radius:1.5mm}
+body.clean .box{border-color:#cfd8e6;background:#f6f8fb}
+body.clean .cmp thead th{background:#f1f3f6;border-bottom:1.4px solid #9aa3ad}
+body.clean .foot,body.clean .band{color:#6b7280}
+
+/* 화면에서만 보이는 것 */
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#fff;border-bottom:1px solid #ccc;font:14px/1.4 'Pretendard','Malgun Gothic',sans-serif}
+.bar button{font:inherit;padding:6px 14px;border:1px solid #2f6fd0;background:#2f6fd0;color:#fff;border-radius:6px;cursor:pointer}
+.bar .msg{color:#444}
+.bar .msg.bad{color:#c0392b;font-weight:700}
+.page.over{outline:3px solid #c0392b}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;break-after:page}.page.over{outline:0}}
+
+/* 본문 글씨를 살짝 굵게 */
+body.hand .cols{-webkit-text-stroke:0.4px currentColor}
+body.hand .cols svg{-webkit-text-stroke:0}
+/* 빈칸 누르기(모음 화면용 덧붙임) */
+.q{cursor:pointer;white-space:nowrap;border-radius:3px;box-shadow:inset 0 -2px 0 #999;background:rgba(0,0,0,.07);transition:background .15s}
+.q:not(.on),.q:not(.on) *{color:transparent !important}
+span.q:not(.on).hl{background:rgba(0,0,0,.07)}
+.q.on{background:rgba(255,222,70,.38);box-shadow:none}
+td.q{white-space:normal;box-shadow:inset 0 0 0 1px #bbb}
+.bar .ghost{background:#fff;color:#2f6fd0}
+@media print{.q,.q.on{background:none;box-shadow:inset 0 -1.5px 0 #777;cursor:auto}}
+.q{display:inline-block;min-width:2.6em;padding:0 .35em;text-align:center;line-height:1.25}td.q{display:table-cell}</style></head><body class="hand"><div class="bar"><button type="button" onclick="print()">인쇄</button><a href="note-blank.pdf" target="_blank" style="color:#2f6fd0;font-weight:700">📥 PDF 받기</a><button type="button" class="ghost" onclick="qAll(false)">모두 가리기</button><button type="button" class="ghost" onclick="qAll(true)">모두 보기</button><span id="qcount"></span><span class="msg" id="msg">빈칸을 누르면 답이 보여요.</span></div><section class="page"><div class="band"><span>3-1 화학 선수 개념</span><span>01</span></div><div class="head"><h1>원소, 원자, 분자</h1><small>기본 성분 · 기본 입자 · 성질을 가진 입자</small></div><div class="cols"><div class="sec"><h2><span>1. 원소</span></h2><p>원소 = <span class="hl">더 이상 다른 물질로 <span class="q">분해</span>되지 않는, 물질을 이루는 기본 성분</span></p><p class="g">예) 물은 수소와 <span class="q">산소</span>로 분해되므로 원소가 아니다.</p><h3>원소 기호</h3><table class="cmp"><thead><tr><th>이름</th><th>기호</th><th>이름</th><th>기호</th></tr></thead><tbody><tr><td>수소</td><td><span class="q">H</span></td><td>나트륨</td><td><span class="q">Na</span></td></tr><tr><td>탄소</td><td><span class="q">C</span></td><td>마그네슘</td><td><span class="q">Mg</span></td></tr><tr><td>질소</td><td><span class="q">N</span></td><td>염소</td><td><span class="q">Cl</span></td></tr><tr><td>산소</td><td><span class="q">O</span></td><td>칼슘</td><td><span class="q">Ca</span></td></tr><tr><td>철</td><td><span class="q">Fe</span></td><td>구리</td><td><span class="q">Cu</span></td></tr></tbody></table><p class="key">첫 글자는 대문자, 둘째 글자는 소문자!</p><h3>불꽃 반응</h3><table class="cmp"><thead><tr><th>원소</th><th>불꽃색</th><th>원소</th><th>불꽃색</th></tr></thead><tbody><tr><td>리튬</td><td><span class="q">빨강</span></td><td>칼슘</td><td><span class="q">주황</span></td></tr><tr><td>나트륨</td><td><span class="q">노랑</span></td><td>스트론튬</td><td><span class="q">빨강</span></td></tr><tr><td>칼륨</td><td><span class="q">보라</span></td><td>구리</td><td><span class="q">청록</span></td></tr></tbody></table><p class="star">리튬과 스트론튬은 불꽃색이 비슷해서 <span class="q">선 스펙트럼</span>으로 구별한다.</p></div><div class="sec"><h2><span>2. 원자</span></h2><p>원자 = <span class="hl">물질을 이루는 기본 <span class="q">입자</span></span></p><div class="fig"><svg viewBox="0 0 300 120"><circle cx="90" cy="60" r="50" fill="none" stroke="#999" stroke-width="1.3"/><circle cx="90" cy="60" r="15" fill="#ffd9d6" stroke="#555" stroke-width="1.3"/><text x="90" y="64" font-size="12" fill="#222" text-anchor="middle">+3</text><circle cx="90" cy="10" r="5.5" fill="#2f6fd0" stroke="#2f6fd0" stroke-width="1.3"/><text x="90" y="13.5" font-size="11" fill="#fff" text-anchor="middle">−</text><circle cx="133" cy="85" r="5.5" fill="#2f6fd0" stroke="#2f6fd0" stroke-width="1.3"/><text x="133" y="88.5" font-size="11" fill="#fff" text-anchor="middle">−</text><circle cx="47" cy="85" r="5.5" fill="#2f6fd0" stroke="#2f6fd0" stroke-width="1.3"/><text x="47" y="88.5" font-size="11" fill="#fff" text-anchor="middle">−</text><text x="215" y="38" font-size="12" fill="#d64541" text-anchor="middle">원자핵 (+)전하</text><text x="215" y="60" font-size="12" fill="#2f6fd0" text-anchor="middle">전자 (−)전하</text><text x="215" y="86" font-size="12" fill="#222" text-anchor="middle">(+)양 = (−)양</text></svg><p class="cap">리튬 원자: 원자는 전기적으로 중성</p></div><ul><li>원자의 가운데에는 <span class="q">원자핵</span>이 있고, 그 주위를 <span class="q">전자</span>가 움직인다.</li><li>원자핵의 (+)전하량 = 전자의 총 (−)전하량 → 전기적으로 <span class="q">중성</span></li></ul></div><div class="sec"><h2><span>3. 분자</span></h2><p>분자 = <span class="hl">물질의 <span class="q">성질</span>을 나타내는 가장 작은 입자</span></p><div class="fig"><svg viewBox="0 0 300 92"><circle cx="55" cy="40" r="19" fill="#ffd9d6" stroke="#555" stroke-width="1.3"/><circle cx="32" cy="58" r="11" fill="#fff" stroke="#555" stroke-width="1.3"/><circle cx="78" cy="58" r="11" fill="#fff" stroke="#555" stroke-width="1.3"/><text x="55" y="44" font-size="12" fill="#222" text-anchor="middle">O</text><text x="32" y="62" font-size="10" fill="#222" text-anchor="middle">H</text><text x="78" y="62" font-size="10" fill="#222" text-anchor="middle">H</text><text x="55" y="86" font-size="12" fill="#222" text-anchor="middle">물 분자</text><circle cx="150" cy="42" r="13" fill="#fff" stroke="#555" stroke-width="1.3"/><circle cx="175" cy="42" r="13" fill="#fff" stroke="#555" stroke-width="1.3"/><text x="150" y="46" font-size="12" fill="#222" text-anchor="middle">H</text><text x="175" y="46" font-size="12" fill="#222" text-anchor="middle">H</text><text x="162" y="86" font-size="12" fill="#222" text-anchor="middle">수소 분자</text><circle cx="225" cy="42" r="16" fill="#ffd9d6" stroke="#555" stroke-width="1.3"/><circle cx="250" cy="42" r="18" fill="#ddd" stroke="#555" stroke-width="1.3"/><circle cx="275" cy="42" r="16" fill="#ffd9d6" stroke="#555" stroke-width="1.3"/><text x="225" y="46" font-size="12" fill="#222" text-anchor="middle">O</text><text x="250" y="46" font-size="12" fill="#222" text-anchor="middle">C</text><text x="275" y="46" font-size="12" fill="#222" text-anchor="middle">O</text><text x="250" y="86" font-size="12" fill="#222" text-anchor="middle">이산화 탄소 분자</text></svg></div><ul><li>분자는 <span class="q">원자</span>가 결합하여 만들어진다.</li><li>분자가 원자로 나누어지면 물질의 성질을 <span class="q">잃는다</span>.</li></ul><div class="box"><p><b>비교</b> 원소는 <b>종류</b>(성분), 원자는 <b>낱개</b>(입자)<br>물 분자 1개 → 원소 <span class="q">2</span>종류, 원자 <span class="q">3</span>개</p></div></div></div><div class="foot"><span>중3 과학 · 화학 반응 단원 준비</span><span>1 / 3</span></div></section><section class="page"><div class="band"><span>3-1 화학 선수 개념</span><span>02</span></div><div class="head"><h1>이온, 화학식, 물질의 특성</h1><small>전자의 이동 · 화학식 읽기 · 고유한 성질</small></div><div class="cols"><div class="sec"><h2><span>4. 이온</span></h2><p>이온 = 원자가 <span class="q">전자</span>를 잃거나 얻어 전하를 띠는 입자</p><div class="fig"><svg viewBox="0 0 300 138"><circle cx="60" cy="36" r="24" fill="#eee" stroke="#555" stroke-width="1.3"/><text x="60" y="40" font-size="12" fill="#222" text-anchor="middle">Na</text><path d="M100 36H184" stroke="#d64541" stroke-width="2"/><path d="M190 36l-8 -4v8z" fill="#d64541"/><text x="145" y="26" font-size="11" fill="#d64541" text-anchor="middle">전자 1개 잃음</text><circle cx="230" cy="36" r="20" fill="#ffd9d6" stroke="#555" stroke-width="1.3"/><text x="230" y="40" font-size="12" fill="#222" text-anchor="middle">Na⁺</text><circle cx="60" cy="100" r="21" fill="#eee" stroke="#555" stroke-width="1.3"/><text x="60" y="104" font-size="12" fill="#222" text-anchor="middle">Cl</text><path d="M100 100H184" stroke="#d64541" stroke-width="2"/><path d="M190 100l-8 -4v8z" fill="#d64541"/><text x="145" y="90" font-size="11" fill="#d64541" text-anchor="middle">전자 1개 얻음</text><circle cx="230" cy="100" r="26" fill="#d9e8ff" stroke="#555" stroke-width="1.3"/><text x="230" y="104" font-size="12" fill="#222" text-anchor="middle">Cl⁻</text></svg><p class="cap">전자를 잃으면 (+), 얻으면 (−)</p></div><table class="cmp"><thead><tr><th>양이온</th><th>이름</th><th>음이온</th><th>이름</th></tr></thead><tbody><tr><td>Na⁺</td><td><span class="q">나트륨 이온</span></td><td>Cl⁻</td><td><span class="q">염화 이온</span></td></tr><tr><td>Ca²⁺</td><td><span class="q">칼슘 이온</span></td><td>O²⁻</td><td><span class="q">산화 이온</span></td></tr></tbody></table></div><div class="sec"><h2><span>5. 화학식 읽기</span></h2><div class="fig"><svg viewBox="0 0 300 104"><text x="150" y="66" font-size="40" fill="#222" text-anchor="middle"><tspan fill="#d64541">2</tspan> H<tspan baseline-shift="sub" font-size="20" fill="#2f6fd0">2</tspan> O</text><text x="52" y="30" font-size="12" fill="#d64541" text-anchor="middle">분자의 수</text><path d="M80 34L108 48" stroke="#d64541" stroke-width="1.4"/><text x="235" y="94" font-size="12" fill="#2f6fd0" text-anchor="middle">분자 1개 속 H 원자 수</text><path d="M178 88L158 74" stroke="#2f6fd0" stroke-width="1.4"/></svg><p class="cap">H 원자는 모두 2 × 2 = 4개</p></div><table class="cmp"><thead><tr><th>물질</th><th>화학식</th><th>물질</th><th>화학식</th></tr></thead><tbody><tr><td>물</td><td><span class="q">H<sub>2</sub>O</span></td><td>암모니아</td><td><span class="q">NH<sub>3</sub></span></td></tr><tr><td>산소</td><td><span class="q">O<sub>2</sub></span></td><td>메테인</td><td><span class="q">CH<sub>4</sub></span></td></tr><tr><td>이산화<br>탄소</td><td><span class="q">CO<sub>2</sub></span></td><td>염화<br>나트륨</td><td><span class="q">NaCl</span></td></tr></tbody></table><p class="key">3NH<sub>3</sub> → N 원자 <span class="q">3</span>개, H 원자 <span class="q">9</span>개</p></div><div class="sec"><h2><span>6. 순물질과 혼합물</span></h2><table class="cmp"><thead><tr><th>구분</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><span class="q">순물질</span></td><td>한 가지 물질로 된 것</td><td>물, 구리, 산소</td></tr><tr><td><span class="q">혼합물</span></td><td>두 가지 이상이 섞인 것</td><td>공기, 소금물</td></tr></tbody></table><p>두 가지 이상의 원소로 된 순물질 = <span class="q">화합물</span></p></div><div class="sec"><h2><span>7. 물질의 특성</span></h2><p>물질의 특성 = <span class="hl">그 물질만이 가지는 <span class="q">고유한</span> 성질</span><br><span class="g">끓는점, 녹는점, 밀도, 용해도 (질량·부피는 특성이 아니다)</span></p><div class="fig"><svg viewBox="0 0 300 150"><path d="M40 12V126H285" fill="none" stroke="#222" stroke-width="1.5"/><path d="M40 118L105 55H165L215 25" fill="none" stroke="#d64541" stroke-width="2.4"/><path d="M40 55H105" stroke="#999" stroke-dasharray="4 3"/><text x="22" y="59" font-size="11" fill="#222" text-anchor="middle">100</text><text x="22" y="18" font-size="11" fill="#222" text-anchor="middle">℃</text><text x="135" y="45" font-size="12" fill="#d64541" text-anchor="middle">끓는점 (온도 일정)</text><text x="250" y="142" font-size="11" fill="#222" text-anchor="middle">가열 시간</text></svg><p class="cap">물(순물질)의 가열 곡선</p></div><div class="box"><p><b>밀도</b> = <span class="q">질량</span> ÷ <span class="q">부피</span><br>예) 20 g, 10 cm³ → 밀도 <span class="q">2</span> g/cm³</p></div><p class="star">순물질은 끓는 동안 온도가 <span class="q">일정</span>하다.</p></div><div class="sec"><h2><span>8. 상태 변화와 입자</span></h2><table class="cmp"><thead><tr><th>변하지 않는 것</th><th>변하는 것</th></tr></thead><tbody><tr><td>입자의 <span class="q">종류</span>, <span class="q">개수</span>, <span class="q">질량</span></td><td>입자의 <span class="q">배열</span>, 거리, 부피</td></tr></tbody></table><ul><li>융해·기화: 열에너지 <span class="q">흡수</span></li><li>응고·액화: 열에너지 <span class="q">방출</span></li></ul></div></div><div class="foot"><span>중3 과학 · 화학 반응 단원 준비</span><span>2 / 3</span></div></section><section class="page"><div class="band"><span>3-1 화학 선수 개념</span><span>03</span></div><div class="head"><h1>찐막 정리</h1><small>화학 선수 개념</small></div><div class="cols"><div class="sec"><h2><span>꼭 기억할 문장</span></h2><h3>원소, 원자, 분자</h3><ol><li><span class="q">원소</span>는 더 이상 분해되지 않는 기본 성분이다.</li><li>원자는 <span class="q">원자핵</span>과 <span class="q">전자</span>로 이루어져 있다.</li><li>분자는 물질의 <span class="q">성질</span>을 나타내는 가장 작은 입자이다.</li></ol><h3>이온과 화학식</h3><ol><li>원자가 전자를 잃으면 <span class="q">양</span>이온, 얻으면 <span class="q">음</span>이온이 된다.</li><li>화학식 앞의 숫자는 <span class="q">분자</span>의 수, 아래 숫자는 <span class="q">원자</span>의 수이다.</li></ol><h3>물질의 특성과 상태 변화</h3><ol><li>물질의 특성으로 물질을 <span class="q">구별</span>할 수 있다.</li><li>상태가 변해도 입자가 그대로이므로 <span class="q">질량</span>은 일정하다.</li></ol></div><div class="sec"><h2><span>헷갈리는 짝</span></h2><table class="cmp"><thead><tr><th></th><th>뜻</th><th>물에서는</th></tr></thead><tbody><tr><td>원소</td><td><span class="q">성분</span></td><td>수소, 산소</td></tr><tr><td>원자</td><td><span class="q">입자</span></td><td>H 2개, O 1개</td></tr><tr><td>분자</td><td><span class="q">성질</span>을 가진 입자</td><td>H<sub>2</sub>O</td></tr></tbody></table><table class="cmp"><thead><tr><th></th><th>H<sub>2</sub></th><th>2H</th></tr></thead><tbody><tr><td>뜻</td><td>수소 <span class="q">분자</span> 1개</td><td>수소 <span class="q">원자</span> 2개</td></tr></tbody></table><table class="cmp"><thead><tr><th></th><th>순물질</th><th>혼합물</th></tr></thead><tbody><tr><td>끓는 온도</td><td><span class="q">일정</span></td><td><span class="q">일정하지 않음</span></td></tr><tr><td>종류</td><td><span class="q">홑원소 물질</span>, 화합물</td><td><span class="q">균일</span>, <span class="q">불균일</span></td></tr></tbody></table><div class="box"><p><b>원자 수 세기</b><br>2CO<sub>2</sub> → C <span class="q">2</span>개, O <span class="q">4</span>개<br>3H<sub>2</sub>O → H <span class="q">6</span>개, O <span class="q">3</span>개</p></div><p class="key">3학년 화학 반응식은 원자 수 세기에서 시작!</p></div></div><div class="foot"><span>중3 과학 · 화학 반응 단원 준비</span><span>3 / 3</span></div></section><script>
+/* 쪽 맞추기 (화면과 인쇄 모두). 틀이 하는 일이니 고치지 않습니다.
+   1) 쪽마다 넘치지 않는 가장 큰 글자 배율을 찾고(0.90~1.14), 쪽 사이 차이가 6%를 넘지 않게 맞춥니다.
+      기본 크기에서도 넘치는 쪽만 그 쪽에서 줄입니다.
+   2) 남는 세로 공간은 소제목 덩어리 사이, 작은 제목과 그림 위에 나눠 넣어 쪽 아래가 비지 않게 합니다.
+      오른쪽 단과 왼쪽 단을 따로 채웁니다(오른쪽 단부터).
+   그래도 넘치는 쪽은 빨간 테두리와 안내를 띄웁니다. */
+function fitPages(){
+  const MAX=1.14, MIN=0.90, STEP=0.02, GMAX=16;
+  const pages=[...document.querySelectorAll('.page')].map(pg=>{
+    const c=pg.querySelector('.cols'); if(!c) return null;
+    const secs=[...c.querySelectorAll(':scope>.sec')];
+    c.style.fontSize=''; secs.forEach(x=>x.style.removeProperty('--g'));
+    return {pg,c,base:parseFloat(getComputedStyle(c).fontSize),secs,memo:c.classList.contains('memo')};
+  }).filter(Boolean);
+  const setK=(o,k)=>{o.c.style.fontSize=(o.base*k)+'px'};
+  const setG=(grp,g)=>grp.forEach(x=>x.style.setProperty('--g',g+'px'));
+  const over=o=>o.c.scrollWidth>o.c.clientWidth+2;
+  pages.forEach(o=>{ let k=MAX; setK(o,k); while(over(o)&&k>MIN+1e-6){ k-=STEP; setK(o,k); } o.max=k; });
+  const ok=pages.filter(o=>o.max>=1).map(o=>o.max);
+  const common=ok.length?Math.min(...ok):1;
+  const bad=[];
+  pages.forEach((o,i)=>{
+    setK(o,o.max<1?o.max:Math.min(o.max,common+0.06));
+    if(over(o)){ o.pg.classList.add('over'); bad.push(i+1); return; }
+    o.pg.classList.remove('over');
+    let groups=[o.secs];
+    if(!o.memo){ /* 저절로 흐르는 두 단: 오른쪽 단에서 시작하는 덩어리부터 채우고, 그다음 왼쪽 단 */
+      const mid=o.c.getBoundingClientRect().left+o.c.clientWidth/2;
+      const right=o.secs.filter(x=>x.getBoundingClientRect().left>mid);
+      groups=[right,o.secs.filter(x=>!right.includes(x))];
+    }
+    groups.forEach(grp=>{
+      if(!grp.length) return;
+      let lo=0, hi=GMAX;
+      for(let n=0;n<9;n++){ const mid=(lo+hi)/2; setG(grp,mid); if(over(o)) hi=mid; else lo=mid; }
+      setG(grp,lo);
+    });
+  });
+  const m=document.getElementById('msg');
+  if(bad.length){ m.className='msg bad'; m.textContent=bad.join(', ')+'쪽 내용이 넘칩니다. AI에게 「'+bad[0]+'쪽이 넘쳐. 문장을 줄여 줘」라고 보내세요.'; }
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(fitPages,60));
+addEventListener('beforeprint',fitPages);
+</script><script>var qs=[].slice.call(document.querySelectorAll('.q')),S=new Set();
+function cnt(){document.getElementById('qcount').textContent='직접 연 빈칸 '+S.size+' / '+qs.length}
+qs.forEach(function(q){q.onclick=function(){if(q.classList.toggle('on'))S.add(q);cnt()}});
+function qAll(v){qs.forEach(function(q){q.classList.toggle('on',v)})}cnt();</script></body></html>
