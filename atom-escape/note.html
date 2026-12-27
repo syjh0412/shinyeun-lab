@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=840"><title>3-1 화학 선수 개념 단권화</title><link rel="icon" href="data:,"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBaReunHiPi/subsets/NanumBaReunHiPi-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=840"><title>3-1 화학 개념 열쇠 노트</title><link rel="icon" href="data:,"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBaReunHiPi/subsets/NanumBaReunHiPi-dynamic-subset.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 /* ── 단권화 틀 (summary-note 스킬). 고치지 말고 쪽 안의 내용만 바꿉니다. ── */
 @page{size:A4;margin:0}
 :root{--ink:#222;--red:#d64541;--blue:#2f6fd0;--gray:#a0a0a0;--green:rgba(150,220,110,.45);--yellow:rgba(255,222,70,.6)}
@@ -132,4 +132,5 @@ function qAll(v){qs.forEach(function(q){q.classList.toggle('on',v)})}cnt();</scr
 window.atomNow=function(){var n=Object.keys(seen).length;if(n&&window.atomRec)atomRec("atomnote",{n:n,N:qs.length})};
 qs.forEach(function(q,i){q.addEventListener("click",function(){if(q.classList.contains("on")){seen[i]=1;try{localStorage.setItem("atom_note",JSON.stringify(seen))}catch(e){}window.atomNow()}})})})();</script>
 <script src="rec.js"></script>
+<script>if(/[?&]teacher/.test(location.search))document.querySelectorAll('a[href="index.html"]').forEach(function(a){a.href="index.html?teacher"})</script>
 </body></html>

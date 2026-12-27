@@ -1,5 +1,6 @@
 /* 학생 진행 기록: 선생님의 기존 구글 시트(data 탭)에 종류 atom(방탈출), atomnote(빈칸 노트)로만 저장 */
 (function(){
+  if(/[?&]teacher/.test(location.search))return; /* 선생님 미리보기는 기록하지 않음 */
   var API='https://script.google.com/macros/s/AKfycbxbvXQSs2h9tIhctngXsC4tdaWXCe8lGf3iz2iLqOJQBaazbtuyjCnONKZuI2IJFWVUMg/exec';
   function rd(){try{return JSON.parse(localStorage.getItem('atom_me')||'null')}catch(e){return null}}
   var me=rd(),last={},wait={},timer={};

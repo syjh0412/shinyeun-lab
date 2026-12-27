@@ -132,7 +132,7 @@ rooms.forEach((r,i)=>pages.push("room"+i,"clue"+i));
 pages.push("final","end");
 let S={p:0,open:[false,false,false,false,false],sec:0,run:false,hint:0,input:"",mute:false,react:false};
 const KEY="atom-escape-v1";
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(TEACHER)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let ac;
 function beep(f,d,at=0){if(S.mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const fmt=s=>String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
@@ -148,6 +148,7 @@ function top_(){
   let armed=false;
   $("reset").onclick=e=>{if(!armed){armed=true;e.target.textContent="한 번 더!";return}S={p:0,open:[false,false,false,false,false],sec:0,run:false,hint:0,input:"",mute:S.mute,react:false};render()};
 }
+const TEACHER=/[?&]teacher/.test(location.search);
 function lockHTML(code){
   return `<div class="lock" id="lock"><div class="icon">🔒</div><div class="slots">${[...code].map((_,i)=>`<span class="slot">${S.input[i]||""}</span>`).join("")}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9,"지움",0,"열기"].map(k=>`<button data-k="${k}" class="${k==="열기"?"ok":""}">${k}</button>`).join("")}</div></div>`;
@@ -158,7 +159,7 @@ const water=`<div class="mol"><span class="a H">H</span><span class="a O">O</spa
 function render(){
   const id=pages[S.p],v=$("view");let say="";
   $("hintbox").style.display="none";
-  if(id==="start"){v.innerHTML=`<div class="center"><div style="font-size:140px">🔬⚛️🔐</div><h1>원자 연구소 탈출</h1><p class="lead">자물쇠를 모두 풀어야 3학년 화학 연구실로 갈 수 있다!</p><div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center"><a class="go" href="note.html" style="border-radius:18px;text-decoration:none">📘 ① 단권화 노트 먼저</a><button class="go" id="begin">② 탈출 시작</button></div></div><figure class="qr">${QR}<figcaption>📱 내 휴대폰으로 접속</figcaption></figure>`;
+  if(id==="start"){v.innerHTML=`<div class="center"><div style="font-size:140px">🔬⚛️🔐</div><h1>원자 연구소 탈출</h1><p class="lead">자물쇠를 모두 풀어야 3학년 화학 연구실로 갈 수 있다!</p><div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center"><a class="go" href="note.html" style="border-radius:18px;text-decoration:none">📘 ① 개념 열쇠 노트 먼저</a><button class="go" id="begin">② 탈출 시작</button></div></div><figure class="qr">${QR}<figcaption>📱 내 휴대폰으로 접속</figcaption></figure>`;
     $("begin").onclick=()=>{S.run=true;beep(520,.2);beep(780,.3,.18);go(1)}}
   else if(id==="story"){v.innerHTML=`<div class="center"><h2>🚨 비상! 연구소 문이 잠겼습니다</h2><p class="lead">박사님이 사라지며 남긴 쪽지<br>“원자를 읽을 줄 아는 사람만 나갈 수 있다.”</p><p class="lead">① 모둠이 함께 학습지에 푼다<br>② 암호를 만든다<br>③ 대표가 자물쇠에 입력한다</p></div>`}
   else if(id.startsWith("room")){const i=+id.slice(4),r=rooms[i];
@@ -171,9 +172,11 @@ function render(){
   else{v.innerHTML=`<div class="center"><div style="font-size:80px">🎉</div><h1>탈출 성공!</h1><p class="lead">탈출 시간 <b style="color:#ffd54a">${fmt(S.sec)}</b></p><div class="clue"><b>원자의 배열이 바뀌면 새로운 물질 → 화학 반응</b></div><p class="lead">학습지에 “오늘 알게 된 것”을 한 문장으로 쓰세요.</p><div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center"><a class="go" href="https://syjh0412.github.io/shinyeun-lab/atom-escape/note.html" target="_blank" rel="noopener" style="border-radius:18px;text-decoration:none">📘 노트 다시 보기</a><a class="go" href="https://river-cross.pages.dev/" target="_blank" rel="noopener" style="border-radius:18px;text-decoration:none">🚣 보너스 미션: 강 건너기</a></div></div>`;S.run=false}
   const k=lockIndex(id);
   if(k>=0&&!S.open[k])say="자물쇠를 풀면 다음으로 갈 수 있어요";
+  if(TEACHER)say="👀 선생님 미리보기 · 풀지 않아도 ▶ 로 넘어갑니다";
   $("say").textContent=say;
   $("prev").disabled=S.p===0;
-  $("next").disabled=S.p===pages.length-1||(k>=0&&!S.open[k]);
+  $("next").disabled=S.p===pages.length-1||(!TEACHER&&k>=0&&!S.open[k]);
+  if(TEACHER)v.querySelectorAll('a[href*="note.html"]').forEach(a=>a.href="note.html?teacher");
   v.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>press(b.dataset.k));
   top_();save();
   window.atomNow&&window.atomNow();
@@ -202,6 +205,7 @@ function fit(){const m=innerWidth<900||innerHeight>innerWidth;document.body.clas
 addEventListener("resize",fit);fit();
 setInterval(()=>{if(S.run){S.sec++;const c=$("clock");if(c)c.textContent=fmt(S.sec);if(S.sec%10===0)save()}},1000);
 function start(d){
+  if(TEACHER){render();return}
   let s=d&&d.pages!==undefined?d:null;
   if(d&&d.p!==undefined)s=d;
   if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
