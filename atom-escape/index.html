@@ -168,7 +168,7 @@ function render(){
   else if(id==="final"){
     v.innerHTML=`<div class="room"><section><h2>최종 탈출. 사라진 원자를 찾아라</h2><p class="lead">수소 분자 2개 + 산소 분자 1개 → 물<br>원자는 사라지지도, 새로 생기지도 않는다.</p><div class="atoms" style="margin:40px 0">${S.open[4]&&S.react?water+water:molH2+molH2+molO2}</div><p class="lead">암호: 수소 원자 수 · 산소 원자 수 · <b>생기는 물 분자 수</b></p>${S.open[4]?`<button class="go" id="react">⚡ ${S.react?"반응 전 보기":"반응시키기"}</button>`:""}</section><aside>${S.open[4]?`<div class="lock"><div class="icon">🔓</div><p class="lead">탈출 성공!<br>반응시켜 확인하고<br>▶ 를 누르세요</p></div>`:lockHTML("422")}</aside></div>`;
     if(S.open[4])$("react").onclick=()=>{S.react=!S.react;beep(S.react?900:400,.25);render()}}
-  else{v.innerHTML=`<div class="center"><div style="font-size:80px">🎉</div><h1>탈출 성공!</h1><p class="lead">탈출 시간 <b style="color:#ffd54a">${fmt(S.sec)}</b></p><div class="clue">3학년에서 만나요<br><b>원자의 배열이 바뀌면 새로운 물질 → 화학 반응</b></div><p class="lead">학습지에 “오늘 알게 된 것”을 한 문장으로 쓰세요.</p><a class="go" href="https://river-cross.pages.dev/" target="_blank" rel="noopener" style="border-radius:18px;text-decoration:none">🚣 보너스 미션: 강 건너기</a></div>`;S.run=false}
+  else{v.innerHTML=`<div class="center"><div style="font-size:80px">🎉</div><h1>탈출 성공!</h1><p class="lead">탈출 시간 <b style="color:#ffd54a">${fmt(S.sec)}</b></p><div class="clue"><b>원자의 배열이 바뀌면 새로운 물질 → 화학 반응</b></div><p class="lead">학습지에 “오늘 알게 된 것”을 한 문장으로 쓰세요.</p><a class="go" href="https://river-cross.pages.dev/" target="_blank" rel="noopener" style="border-radius:18px;text-decoration:none">🚣 보너스 미션: 강 건너기</a></div>`;S.run=false}
   const k=lockIndex(id);
   if(k>=0&&!S.open[k])say="자물쇠를 풀면 다음으로 갈 수 있어요";
   $("say").textContent=say;
