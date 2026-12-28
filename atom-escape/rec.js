@@ -3,7 +3,7 @@
   if(/[?&]teacher/.test(location.search))return; /* 선생님 미리보기는 기록하지 않음 */
   var API='https://script.google.com/macros/s/AKfycbxbvXQSs2h9tIhctngXsC4tdaWXCe8lGf3iz2iLqOJQBaazbtuyjCnONKZuI2IJFWVUMg/exec';
   function rd(){try{return JSON.parse(localStorage.getItem('atom_me')||'null')}catch(e){return null}}
-  var me=rd(),last={},wait={},timer={};
+  var me=rd();if(me&&!(me.cls>=1&&me.cls<=5))me=null;var last={},wait={},timer={};
   var tag=document.createElement('div');
   tag.style.cssText='position:fixed;left:8px;bottom:8px;z-index:98;font:13px sans-serif;background:#fff;color:#333;border:1px solid #bbb;border-radius:999px;padding:4px 10px;cursor:pointer;pointer-events:none';
 
@@ -23,7 +23,8 @@
     var d=document.createElement('div');d.id='atomAsk';
     d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:16px;font:18px sans-serif';
     d.innerHTML='<form style="background:#fff;color:#222;border-radius:16px;padding:22px;width:100%;max-width:340px;display:grid;gap:10px"><b>누구인지 알려 주세요</b><small>반·번호·이름과 활동 진행이 선생님께 전해져요.</small>'
-      +['cls|반|numeric','num|번호|numeric','name|이름|text'].map(function(x){var a=x.split('|');return '<input name="'+a[0]+'" placeholder="'+a[1]+'" inputmode="'+a[2]+'" required style="font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px">'}).join('')
+      +'<select name="cls" required style="font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px"><option value="">반 고르기</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'">'+n+'반</option>'}).join('')+'</select>'
+      +['num|번호|numeric','name|이름|text'].map(function(x){var a=x.split('|');return '<input name="'+a[0]+'" placeholder="'+a[1]+'" inputmode="'+a[2]+'" required style="font:inherit;padding:10px;border:1px solid #bbb;border-radius:8px">'}).join('')
       +'<button style="font:inherit;padding:11px;border:0;border-radius:8px;background:#ff8fb3;color:#3d1f35">시작하기 🐣</button><button type="button" id="atomSkip" style="font:14px sans-serif;border:0;background:none;color:#666">기록 없이 하기</button></form>';
     document.body.appendChild(d);
     d.addEventListener('keydown',function(e){e.stopPropagation()});

@@ -8,7 +8,7 @@
 <script>
 var API='https://script.google.com/macros/s/AKfycbxbvXQSs2h9tIhctngXsC4tdaWXCe8lGf3iz2iLqOJQBaazbtuyjCnONKZuI2IJFWVUMg/exec',timer;
 var $=function(i){return document.getElementById(i)};
-for(var i=1;i<=15;i++)$('cls').add(new Option(i+'반',i));
+for(var i=1;i<=5;i++)$('cls').add(new Option(i+'반',i));
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function obj(v){if(v&&typeof v==='object')return v;try{return JSON.parse(v||'{}')||{}}catch(e){return {}}}
 function load(){var c=$('cls').value;
