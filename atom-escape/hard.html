@@ -27,4 +27,5 @@ Q.forEach(function(q,i){var d=document.createElement('form');d.className='q';
   if(Number(inp.value.trim())===q[1]){ok[i]=1;done();upd()}else{tries[i]=(tries[i]||0)+1;r.textContent=tries[i]<2?'다시!':'힌트: '+q[2]}};
  document.getElementById('list').appendChild(d);if(ok[i])done()});
 upd();
+if(self!==top){document.getElementById("back").style.display="none"}
 </script><script src="rec.js"></script></body></html>
