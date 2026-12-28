@@ -142,7 +142,7 @@ const lockIndex=id=>id==="final"?4:id.startsWith("room")?Number(id.slice(4)):-1;
 function top_(){
   const c=chipOf(pages[S.p]);
   $("top").innerHTML=chips.map((x,i)=>`<span class="chip ${i===c?"on":i<c?"done":""}">${x[0]} ${x[1]}분</span>`).join("")
-  +`<span id="clock">${fmt(S.sec)}</span><button class="tool" id="pause">${S.run?"⏸":"▶"}</button><button class="tool" id="mute">${S.mute?"🔇":"🔊"}</button><button class="tool" id="full">⛶</button><button class="tool" id="reset">처음부터</button>`;
+  +`<span id="clock">${fmt(S.sec)}</span><button class="tool" id="pause">${S.run?"⏸":"▶"}</button><button class="tool" id="mute">${S.mute?"🔇":"🔊"}</button><button class="tool" id="full">⛶</button><button class="tool" id="reset">처음부터</button><a class="tool tlink" href="teacher.html">${TEACHER?"📊 학생 현황":"👩‍🏫 선생님"}</a>`;
   $("pause").onclick=()=>{S.run=!S.run;top_();save()};
   $("mute").onclick=()=>{S.mute=!S.mute;top_();save()};
   $("full").onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})};
@@ -269,5 +269,6 @@ body.m .mascot{width:210px}
 })();
 </script>
 <style>.hardwrap{width:890px;height:405px;margin:0 auto;transform:scale(2);transform-origin:top center}.hardwrap iframe{width:100%;height:100%;border:0;border-radius:14px}body.m .hardwrap{width:auto;height:72vh;transform:none}</style>
+<style>.tlink{text-decoration:none;background:#fff;color:#4a3560;border-radius:999px;box-shadow:0 5px 0 #d9c8f5;white-space:nowrap}</style>
 </body>
 </html>

@@ -2,7 +2,8 @@
 <style>body{font:16px sans-serif;margin:0 auto;max-width:760px;padding:16px;color:#1f2937}input,select,button{font:inherit;padding:8px 10px;border:1px solid #bbb;border-radius:8px}button{background:#2f6fd0;color:#fff;border-color:#2f6fd0}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}#msg{color:#a1281c}</style></head><body>
 <h2>원자 연구소 학생 현황</h2>
 <form id="f"><input id="pin" type="password" placeholder="선생님 비밀번호" required autocomplete="off"> <select id="cls"></select> <button>현황 보기</button></form>
-<p><a href="index.html?teacher" target="_blank" style="display:inline-block;background:#2f9e6b;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 14px">👀 학생 화면으로 문제 모두 보기</a> <a href="note.html?teacher" target="_blank">📘 노트 보기</a> <a href="hard.html?teacher" target="_blank">🔥 심화 문제</a></p>
+<p><a href="index.html" style="display:inline-block;background:#ff8fb3;color:#3d1f35;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 14px">🧪 학생 화면으로</a></p>
+<p id="only" hidden><a href="index.html?teacher" style="display:inline-block;background:#2f9e6b;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 14px">👀 학생 화면으로 문제 모두 보기</a> <a href="note.html?teacher">📘 노트 보기</a> <a href="hard.html?teacher">🔥 심화 문제</a></p>
 <p id="msg"></p><p id="sum"></p><div id="out"></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbxbvXQSs2h9tIhctngXsC4tdaWXCe8lGf3iz2iLqOJQBaazbtuyjCnONKZuI2IJFWVUMg/exec',timer;
@@ -18,8 +19,9 @@ function load(){var c=$('cls').value;
     var h=ns.map(function(n){var m=M[n],a=m.atom,b=m.atomnote,q=m.atomhard;if(a&&a.done)done++;
       var t=Math.max(a&&a.t||0,b&&b.t||0,q&&q.t||0),sec=a&&a.sec;
       return '<tr><td>'+esc(n)+'</td><td>'+esc(m.name)+'</td><td>'+(a?(a.done?'✅ 탈출 '+Math.floor(sec/60)+'분 '+(sec%60)+'초':'자물쇠 '+esc(a.open)+' / 5'):'–')+'</td><td>'+(b?esc(b.n)+' / '+esc(b.N):'–')+'</td><td>'+(q?esc(q.n)+' / '+esc(q.N):'–')+'</td><td>'+(t?new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'')+'</td></tr>'}).join('');
-    $('msg').textContent='';$('sum').textContent=c+'반 · 기록 '+ns.length+'명 · 탈출 성공 '+done+'명 (30초마다 새로 고침)';
+    $('msg').textContent='';$('only').hidden=false;try{sessionStorage.setItem('atom_pin',$('pin').value);sessionStorage.setItem('atom_cls',c)}catch(e){}$('sum').textContent=c+'반 · 기록 '+ns.length+'명 · 탈출 성공 '+done+'명 (30초마다 새로 고침)';
     $('out').innerHTML=ns.length?'<table><tr><th>번호</th><th>이름</th><th>방탈출</th><th>연 빈칸</th><th>심화</th><th>마지막</th></tr>'+h+'</table>':'<p>아직 기록이 없어요.</p>';
   }).catch(function(){$('msg').textContent='서버에 연결하지 못했어요.'})}
 $('f').onsubmit=function(e){e.preventDefault();load();clearInterval(timer);timer=setInterval(load,30000)};
+try{var P=sessionStorage.getItem('atom_pin');if(P){$('pin').value=P;$('cls').value=sessionStorage.getItem('atom_cls')||1;$('f').requestSubmit()}}catch(e){}
 </script></body></html>
