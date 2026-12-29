@@ -8,7 +8,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#070b1a;overflow:hidden;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#eef3ff;word-break:keep-all}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:radial-gradient(ellipse at 50% 20%,#1c2b55,#0a1026 70%)}
+html{overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}html:has(body.m){overflow:auto}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(ellipse at 50% 20%,#1c2b55,#0a1026 70%)}
 button{font:inherit;cursor:pointer;border:0;border-radius:18px;color:inherit;background:#2b3a6b}
 button:focus-visible{outline:5px solid #ffd54a}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -205,7 +206,7 @@ addEventListener("keydown",e=>{
   else if(e.key==="Backspace")press("지움");
   else if(e.key==="Enter"&&lockIndex(pages[S.p])>=0&&S.input){e.preventDefault();press("열기")}
 });
-function fit(){const m=innerWidth<900||innerHeight>innerWidth;document.body.classList.toggle("m",m);$("stage").style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`}
+function fit(){const m=innerWidth<900||innerHeight>innerWidth;document.body.classList.toggle("m",m);const W=document.documentElement.clientWidth,H=innerHeight,k=Math.min(W/1920,H/1080);$("stage").style.transform=`translate(${(W-1920*k)/2}px,${(H-1080*k)/2}px) scale(${k})`}
 addEventListener("resize",fit);fit();
 setInterval(()=>{if(S.run){S.sec++;const c=$("clock");if(c)c.textContent=fmt(S.sec);if(S.sec%10===0)save()}},1000);
 function start(d){
